@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c3a2b">
+<title>Kickoff Check</title>
+<meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Football-field green with penalty-flag yellow, a big refresh wheel and auto refresh.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* Turf at night: field green leads, chalk for text, penalty-flag yellow for what needs fixing, red only for what's locked. */
+:root{--turf:#0c3a2b;--turf2:#0f4634;--card:#11503b;--line:#2a6b53;--chalk:#f4f1e8;--mute:#b8cbc1;--faint:#86a597;--flag:#ffd03a;--red:#ff6a57;--ok:#8be0b0;
+--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior-y:contain}
+body{margin:0;background:var(--turf);color:var(--chalk);font:400 16px/1.45 var(--f);font-stretch:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+.w{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* Top third: the countdown sits on the left two-thirds, the refresh wheel on the right third. */
+.hero{min-height:34svh;padding:calc(env(safe-area-inset-top) + 10px) 0 18px;background:repeating-linear-gradient(180deg,transparent 0 47px,rgba(244,241,232,.06) 47px 49px),linear-gradient(180deg,#0f4836,var(--turf));border-bottom:1px solid var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--mute)}
+.bar b{font-weight:800;color:var(--chalk);font-stretch:110%;letter-spacing:-.01em;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.pill.live i{background:var(--ok)}.pill.stale i{background:var(--flag)}.pill.off i{background:var(--red)}
+.grid{display:grid;grid-template-columns:2fr 1fr;align-items:center;margin-top:18px;gap:8px}
+.lab{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+.count{font-size:clamp(52px,15vw,84px);line-height:.95;font-weight:850;font-stretch:72%;letter-spacing:-.02em;margin:4px 0 6px}
+.when{font-size:15px;font-weight:500;color:var(--mute)}
+.when b{font-weight:700;color:var(--chalk)}
+.wheel{justify-self:end;display:grid;justify-items:center;gap:6px}
+.wheel button{width:84px;height:84px;border-radius:50%;border:0;background:conic-gradient(var(--flag) var(--p,0%),rgba(244,241,232,.14) 0);display:grid;place-items:center;padding:0}
+.wheel button span{width:72px;height:72px;border-radius:50%;background:var(--turf2);display:grid;place-items:center}
+.wheel svg{width:34px;height:34px}
+.wheel.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel small{font-size:12px;font-weight:600;color:var(--mute);text-align:center;line-height:1.25}
+.verdict{margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.verdict b{font-size:clamp(24px,6.4vw,32px);font-weight:800;font-stretch:90%;letter-spacing:-.01em;line-height:1.1}
+.verdict.bad b{color:var(--flag)}.verdict.good b{color:var(--ok)}
+.verdict span{font-size:15px;color:var(--mute)}
+#pull{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,-80px);width:44px;height:44px;border-radius:50%;background:var(--flag);color:var(--turf);display:grid;place-items:center;z-index:9;transition:transform .15s}
+#pull svg{width:24px;height:24px}
+.note{margin-top:12px;font-size:14px;font-weight:500;background:rgba(255,208,58,.12);border:1px solid rgba(255,208,58,.4);border-radius:10px;padding:9px 12px}
+.note button{margin-left:6px;background:var(--flag);color:var(--turf);border:0;border-radius:8px;padding:6px 12px;font-weight:700;min-height:36px}
+</style>
+<div id="pull" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+<header class="hero">
+  <div class="w">
+    <div class="bar"><span><b>Kickoff Check</b> <span id="lgname">The Last Call</span></span><span class="pill" id="pill"><i></i><span id="pillT">Starting</span></span></div>
+    <div class="grid">
+      <div>
+        <div class="lab" id="nextLab">Next kickoff</div>
+        <div class="count num" id="count">--:--</div>
+        <div class="when" id="when">Loading the schedule…</div>
+      </div>
+      <div class="wheel" id="wheel">
+        <button type="button" id="refresh" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <small id="auto">Auto refresh</small>
+      </div>
+    </div>
+    <div class="verdict" id="verdict"><b>Checking lineups…</b></div>
+    <div class="note hidden" id="note"></div>
+  </div>
+</header>
+
+<style>
+section{padding:22px 0 4px}
+h2{font-size:22px;font-weight:800;font-stretch:90%;letter-spacing:-.01em;margin:0 0 4px;line-height:1.15}
+h2 em{font-style:normal;color:var(--flag)}
+.sub{font-size:14px;color:var(--mute);margin:0 0 12px}
+.due{font-size:14px;font-weight:700;color:var(--chalk);margin:16px 0 8px;display:flex;gap:8px;align-items:center}
+.due span{font-weight:500;color:var(--mute)}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--flag)}
+.card.mine{box-shadow:0 0 0 2px var(--flag) inset}
+.card.locked{border-left-color:var(--red)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .tm{font-size:17px;font-weight:750;letter-spacing:-.005em}
+.code{font-size:12.5px;font-weight:700;font-stretch:75%;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(255,208,58,.16);color:var(--flag);white-space:nowrap}
+.locked .code{background:rgba(255,106,87,.16);color:var(--red)}
+.what{margin-top:4px;font-size:15.5px}
+.what b{font-weight:700}
+.fix{margin-top:6px;font-size:14.5px;color:var(--ok);font-weight:600}
+.fix.none{color:var(--mute);font-weight:500}
+.empty{background:var(--card);border-radius:12px;padding:16px;font-weight:600;color:var(--ok)}
+details.more{margin-top:10px;background:rgba(0,0,0,.14);border-radius:12px;padding:2px 14px}
+details.more summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;cursor:pointer}
+details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+</style>
+<main class="w">
+<section id="fixSec">
+  <h2 id="fixH">Fix before kickoff</h2>
+  <p class="sub">Starters whose games haven't kicked off yet, so the lineup can still change. Each card names the rule and a healthy bench player to start instead.</p>
+  <div id="fixes"></div>
+  <details class="more hidden" id="watchBox"><summary id="watchH">Watch list</summary><div id="watch"></div></details>
+  <details class="more hidden" id="lockBox"><summary id="lockH">Locked with a problem</summary><div id="locked"></div></details>
+</section>
+
+<style>
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.win{flex:none;scroll-snap-align:start;min-width:132px;background:var(--card);border-radius:12px;padding:10px 12px}
+.win b{display:block;font-size:17px;font-weight:800;font-stretch:80%}
+.win span{display:block;font-size:13px;color:var(--mute)}
+.win .x{color:var(--flag);font-weight:700}
+.win.done{opacity:.5}.win.now{box-shadow:0 0 0 2px var(--ok) inset}.win.next{box-shadow:0 0 0 2px var(--flag) inset}
+</style>
+<section>
+  <h2>Kickoff windows</h2>
+  <p class="sub" id="byes"></p>
+  <div class="strip" id="wins"></div>
+</section>
+
+<style>
+.team{background:var(--card);border-radius:12px;margin-bottom:8px}
+.team summary{list-style:none;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:8px 14px;cursor:pointer}
+.team summary::-webkit-details-marker{display:none}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.dot.fix{background:var(--flag)}.dot.lock{background:var(--red)}.dot.watch{background:#cfe9dc;opacity:.6}
+.team .nm{font-weight:700;font-size:16px}
+.team .nm small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.team .st{font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}
+.team .st.fix{color:var(--flag)}.team .st.lock{color:var(--red)}
+.lu{padding:0 14px 12px}
+.lu .r{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:center}
+.lu .sl{font-size:12px;font-weight:700;font-stretch:75%;color:var(--mute)}
+.lu .pn small{display:block;font-size:12.5px;color:var(--mute)}
+.lu .gt{font-size:12.5px;color:var(--mute);text-align:right}
+.lu .r.bad .pn{color:var(--flag)}.lu .r.lk{opacity:.6}
+.lu .mine{margin-top:8px;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+</style>
+<section>
+  <h2>Every lineup</h2>
+  <p class="sub">Tap a team for its starters, game times and projections (rule-book scoring).</p>
+  <div id="teams"></div>
+</section>
+
+<style>
+footer{padding:26px 0 calc(env(safe-area-inset-bottom) + 36px);font-size:13.5px;color:var(--mute)}
+footer p{margin:6px 0}
+footer .set{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer button,footer select,footer input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:15px}
+footer button.go{background:var(--flag);color:var(--turf);border:0;font-weight:800}
+footer label{display:grid;gap:4px;font-weight:600}
+</style>
+<footer class="w">
+  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h after the Week 14 deadline.</p>
+  <p id="modeLine"></p>
+  <div class="set">
+    <button type="button" class="go hidden" id="act"></button>
+    <label>Your team<select id="mySel"></select></label>
+    <details><summary style="min-height:44px;display:flex;align-items:center;font-weight:600">League</summary>
+      <div class="set"><input id="lgIn" inputmode="numeric" aria-label="Sleeper league ID or link" size="22"><button type="button" id="lgGo">Use league</button></div></details>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------------- rule book v1.2.3 (only what lineups need) ---------------- */
+const BOOK = {
+  scoring:{pass_yd:.04,pass_td:4,pass_2pt:2,pass_int:-2,pass_int_td:-2,rush_yd:.1,rush_td:6,rush_fd:.5,rush_2pt:2,rec:.5,bonus_rec_te:.5,rec_yd:.1,rec_td:6,rec_fd:.5,rec_2pt:2,fum:-1,fum_lost:-2,st_td:8,st_ff:2.5,st_fum_rec:3,st_tkl_solo:1,kr_yd:.04,pr_yd:.04,idp_def_td:6,idp_sack:4,idp_qb_hit:1.5,idp_tkl_solo:1,idp_tkl_ast:.5,idp_tkl_loss:.5,idp_pass_def:3,idp_int:5,idp_int_ret_yd:.04,idp_ff:2.5,idp_fum_rec:3,idp_fum_ret_yd:.04,idp_blk_kick:5,idp_safe:5},
+  elig:{QB:["QB"],RB:["RB"],WR:["WR"],TE:["TE"],K:["K"],FLEX:["RB","WR","TE"],WRRB_FLEX:["RB","WR"],REC_FLEX:["WR","TE"],SUPER_FLEX:["QB","RB","WR","TE"],DL:["DL","DE","DT"],LB:["LB","ILB","OLB","MLB"],DB:["DB","CB","S","SS","FS"],IDP_FLEX:["DL","DE","DT","LB","ILB","OLB","MLB","DB","CB","S","SS","FS"]},
+  offense:["QB","RB","WR","TE","FLEX","SUPER_FLEX","WRRB_FLEX","REC_FLEX"],
+  deadlineWeek:14, tankPct:.5, lineupPct:.15
+};
+const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
+const DEFAULT_LEAGUE = "1394899688020267008", DEFAULT_MINE = 1;
+const SL = "https://api.sleeper.app/v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {get(k, d){ try{ const v = localStorage.getItem("kc:" + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem("kc:" + k, JSON.stringify(v)); }catch(e){} }};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const within = (p, ms) => Promise.race([p, sleep(ms).then(() => null)]);
+const league = () => LS.get("league", DEFAULT_LEAGUE);
+const mine = () => +LS.get("mine", DEFAULT_MINE);
+const ET = {t:new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", hour:"numeric", minute:"2-digit"}), d:new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short"}), day:new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York", year:"numeric", month:"2-digit", day:"2-digit"})};
+const tm = k => ET.t.format(new Date(k));
+const dt = k => ET.d.format(new Date(k)) + " " + tm(k);
+const espnAb = a => a === "WSH" ? "WAS" : a === "LA" ? "LAR" : a;
+
+/* ---------------- small key-value cache for the big Sleeper files ---------------- */
+const kv = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open("kickoff-check", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const go = (m, f) => open().then(d => new Promise(res => { try{ const t = d.transaction("kv", m), q = f(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = () => res(null); }catch(e){ res(null); } })).catch(() => null);
+  return {get:k => go("readonly", s => s.get(k)), set:(k, v) => go("readwrite", s => s.put(v, k))};
+})();
+
+/* ---------------- reaching Sleeper and ESPN ---------------- */
+let MODE = "starting", desk = null, db = null, isWin = false;
+function curl(url){
+  return new Promise((res, rej) => {
+    let p; try{ p = desk.childProcess.spawn(isWin ? "curl.exe" : "curl", ["-sS", "-L", "-g", "--max-time", "90", "-w", "\n%{http_code}", url]); }catch(e){ rej(e); return; }
+    const out = []; let done = false;
+    const stop = setTimeout(() => { if(!done){ done = true; try{ p.kill(); }catch(e){} rej(new Error("timed out")); } }, 100000);
+    p.stdout.on("data", c => out.push(c));
+    p.on("error", e => { if(!done){ done = true; clearTimeout(stop); rej(e); } });
+    p.on("close", () => { if(done) return; done = true; clearTimeout(stop); const s = out.join(""), i = s.lastIndexOf("\n"), code = +s.slice(i + 1); if(code >= 200 && code < 300) res(s.slice(0, i)); else rej(new Error("HTTP " + (code || "error"))); });
+  });
+}
+async function text(url){
+  if(MODE === "desktop") return curl(url);
+  const r = await fetch(url, {cache:"no-store"}); if(!r.ok) throw new Error("HTTP " + r.status); return r.text();
+}
+const json = async url => JSON.parse(await text(url));
+
+/* ---------------- one pull: everything the check needs ---------------- */
+async function pull(){
+  const L = league(), now = Date.now();
+  const state = await json(SL + "/state/nfl");
+  const season = +state.season || +state.league_season, week = Math.max(1, +state.week || 1);
+  const prev = LS.get("last", null), nk = prev ? nextKick(prev, now) : null, near = nk ? nk - now < 2 * 36e5 : true;
+  const small = async (key, url, ttl) => { const c = await kv.get(key); if(c && now - c.at < ttl) return c.v; const v = await json(url); kv.set(key, {at:now, v}); return v; };
+  const [lg, users, rosters, mus, espn] = await Promise.all([
+    small("lg:" + L, SL + "/league/" + L, 36e5), small("users:" + L, SL + "/league/" + L + "/users", 36e5),
+    json(SL + "/league/" + L + "/rosters"), json(SL + "/league/" + L + "/matchups/" + week),
+    json(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`)
+  ]);
+  if(!lg || !lg.roster_positions) throw new Error("Sleeper doesn't know league " + L);
+  const ids = new Set(); rosters.forEach(r => (r.players || []).forEach(p => ids.add(p)));
+  // Players: injury status matters most near kickoff, so the 15 MB file is refreshed every 10 minutes then, hourly otherwise.
+  let P = await kv.get("players");
+  const need = !P || now - P.at > (near ? 6e5 : 36e5) || [...ids].some(id => !(id in P.v));
+  if(need){
+    const all = await json(SL + "/players/nfl"), v = {};
+    ids.forEach(id => { const p = all[id]; if(p) v[id] = {n:p.full_name || ((p.first_name || "") + " " + (p.last_name || "")).trim(), p:p.position, fp:p.fantasy_positions, t:p.team, i:p.injury_status || "", s:p.status || "", y:p.years_exp}; });
+    P = {at:now, v}; kv.set("players", P);
+  }
+  let PJ = await kv.get("proj:" + season + ":" + week);
+  if(!PJ || now - PJ.at > (near ? 12e5 : 72e5)){
+    const pos = ["QB","RB","WR","TE","DL","LB","DB"].map(p => "position[]=" + p).join("&"), v = {};
+    try{
+      const raw = await json(`https://api.sleeper.app/projections/nfl/${season}/${week}?season_type=regular&${pos}&order_by=ppr`);
+      raw.forEach(x => { if(x && ids.has(x.player_id) && x.stats) v[x.player_id] = pts(x.stats, (x.player && x.player.position) || (P.v[x.player_id] || {}).p); });
+      PJ = {at:now, v}; kv.set("proj:" + season + ":" + week, PJ);
+    }catch(e){ PJ = PJ || {at:0, v:{}}; }
+  }
+  return check({now, season, week, state, lg, users, rosters, mus, espn, P:P.v, PJ:PJ.v, pAt:P.at});
+}
+function pts(st, pos){ let t = 0; for(const k in BOOK.scoring){ if(k === "bonus_rec_te" && pos !== "TE") continue; if(st[k]) t += BOOK.scoring[k] * st[k]; } return Math.round(t * 10) / 10; }
+function elig(p, slot){ const e = BOOK.elig[slot]; if(!e || !p) return false; return (p.fp && p.fp.length ? p.fp : [p.p]).some(x => e.includes(x)); }
+
+/* ---------------- the check ---------------- */
+function check(D){
+  const {now, P, PJ} = D, rp = D.lg.roster_positions || [];
+  const games = {}, wins = {};
+  (D.espn.events || []).forEach(e => {
+    const c = e.competitions && e.competitions[0]; if(!c) return;
+    const k = Date.parse(e.date), st = e.status.type.state;
+    const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
+    const g = {k, st, h:espnAb(h.team.abbreviation), a:espnAb(a.team.abbreviation), d:e.status.type.shortDetail};
+    games[g.h] = g; games[g.a] = g; (wins[k] = wins[k] || []).push(g);
+  });
+  const byes = ((D.espn.week || {}).teamsOnBye || []).map(t => espnAb(t.abbreviation));
+  const known = Object.keys(games).length > 0;   // without a schedule, nobody is called on bye or locked
+  const locked = g => !!g && (g.st !== "pre" || now >= g.k);
+  const users = {}; (D.users || []).forEach(u => users[u.user_id] = u);
+  const ros = {}; D.rosters.forEach(r => ros[r.roster_id] = r);
+  const post = D.week > BOOK.deadlineWeek;
+  const lastKick = Math.max(0, ...Object.keys(wins).map(Number).filter(k => wins[k].some(g => !locked(g))));
+  const issues = [], teams = [];
+  const usable = (pid, r) => { const p = P[pid]; if(!p) return false; const g = games[p.t]; return !!g && !locked(g) && !/^(Out|IR|PUP|NFI|Sus|Doubtful)$/.test(p.i) && !/Suspend|Injured Reserve/i.test(p.s) && !(r.taxi || []).includes(pid) && !(r.reserve || []).includes(pid); };
+  (D.mus || []).forEach(m => {
+    const r = ros[m.roster_id]; if(!r) return;
+    const u = users[r.owner_id] || {}, name = (u.metadata && u.metadata.team_name) || u.display_name || "Team " + r.roster_id;
+    const st = m.starters || [], set = new Set(st.filter(x => x && x !== "0"));
+    const bench = (r.players || []).filter(pid => !set.has(pid) && !(r.taxi || []).includes(pid) && !(r.reserve || []).includes(pid));
+    const healthy = pid => { const p = P[pid]; return !!p && !/^(Out|IR|PUP|NFI|Sus)$/.test(p.i) && !(known && (byes.includes(p.t) || !games[p.t])); };
+    const taken = new Set();   // one bench player is suggested for one problem only
+    const best = (slot, any, skip) => { let b = null, bp = -1; bench.forEach(pid => { if((skip && taken.has(pid)) || !(any ? healthy(pid) : usable(pid, r)) || !elig(P[pid], slot)) return; const v = PJ[pid] || 0; if(v > bp){ bp = v; b = pid; } }); return b ? {pid:b, n:P[b].n, t:P[b].t, k:(games[P[b].t] || {}).k, j:bp} : null; };
+    const rows = [], T = {rid:r.roster_id, name, owner:u.display_name || "", rec:`${(r.settings || {}).wins || 0}-${(r.settings || {}).losses || 0}`, rows, fix:0, lock:0, watch:0};
+    const slots = rp.filter(s => s !== "BN");
+    slots.forEach((slot, i) => {
+      const pid = st[i], row = {slot};
+      if(!pid || pid === "0"){ row.n = "Open slot"; row.iss = {c:"A.2.b.d", t:"has no starter"}; }
+      else {
+        const p = P[pid] || {n:"#" + pid}, g = games[p.t];
+        Object.assign(row, {pid, n:p.n, pos:p.p, t:p.t || "", k:g ? g.k : null, gs:g ? g.st : null, inj:p.i, j:PJ[pid] || 0, lk:locked(g)});
+        if(!(r.players || []).includes(pid)) row.iss = {c:"A.2.b.a", t:"isn't on the roster"};
+        else if(!p.t) row.iss = {c:"A.2.b.d", t:"has no NFL team"};
+        else if(known && (byes.includes(p.t) || !g)) row.iss = {c:"A.2.b.d", t:"is on bye"};
+        else if(p.i === "Sus" || /Suspend/i.test(p.s)) row.iss = {c:"A.2.b.b", t:"is suspended"};
+        else if(/^(IR|PUP|NFI)$/.test(p.i) || /Injured Reserve/i.test(p.s)) row.iss = {c:"A.2.b.c", t:"is on injured reserve"};
+        else if(p.i === "Out") row.iss = {c:"A.2.b.e", t:"is ruled Out"};
+        else if(p.i === "Doubtful" || p.i === "Questionable") row.w = p.i;
+      }
+      if(!row.iss && row.pid && post){
+        const alt = best(slot, row.lk);
+        if(alt && alt.j > 0 && row.j <= alt.j * (1 - BOOK.tankPct)) row.iss = {c:"A.2.h", t:`projects ${row.j.toFixed(1)}, half or less of ${alt.n}'s ${alt.j.toFixed(1)}`};
+      }
+      if(row.iss){
+        row.sug = row.lk ? null : best(slot, false, true); if(row.sug) taken.add(row.sug.pid);
+        const due = row.lk ? null : row.k && !row.iss.c.match(/A\.2\.b\.d/) ? row.k : row.sug ? row.sug.k : lastKick || null;
+        const it = {rid:T.rid, team:name, slot, n:row.n, pos:row.pos, t:row.t, c:row.iss.c, why:row.iss.t, lk:!!row.lk, due, sug:row.sug};
+        issues.push(it); row.lk ? T.lock++ : T.fix++;
+      } else if(row.w && !row.lk){ T.watch++; }
+      rows.push(row);
+    });
+    // A.2.b.f: offense starters vs the best offense the active roster allows
+    const off = rows.filter(x => BOOK.offense.includes(x.slot));
+    const cur = off.reduce((s, x) => s + (x.pid ? x.j || 0 : 0), 0);
+    const pool = (r.players || []).filter(pid => !(r.taxi || []).includes(pid) && !(r.reserve || []).includes(pid) && P[pid]);
+    const order = off.map((x, i) => ({s:x.slot, i, w:(BOOK.elig[x.slot] || []).length})).sort((a, b) => a.w - b.w || a.i - b.i);
+    const used = new Set(); let top = 0; const picks = [];
+    order.forEach(o => { let b = null, bp = -1; pool.forEach(pid => { if(used.has(pid) || !elig(P[pid], o.s)) return; const v = PJ[pid] || 0; if(v > bp){ bp = v; b = pid; } }); if(b){ used.add(b); top += bp; picks.push(b); } });
+    T.off = {cur:Math.round(cur * 10) / 10, best:Math.round(top * 10) / 10};
+    if(top > 0 && cur < top * (1 - BOOK.lineupPct)){
+      const open = off.some(x => !x.lk);
+      const add = picks.filter(pid => !set.has(pid)).map(pid => P[pid].n).slice(0, 3);
+      issues.push({rid:T.rid, team:name, slot:"Offense", n:"Starting offense", c:"A.2.b.f", why:`projects ${cur.toFixed(1)}, ${Math.round((1 - cur / top) * 100)}% under its best ${top.toFixed(1)}`, lk:!open, due:open ? Math.min(...off.filter(x => !x.lk && x.k).map(x => x.k), Infinity) : null, sug:add.length ? {n:"Start " + add.join(", "), text:true} : null});
+      open ? T.fix++ : T.lock++;
+    }
+    teams.push(T);
+  });
+  issues.forEach(i => { if(i.due === Infinity) i.due = lastKick || null; });
+  issues.sort((a, b) => (a.lk - b.lk) || ((a.due || 9e15) - (b.due || 9e15)) || a.team.localeCompare(b.team));
+  const W = Object.keys(wins).map(Number).sort((a, b) => a - b).map(k => {
+    const gs = wins[k], teamsIn = new Set(gs.flatMap(g => [g.h, g.a]));
+    let starters = 0; teams.forEach(T => T.rows.forEach(x => { if(teamsIn.has(x.t)) starters++; }));
+    return {k, n:gs.length, st:gs.every(g => g.st === "post") ? "post" : gs.some(g => g.st === "in") ? "in" : "pre", starters, fixes:issues.filter(i => !i.lk && i.due === k).length, games:gs.map(g => g.a + " @ " + g.h)};
+  });
+  return {v:1, at:now, pAt:D.pAt, league:{id:D.lg.league_id, name:D.lg.name}, season:D.season, week:D.week, type:D.state.season_type, post, byes, windows:W, teams, issues};
+}
+function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" && x.k > now); return w ? w.k : null; }
+
+/* ---------------- drawing ---------------- */
+let R = LS.get("last", null), busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
+function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
+function ago(t){ const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : tm(t); }
+function render(){
+  if(!R) return;
+  $("lgname").textContent = (R.league.name || "") + " · Week " + R.week;
+  const my = mine(), open = R.issues.filter(i => !i.lk), lk = R.issues.filter(i => i.lk);
+  const teamsToFix = new Set(open.map(i => i.rid)).size;
+  const v = $("verdict");
+  if(R.type === "off" || !R.windows.length){ v.className = "verdict"; v.innerHTML = "<b>No games this week</b>"; }
+  else if(open.length){ v.className = "verdict bad"; v.innerHTML = `<b>${teamsToFix} lineup${teamsToFix > 1 ? "s" : ""} to fix</b><span>${open.length} problem${open.length > 1 ? "s" : ""} before kickoff${open.some(i => i.rid === my) ? " · yours included" : ""}</span>`; }
+  else { v.className = "verdict good"; v.innerHTML = `<b>All ${R.teams.length} lineups are legal</b><span>for every game still to kick off</span>`; }
+  $("fixH").innerHTML = open.length ? `Fix before kickoff <em>${open.length}</em>` : "Fix before kickoff";
+  const groups = {}; open.forEach(i => { const k = i.due || 0; (groups[k] = groups[k] || []).push(i); });
+  const card = i => `<div class="card${i.rid === my ? " mine" : ""}${i.lk ? " locked" : ""}"><div class="top"><span class="tm">${esc(i.team)}</span><span class="code">${esc(i.c)} ${esc(RULE[i.c] || "")}</span></div>
+    <div class="what"><b>${esc(i.slot)}</b> · ${esc(i.n)}${i.t ? ` <span style="color:var(--mute)">(${esc(i.pos || "")}, ${esc(i.t)})</span>` : ""} ${esc(i.why)}</div>
+    ${i.lk ? "" : i.sug ? `<div class="fix">${i.sug.text ? esc(i.sug.n) : `Start ${esc(i.sug.n)} (${esc(i.sug.t)}, ${esc(dt(i.sug.k))}) · ${i.sug.j.toFixed(1)} proj`}</div>` : `<div class="fix none">No healthy bench player fits this slot: add one from free agency.</div>`}</div>`;
+  $("fixes").innerHTML = open.length ? Object.keys(groups).map(Number).sort((a, b) => (a || 9e15) - (b || 9e15)).map(k => `<div class="due">${k ? "By " + esc(dt(k)) : "Before the last game"}<span data-left="${k}">${k ? "in " + fmtLeft(k - Date.now()) : ""}</span></div>` + groups[k].sort((a, b) => (b.rid === my) - (a.rid === my)).map(card).join("")).join("") : `<div class="empty">Nothing to fix. Every starter whose game is still to come is active and on the field.</div>`;
+  const watch = []; R.teams.forEach(T => T.rows.forEach(x => { if(x.w && !x.lk) watch.push(`<div class="row"><b>${esc(T.name)}</b> · ${esc(x.slot)} ${esc(x.n)} (${esc(x.t)}) is <b>${esc(x.w)}</b> · ${x.k ? esc(dt(x.k)) : ""}</div>`); }));
+  $("watchBox").classList.toggle("hidden", !watch.length); $("watchH").textContent = `Watch list: ${watch.length} questionable or doubtful starter${watch.length === 1 ? "" : "s"}`; $("watch").innerHTML = watch.join("");
+  $("lockBox").classList.toggle("hidden", !lk.length); $("lockH").textContent = `Locked with a problem: ${lk.length} (for the commissioner)`; $("locked").innerHTML = lk.map(card).join("");
+  const nk = nextKick(R, Date.now());
+  $("byes").textContent = R.byes.length ? "On bye: " + R.byes.join(", ") + "." : "";
+  $("wins").innerHTML = R.windows.map(w => `<div class="win ${w.st === "post" ? "done" : w.st === "in" ? "now" : w.k === nk ? "next" : ""}"><b>${esc(dt(w.k))}</b><span>${w.n} game${w.n > 1 ? "s" : ""} · ${w.starters} starters</span><span>${w.st === "post" ? "Final" : w.st === "in" ? "Live, locked" : w.fixes ? `<span class="x">${w.fixes} to fix</span>` : "All set"}</span></div>`).join("");
+  const order = R.teams.slice().sort((a, b) => (b.rid === my) - (a.rid === my) || b.fix - a.fix || b.lock - a.lock || a.name.localeCompare(b.name));
+  const openNow = new Set([...document.querySelectorAll("details.team[open]")].map(d => d.dataset.rid));
+  $("teams").innerHTML = order.map(T => { const cls = T.fix ? "fix" : T.lock ? "lock" : T.watch ? "watch" : "";
+    return `<details class="team" data-rid="${T.rid}"${openNow.has(String(T.rid)) ? " open" : ""}><summary><i class="dot ${cls}"></i><span class="nm">${esc(T.name)}${T.rid === my ? " · yours" : ""}<small>${esc(T.owner)} · ${esc(T.rec)} · offense ${T.off.cur} of ${T.off.best} proj</small></span><span class="st ${cls}">${T.fix ? T.fix + " to fix" : T.lock ? T.lock + " locked" : T.watch ? T.watch + " to watch" : "Set"}</span></summary>
+    <div class="lu">${T.rows.map(x => `<div class="r${x.iss ? " bad" : ""}${x.lk ? " lk" : ""}"><span class="sl">${esc(x.slot.replace("SUPER_FLEX", "SFLEX").replace("IDP_FLEX", "IDP"))}</span><span class="pn">${esc(x.n)}<small>${esc([x.pos, x.t, x.iss ? x.iss.t : x.w].filter(Boolean).join(" · "))}</small></span><span class="gt">${x.k ? (x.lk ? "Locked" : esc(dt(x.k))) : "-"}<br>${x.pid ? (x.j || 0).toFixed(1) : ""}</span></div>`).join("")}
+    ${T.rid === my ? "" : `<button type="button" class="mine" data-mine="${T.rid}">This is my team</button>`}</div></details>`; }).join("");
+  const sel = $("mySel"); sel.innerHTML = R.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(T => `<option value="${T.rid}"${T.rid === my ? " selected" : ""}>${esc(T.name)}</option>`).join("");
+  tick();
+}
+function tick(){
+  if(!R) return;
+  const now = Date.now(), nk = nextKick(R, now), live = R.windows.some(w => w.st === "in");
+  $("count").textContent = nk ? fmtLeft(nk - now) : live ? "Live" : "Done";
+  document.querySelectorAll("[data-left]").forEach(x => { const k = +x.dataset.left; if(k) x.textContent = k > now ? "in " + fmtLeft(k - now) : "kicked off"; });
+  $("nextLab").textContent = nk ? "Next kickoff" : live ? "Games in progress" : "Week " + R.week;
+  const w = R.windows.find(x => x.k === nk);
+  $("when").innerHTML = nk ? `<b>${esc(dt(nk))} ET</b> · ${w.n} game${w.n > 1 ? "s" : ""} · ${w.starters} starters lock` : live ? "Every remaining starter is locked once his game starts." : "No more kickoffs this week.";
+  if(MODE === "relay"){ $("auto").innerHTML = "From your PC<br>Tap to ask"; }
+  else if(nextAt){ const span = Math.max(1, nextAt - (lastOk || now)), p = Math.min(100, Math.max(0, (now - (lastOk || now)) / span * 100)); $("refresh").style.setProperty("--p", p + "%"); $("auto").innerHTML = busy ? "Refreshing…" : `Auto in ${fmtLeft(nextAt - now)}<br>Updated ${esc(ago(lastOk || R.at))}`; }
+}
+function pill(kind, txt){ const p = $("pill"); p.className = "pill " + kind; $("pillT").textContent = txt; }
+function note(html){ const n = $("note"); if(!html){ n.classList.add("hidden"); return; } n.innerHTML = html; n.classList.remove("hidden"); }
+
+/* ---------------- refreshing ---------------- */
+function cadence(){
+  const now = Date.now(), nk = R ? nextKick(R, now) : null, live = R && R.windows.some(w => w.st === "in");
+  const mins = nk ? (nk - now) / 6e4 : 1e9;
+  let ms = live || mins <= 90 ? 6e4 : mins <= 360 ? 3 * 6e4 : 15 * 6e4;
+  if(nk && nk - now > 0) ms = Math.min(ms, nk - now + 2e4);   // look again right after each kickoff
+  return ms;
+}
+function schedule(){ clearTimeout(timer); const ms = cadence(); nextAt = Date.now() + ms; timer = setTimeout(() => refresh("auto"), ms); tick(); }
+async function refresh(why){
+  if(busy) return; busy = true; $("wheel").classList.add("spin");
+  try{
+    if(MODE === "relay"){ await askPC(); }
+    else if(MODE === "direct" || MODE === "desktop"){
+      const next = await pull(); const prev = R; R = next; lastOk = R.at; LS.set("last", R); render();
+      pill("live", "Live"); note("");
+      if(MODE === "desktop") publish(prev);
+    } else if(MODE === "connect"){ note(`Connect this app to Sleeper once. <button type="button" data-act="connect">Connect</button>`); }
+  }catch(e){
+    pill(R ? "stale" : "off", R ? "Saved " + tm(R.at) : "Offline");
+    note(`Couldn't refresh (${esc(e && e.message || e)}). ${R ? "Showing the last check from " + esc(dt(R.at)) + "." : ""}`);
+  }finally{ busy = false; $("wheel").classList.remove("spin"); if(MODE !== "relay") schedule(); }
+}
+$("refresh").addEventListener("click", () => refresh("tap"));
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && (!R || Date.now() - (lastOk || 0) > 3e4)) refresh("open"); });
+window.addEventListener("online", () => refresh("online"));
+setInterval(tick, 1000);
+
+// Pull down from the top to refresh (the installed app has no browser pull-to-refresh).
+{ let y0 = null, d = 0; const ind = $("pull");
+  addEventListener("touchstart", e => { y0 = scrollY <= 0 ? e.touches[0].clientY : null; d = 0; }, {passive:true});
+  addEventListener("touchmove", e => { if(y0 == null) return; d = Math.max(0, e.touches[0].clientY - y0); ind.style.transform = `translate(-50%, ${Math.min(d, 110) - 80}px) rotate(${d * 3}deg)`; }, {passive:true});
+  addEventListener("touchend", () => { if(y0 != null && d > 80) refresh("pull"); y0 = null; d = 0; ind.style.transform = ""; });
+}
+
+/* ---------------- your team, league ---------------- */
+document.addEventListener("click", e => { const b = e.target.closest("[data-mine]"); if(b){ LS.set("mine", +b.dataset.mine); render(); window.scrollTo({top:0, behavior:"smooth"}); } });
+$("mySel").addEventListener("change", e => { LS.set("mine", +e.target.value); render(); });
+$("lgIn").value = league();
+$("lgGo").addEventListener("click", () => { const m = String($("lgIn").value).match(/(\d{6,25})/); if(!m) return; LS.set("league", m[1]); R = null; LS.set("last", null); refresh("league"); });
+
+/* ---------------- Claude: desktop app and phone relay ---------------- */
+const use = n => (window.claude && window.claude.use) ? Promise.resolve(window.claude.use(n)).catch(() => null) : Promise.resolve(null);
+async function useReady(n, ms){ const t0 = Date.now(); while(!(window.claude && window.claude.use) && Date.now() - t0 < 2500) await sleep(100); return within(use(n), ms); }
+let lastPub = 0, lastSig = "";
+async function publish(prev){
+  if(desk && desk.app && desk.app.dock) desk.app.dock.setBadge(String(R.issues.filter(i => !i.lk).length || "")).catch(() => {});
+  if(db){ const sig = JSON.stringify(Object.assign({}, R, {at:0, pAt:0})); if(sig !== lastSig || Date.now() - lastPub > 3e5){ lastSig = sig; lastPub = Date.now(); try{ await db.doc("kick/snap").set(JSON.parse(JSON.stringify(R))); }catch(e){} } }
+  const nk = nextKick(R, Date.now());
+  if(desk && desk.notification && nk && nk - Date.now() < 90 * 6e4){
+    const old = new Set((prev ? prev.issues : []).filter(i => !i.lk).map(i => i.rid + i.slot + i.c)), fresh = R.issues.filter(i => !i.lk && !old.has(i.rid + i.slot + i.c));
+    if(fresh.length){ try{ if(await desk.permissions.state("notifications") === "granted") await desk.notification.show({body:`${fresh.length} lineup problem${fresh.length > 1 ? "s" : ""} before ${tm(nk)}: ${fresh[0].team}, ${fresh[0].slot} ${fresh[0].n} ${fresh[0].why}.`}); }catch(e){} }
+  }
+}
+let askAt = 0;
+async function askPC(){
+  askAt = Date.now(); pill("stale", "Asking your PC…");
+  try{ await db.doc("kick/ask").set({at:askAt}); }catch(e){ note("Couldn't reach the app's saved data."); return; }
+  for(let i = 0; i < 50 && (!R || R.at < askAt); i++) await sleep(500);
+  if(!R || R.at < askAt) note(`Your PC didn't answer. Open <b>Kickoff Check</b> on your PC, or use the GitHub version on your phone, which reads Sleeper itself.`);
+}
+function relayPill(){ if(!R) return; const old = Date.now() - R.at; pill(old < 10 * 6e4 ? "live" : "stale", "From your PC · " + ago(R.at)); }
+
+async function startClaude(){
+  const [d, s] = await Promise.all([useReady("desktop", 7000), useReady("db", 9000)]);
+  desk = d; db = s;
+  if(desk && desk.childProcess){
+    try{ isWin = /win/i.test(await desk.os.platform()); }catch(e){}
+    desk.app.dock.setIcon(drawIcon()).catch(() => {});
+    let st = "unavailable"; try{ st = await desk.permissions.state("full-access"); }catch(e){}
+    if(st === "unavailable"){ await sleep(1500); try{ st = await desk.permissions.state("full-access"); }catch(e){} }
+    MODE = st === "granted" ? "desktop" : "connect";
+    if(MODE === "connect"){ pill("stale", "Not connected"); note(`This PC app pulls Sleeper and keeps your phone up to date. <button type="button" data-act="connect">Connect to Sleeper</button>`); return; }
+    if(db) db.doc("kick/ask").onSnapshot(snap => { const a = snap.exists && snap.data().at; if(a && a > (lastOk || 0)) refresh("phone"); }, () => {});
+    refresh("open"); return;
+  }
+  if(db){
+    MODE = "relay";
+    if(!R){ $("verdict").className = "verdict"; $("verdict").innerHTML = "<b>Waiting for your PC</b><span>Kickoff Check on your PC sends the first check here</span>"; $("count").textContent = "--:--"; $("when").textContent = "The schedule arrives with the first check."; }
+    let first = true;
+    db.doc("kick/snap").onSnapshot(snap => { if(snap.exists){ R = JSON.parse(JSON.stringify(snap.data())); lastOk = R.at; LS.set("last", R); render(); relayPill(); if(R.at >= askAt) note(""); } if(first){ first = false; if(!R || Date.now() - R.at > 2 * 6e4) askPC(); } }, () => {});
+    setInterval(relayPill, 3e4);
+    $("auto").innerHTML = "From your PC<br>Tap to ask";
+    if(desk && desk.install){ try{ const st = await desk.install.state(); if(st === "available") showAct("Install on this PC", () => desk.install.request()); }catch(e){} }
+    $("modeLine").textContent = "In Claude, live data comes from Kickoff Check running on your PC. The GitHub version on your phone reads Sleeper itself.";
+    return;
+  }
+  MODE = "off"; pill("off", "Offline"); note("This copy can't reach Sleeper here. Open the GitHub version, or the PC app.");
+}
+function showAct(label, fn){ const a = $("act"); a.textContent = label; a.classList.remove("hidden"); a.onclick = fn; }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act=connect]"); if(!b || !desk) return;
+  b.disabled = true;
+  try{ const st = await desk.permissions.request(["full-access", "notifications"]); if(st["full-access"] === "granted") location.reload(); else note("Not allowed yet. Open the app's Permissions to turn on full access."); }catch(err){ note("Couldn't ask: " + esc(err.message || err)); }
+});
+
+/* ---------------- install on the phone (GitHub version) ---------------- */
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showAct("Install on this phone", async () => { installEvt.prompt(); await installEvt.userChoice; $("act").classList.add("hidden"); }); });
+function drawIcon(){ const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); g.fillStyle = "#0c3a2b"; g.beginPath(); g.roundRect(0, 0, 256, 256, 52); g.fill(); g.strokeStyle = "rgba(244,241,232,.25)"; g.lineWidth = 6; [70, 128, 186].forEach(y => { g.beginPath(); g.moveTo(28, y); g.lineTo(228, y); g.stroke(); }); g.fillStyle = "#f4f1e8"; g.fillRect(88, 40, 12, 178); g.fillStyle = "#ffd03a"; g.beginPath(); g.moveTo(100, 46); g.quadraticCurveTo(150, 30, 196, 60); g.lineTo(186, 120); g.quadraticCurveTo(146, 96, 100, 116); g.closePath(); g.fill(); return c.toDataURL("image/png"); }
+
+/* ---------------- start ---------------- */
+(async function start(){
+  if(R){ render(); pill("stale", "Saved " + tm(R.at)); }
+  try{ if("serviceWorker" in navigator && location.protocol === "https:" && !/claude|anthropic/i.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {}); }catch(e){}
+  const direct = await within(fetch(SL + "/state/nfl", {cache:"no-store"}).then(r => r.ok, () => false), 6000);
+  if(direct){ MODE = "direct"; $("modeLine").textContent = "Reads Sleeper and ESPN directly every time it opens."; refresh("open"); return; }
+  startClaude();
+})();
+}
+</script>
+</body>
+</html>
