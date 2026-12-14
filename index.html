@@ -91,6 +91,17 @@ button{cursor:pointer}
         <small class="autoT">Auto refresh</small>
       </div>
     </div>
+    <div class="grid hidden" data-tab="t">
+      <div>
+        <div class="lab">Tanking check · A.2.h</div>
+        <div class="sv" id="tVerdict">Checking…</div>
+        <div class="when" id="tWhen">Starters 50%+ below the best bench option for their slot.</div>
+      </div>
+      <div class="wheel">
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <small class="autoT">Auto refresh</small>
+      </div>
+    </div>
     <div class="note hidden" id="note"></div>
   </div>
 </header>
@@ -107,12 +118,15 @@ h2 em{font-style:normal;color:var(--flag)}
 .card.locked{border-left-color:var(--red)}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .card .tm{font-size:17px;font-weight:750;letter-spacing:-.005em}
-.code{font-size:12.5px;font-weight:700;font-stretch:75%;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(255,208,58,.16);color:var(--flag);white-space:nowrap}
+.code{font-size:12.5px;font-weight:700;font-stretch:75%;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(255,208,58,.16);color:var(--flag);max-width:58%;text-align:right;flex:none}
 .locked .code{background:rgba(255,106,87,.16);color:var(--red)}
 .what{margin-top:4px;font-size:15.5px}
 .what b{font-weight:700}
 .fix{margin-top:6px;font-size:14.5px;color:var(--ok);font-weight:600}
 .fix.none{color:var(--mute);font-weight:500}
+.sevl{margin-top:6px;font-size:13.5px;font-weight:700}
+.sevl.pen{color:var(--red)}.sevl.shame{color:var(--flag)}.sevl.unsure{color:var(--flag)}.sevl.check{color:var(--mute)}
+.ok{color:var(--ok);font-weight:700}
 .empty{background:var(--card);border-radius:12px;padding:16px;font-weight:600;color:var(--ok)}
 details.more{margin-top:10px;background:rgba(0,0,0,.14);border-radius:12px;padding:2px 14px}
 details.more summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;cursor:pointer}
@@ -126,7 +140,8 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
   <p class="sub">Starters whose games haven't kicked off yet, so the lineup can still change. Each card names the rule and a healthy bench player to start instead.</p>
   <div id="fixes"></div>
   <details class="more hidden" id="watchBox"><summary id="watchH">Watch list</summary><div id="watch"></div></details>
-  <details class="more hidden" id="lockBox"><summary id="lockH">Locked with a problem</summary><div id="locked"></div></details>
+  <details class="more hidden" id="lockBox"><summary id="lockH">Locked with a problem</summary><p class="sub" style="margin:0 0 6px">Ruled Out 24+ hours before kickoff: penalty (A.2.b.e). Ruled Out within 24 hours: shame only (A.2.b.e.i). Hurt during the game: passes. Tanking flags (A.2.h) land here too.</p><div id="locked"></div></details>
+  <details class="more hidden" id="passBox"><summary id="passH">Passed</summary><p class="sub" style="margin:0 0 6px">These starters played, then were ruled Out or moved to IR: hurt in the game. Not the manager's fault, so the lineup counts as competitive.</p><div id="passes"></div></details>
 </section>
 
 <style>
@@ -266,6 +281,74 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </div>
 
 <style>
+.seg{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.seg button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:var(--turf)}
+.tl{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;gap:6px;margin:4px 0 8px}
+.tl div{border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.18);color:var(--mute);line-height:1.25}
+.tl div.on{background:rgba(255,208,58,.16);color:var(--flag)}
+.tl div.now{box-shadow:0 0 0 2px var(--chalk) inset}
+.tl small{display:block;font-weight:500;font-size:12px}
+.tf{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--red)}
+.tf.mine{box-shadow:0 0 0 2px var(--flag) inset}
+.tf .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tf .tm{font-size:17px;font-weight:750}
+.tf.info{border-left-color:var(--faint)}.tf.info .pc{color:var(--mute)}
+.tf .pc{font-size:22px;font-weight:850;font-stretch:72%;color:var(--red)}
+.tf .vs{margin-top:4px;font-size:15px}
+.tf .vs b{font-weight:700}
+.tf .gmL{font-size:12.5px;color:var(--mute);margin-top:4px}
+.tr{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.tr .sl{font-size:12px;font-weight:700;font-stretch:75%;color:var(--mute)}
+.tr .pn small{display:block;font-size:12.5px;color:var(--mute)}
+.tr .pv{text-align:right;font-weight:800;font-stretch:80%;font-size:16px}
+.tr .pv.tk{color:var(--red)}.tr .pv.cl{color:var(--flag)}.tr .pv.na{color:var(--faint);font-weight:600;font-size:13px}
+.dvb{grid-column:2/4;position:relative;height:8px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden}
+.dvb i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:4px}
+.dvb i.cl{background:var(--flag)}.dvb i.tk{background:var(--red)}
+.dvb b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--chalk)}
+.tsum{font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}
+.tsum.tk{color:var(--red)}.tsum.cl{color:var(--flag)}
+</style>
+<div data-tab="t" class="hidden">
+<div class="cols">
+<div>
+<section>
+  <div class="seg" id="tWeeks" role="group" aria-label="Week"></div>
+  <h2 id="tFlagsH">Flagged starters</h2>
+  <p class="sub" id="tFlagsSub">Starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h).</p>
+  <div id="tFlags"></div>
+  <details class="more hidden" id="tCloseBox"><summary id="tCloseH">Close calls</summary><p class="sub" style="margin:0 0 6px">40-49.9% below: inside the line, so it's the manager's call (A.2.h).</p><div id="tClose"></div></details>
+</section>
+<section>
+  <h2>Every team</h2>
+  <p class="sub">Each starter against the best bench option for his slot. The bar shows how far below that option he projects; the white mark is the 50% line.</p>
+  <div id="tTeams"></div>
+</section>
+</div>
+<div>
+<section>
+  <h2>When it applies</h2>
+  <div class="tl" id="tLine"></div>
+  <p class="sub" id="tDeadline"></p>
+</section>
+<section>
+  <h2>How it's measured</h2>
+  <div class="guide">
+    <div><b>The line: 50%</b><span>A starter projected 50% or more below the best bench option for his slot is tanking. Under 50% is a high-risk, high-reward call left to the manager (A.2.h).</span></div>
+    <div><b>Same slot</b><span>QB, RB, WR, TE, DL, LB and DB compare within the position. FLEX: RB, WR or TE. Superflex: QB, RB, WR or TE. IDP flex: DL, LB or DB. A player listed at two positions counts for both.</span></div>
+    <div><b>Bench options</b><span>Anyone on the active bench who could have played that week. Left out: IR, taxi squad, players on bye, and players who were Out or inactive for their game.</span></div>
+    <div><b>Starters who couldn't play</b><span>A starter who was Out, on IR, suspended, on bye or inactive is a missing starter under A.2.b, judged by when he was ruled Out. He isn't counted again as tanking.</span></div>
+    <div><b>Projections</b><span>Sleeper's projections, scored with the rule book's scoring and compared to a tenth of a point. Exactly half counts as 50%.</span></div>
+    <div><b>Who's judged</b><span>Every team in Weeks 15-17, by the commissioner's Dec 14, 2026 ruling, including playoff byes and seeds 13-14.</span></div>
+    <div class="sh"><b>Penalties (A.2.a)</b><span>1st offense: $50 FAAB. 2nd: draft slot moves back 2 for all picks owned. 3rd and after: loss of a future pick. Only after the commissioner reviews the flag.</span></div>
+  </div>
+</section>
+</div>
+</div>
+</div>
+
+<style>
 footer{padding:26px 0 calc(env(safe-area-inset-bottom) + 36px);font-size:13.5px;color:var(--mute)}
 footer p{margin:6px 0}
 footer .set{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -274,19 +357,20 @@ footer button.go{background:var(--flag);color:var(--turf);border:0;font-weight:8
 footer label{display:grid;gap:4px;font-weight:600}
 </style>
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr;background:#082a1f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr;background:#082a1f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--mute);font-size:13px;font-weight:700}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--flag)}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:380px;transform:translateX(-50%);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}body{padding-bottom:100px}}
+@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:480px;transform:translateX(-50%);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}body{padding-bottom:100px}}
 </style>
 <nav class="tabs" role="tablist" aria-label="App sections">
   <button type="button" role="tab" data-go="k" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Kickoff</button>
   <button type="button" role="tab" data-go="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg>Seeding</button>
+  <button type="button" role="tab" data-go="t" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-3"/><path d="M3 9.5h18" stroke-dasharray="2 2.5"/></svg>Tanking</button>
 </nav>
 <footer class="w">
-  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h after the Week 14 deadline.</p>
+  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h (tanking) in Weeks 15-17 after the Week 14 trade deadline.</p>
   <p id="modeLine"></p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
@@ -303,9 +387,9 @@ const BOOK = {
   scoring:{pass_yd:.04,pass_td:4,pass_2pt:2,pass_int:-2,pass_int_td:-2,rush_yd:.1,rush_td:6,rush_fd:.5,rush_2pt:2,rec:.5,bonus_rec_te:.5,rec_yd:.1,rec_td:6,rec_fd:.5,rec_2pt:2,fum:-1,fum_lost:-2,st_td:8,st_ff:2.5,st_fum_rec:3,st_tkl_solo:1,kr_yd:.04,pr_yd:.04,idp_def_td:6,idp_sack:4,idp_qb_hit:1.5,idp_tkl_solo:1,idp_tkl_ast:.5,idp_tkl_loss:.5,idp_pass_def:3,idp_int:5,idp_int_ret_yd:.04,idp_ff:2.5,idp_fum_rec:3,idp_fum_ret_yd:.04,idp_blk_kick:5,idp_safe:5},
   elig:{QB:["QB"],RB:["RB"],WR:["WR"],TE:["TE"],K:["K"],FLEX:["RB","WR","TE"],WRRB_FLEX:["RB","WR"],REC_FLEX:["WR","TE"],SUPER_FLEX:["QB","RB","WR","TE"],DL:["DL","DE","DT"],LB:["LB","ILB","OLB","MLB"],DB:["DB","CB","S","SS","FS"],IDP_FLEX:["DL","DE","DT","LB","ILB","OLB","MLB","DB","CB","S","SS","FS"]},
   offense:["QB","RB","WR","TE","FLEX","SUPER_FLEX","WRRB_FLEX","REC_FLEX"],
-  deadlineWeek:14, tankPct:.5, lineupPct:.15
+  deadlineWeek:14, lastWeek:17, tankPct:.5, lineupPct:.15
 };
-const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
+const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.e.i":"Out on game day","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
 const DEFAULT_LEAGUE = "1394899688020267008", DEFAULT_MINE = 1;
 const SL = "https://api.sleeper.app/v1";
 const $ = id => document.getElementById(id);
@@ -346,7 +430,113 @@ async function text(url){
 }
 const json = async url => JSON.parse(await text(url));
 
+/*LCLINEUP*/
+/* LC lineup rules, shared by Kickoff Check and the Commissioners Toolbox.
+   Rule Book v1.2.3, A.2.b.e and A.2.h, with the commissioner's rulings of Dec 14, 2026:
+   - A starter ruled Out 24+ hours before his kickoff = penalty (A.2.b.e).
+   - Ruled Out within the last 24 hours before kickoff = shame only (A.2.b.e.i).
+   - Hurt during his game (he played, then went Out) = passes. Not the manager's fault.
+   - Tanking (A.2.h) is judged for every team, Weeks 15-17 (after the Week 14 trade deadline). */
+var LCLineup = (function(){
+  var DAY = 864e5;
+  var CANT = /^(Out|IR|PUP|NFI|Sus|NA|DNR|COV)$/;   // injury tags that mean he can't play
+
+  /* When was a starter ruled Out?
+     o.k        his kickoff (ms)
+     o.at       when the status we have now was fetched
+     o.outNow   Sleeper shows him Out now
+     o.played   true = active in his game, false = his game is over and he wasn't active, null = not known
+     o.final    his game is over
+     o.runs     what the app saw before kickoff: [[status, firstSeen, lastSeen], ...], oldest first
+     o.nu       Sleeper's latest news time for him. A status change comes with news, so he was ruled Out no later than this.
+     r: "pass" (played: hurt in the game), "penalty" (Out 24+ h before kickoff), "shame" (Out in the last 24 h),
+        "unsure" (Out at kickoff, not sure if 24+ h), "wait" (game on, no stats yet), "check" (game over, no stats), "none". */
+  function outRuling(o){
+    var k = o.k, locked = o.at >= k, nu = o.nu == null ? null : o.nu;
+    var runs = (o.runs || []).filter(function(x){ return x[1] < k; }).map(function(x){ return x.slice(); });
+    var l0 = runs[runs.length - 1];
+    if(o.played === true) return {r:o.outNow ? "pass" : "none"};   // he played: a later Out is from the game
+    if(!locked){
+      if(!o.outNow) return {r:"none"};
+      if(l0 && l0[0] === "Out") l0[2] = Math.max(l0[2], o.at); else runs.push(["Out", o.at, o.at]);
+    }
+    var last = runs[runs.length - 1], lastOut = !!last && last[0] === "Out";
+    if(locked){
+      if(lastOut){
+        // Seen Out before kickoff. News since then means he may have been cleared, unless he didn't play.
+        if(!(nu === null || nu <= last[2] || o.played === false)) return {r:o.final ? "check" : "wait", lo:last[2]};
+      } else {
+        if(!o.outNow) return {r:"none"};
+        if(o.played !== false && !(nu !== null && nu < k && (!last || nu > last[2]))) return {r:o.final ? "check" : "wait", lo:last ? last[2] : null};
+      }
+    }
+    // He was ruled Out (for the last time before kickoff) after lo and no later than hi.
+    var i = runs.length - 1; while(i >= 0 && runs[i][0] === "Out") i--;
+    var lo = i >= 0 ? runs[i][2] : -Infinity, cap = locked ? k : o.at, hi;
+    if(lastOut){ var t1 = runs[i + 1][1]; hi = nu === null || nu <= t1 ? t1 : nu; }   // news after the first Out sighting: he may have been cleared and ruled Out again
+    else hi = nu !== null && nu > lo ? nu : cap;
+    if(hi > cap) hi = cap;
+    var line = k - DAY, loS = i >= 0 ? runs[i][0] : null;
+    if(hi <= line) return {r:"penalty", lo:lo, hi:hi, loS:loS};
+    if(lo >= line) return {r:"shame", lo:lo, hi:hi, loS:loS};
+    return {r:"unsure", lo:lo, hi:hi, loS:loS};
+  }
+
+  /* Add one sighting of a player's status (taken before his kickoff) to his runs. */
+  function logSight(runs, status, t){
+    runs = runs || []; var s = status === "Out" ? "Out" : (status || "ok"), last = runs[runs.length - 1];
+    if(last && t <= last[2]) return runs;
+    if(last && (last[0] === "Out") === (s === "Out")){ last[2] = t; last[0] = s; }
+    else runs.push([s, t, t]);
+    return runs;
+  }
+
+  /* Tanking (A.2.h): each starter against the best bench option for the same slot.
+     slots[i] and starters[i] are the starting lineup. bench is the active bench (IR and taxi left out).
+     proj(pid) gives projected points; elig(pid, slot); avail(pid) is false when that player couldn't have played
+     (bye, Out, IR, suspended, inactive). A starter who couldn't play is a missing starter under A.2.b, judged there with
+     the Out-timing ruling, not a tanking call. Points are compared in tenths. Tanking: half or less of the option. */
+  function tankTeam(slots, starters, bench, proj, elig, avail){
+    var t10 = function(v){ return Math.round((+v || 0) * 10); };
+    return slots.map(function(slot, i){
+      var pid = starters[i];
+      if(!pid || pid === "0") return {slot:slot, pid:null, empty:true};
+      var S = t10(proj(pid)), best = null, A = 0, out = !avail(pid);
+      bench.forEach(function(b){ if(b === pid || !elig(b, slot) || !avail(b)) return; var v = t10(proj(b)); if(v > A){ A = v; best = b; } });
+      var dev = A > 0 ? (A - S) / A : null, tank = !out && A > 0 && 2 * S <= A;
+      return {slot:slot, pid:pid, j:S / 10, alt:best, aj:A / 10, dev:dev, pct:dev == null ? null : Math.floor(dev * 1000 + 1e-9) / 10, tank:tank, close:!out && !tank && dev != null && dev >= 0.4, out:out};
+    });
+  }
+
+  /* Is the tanking policy in effect for a week? The trade deadline is the end of Week 14's last game (B.3.e), so Weeks 15-17. */
+  function tankEffect(week, deadlineWeek, lastWeek){
+    if(week <= deadlineWeek) return {on:false, why:"before"};
+    if(week > lastWeek) return {on:false, why:"after"};
+    return {on:true};
+  }
+
+  return {outRuling:outRuling, logSight:logSight, tankTeam:tankTeam, tankEffect:tankEffect, CANT:CANT, DAY:DAY};
+})();
+/*/LCLINEUP*/
+
 /* ---------------- one pull: everything the check needs ---------------- */
+const STAT_POS = ["QB","RB","WR","TE","DL","LB","DB"].map(p => "position[]=" + p).join("&");
+function espnGames(espn){
+  const games = {};
+  ((espn && espn.events) || []).forEach(e => {
+    const c = e.competitions && e.competitions[0]; if(!c) return;
+    const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
+    const g = {k:Date.parse(e.date), st:e.status.type.state, h:espnAb(h.team.abbreviation), a:espnAb(a.team.abbreviation), d:e.status.type.shortDetail};
+    games[g.h] = g; games[g.a] = g;
+  });
+  return games;
+}
+// Who was active in each game, from Sleeper's weekly stats. Teams with no stats yet are left out, so nobody is called inactive too early.
+function activeFrom(rows, keep){
+  const act = {}, teams = {};
+  (rows || []).forEach(x => { const s = x && x.stats; if(!s) return; if(s.gms_active > 0 || s.gp > 0 || s.off_snp > 0 || s.def_snp > 0 || s.st_snp > 0){ if(!keep || keep.has(x.player_id)) act[x.player_id] = 1; if(x.team) teams[x.team] = 1; } });
+  return {act, teams};
+}
 async function pull(){
   const L = league(), now = Date.now();
   const state = await json(SL + "/state/nfl");
@@ -359,59 +549,103 @@ async function pull(){
     json(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`)
   ]);
   if(!lg || !lg.roster_positions) throw new Error("Sleeper doesn't know league " + L);
-  const ids = new Set(); rosters.forEach(r => (r.players || []).forEach(p => ids.add(p)));
-  // Players: injury status matters most near kickoff, so the 15 MB file is refreshed every 10 minutes then, hourly otherwise.
-  let P = await kv.get("players");
-  const need = !P || now - P.at > (near ? 6e5 : 36e5) || [...ids].some(id => !(id in P.v));
-  if(need){
-    const all = await json(SL + "/players/nfl"), v = {};
-    ids.forEach(id => { const p = all[id]; if(p) v[id] = {n:p.full_name || ((p.first_name || "") + " " + (p.last_name || "")).trim(), p:p.position, fp:p.fantasy_positions, t:p.team, i:p.injury_status || "", s:p.status || "", y:p.years_exp}; });
-    P = {at:now, v}; kv.set("players", P);
-  }
-  let PJ = await kv.get("proj:" + season + ":" + week);
-  if(!PJ || now - PJ.at > (near ? 12e5 : 72e5)){
-    const pos = ["QB","RB","WR","TE","DL","LB","DB"].map(p => "position[]=" + p).join("&"), v = {};
-    try{
-      const raw = await json(`https://api.sleeper.app/projections/nfl/${season}/${week}?season_type=regular&${pos}&order_by=ppr`);
-      raw.forEach(x => { if(x && ids.has(x.player_id) && x.stats) v[x.player_id] = pts(x.stats, (x.player && x.player.position) || (P.v[x.player_id] || {}).p); });
-      PJ = {at:now, v}; kv.set("proj:" + season + ":" + week, PJ);
-    }catch(e){ PJ = PJ || {at:0, v:{}}; }
-  }
   // Seeding needs every week's scores: finished weeks are kept a day, last week 30 min (stat corrections), this week is live.
   const M = {}; M[week] = mus;
   const top = Math.min(17, week);
   await Promise.all(Array.from({length:top}, (_, i) => i + 1).filter(w => w !== week).map(async w => {
     try{ M[w] = await small("m:" + L + ":" + w, SL + "/league/" + L + "/matchups/" + w, w < week - 1 ? 864e5 : 18e5); }catch(e){}
   }));
+  const pw = week - 1, prevTank = LCLineup.tankEffect(pw, BOOK.deadlineWeek, BOOK.lastWeek).on;
+  const ids = new Set(); rosters.forEach(r => (r.players || []).forEach(p => ids.add(p)));
+  (mus || []).concat(prevTank ? M[pw] || [] : []).forEach(m => (m.players || []).concat(m.starters || []).forEach(p => { if(p && p !== "0") ids.add(p); }));
+  // Players: injury status matters most near kickoff, so the 15 MB file is refreshed every 10 minutes then, hourly otherwise.
+  let P = await kv.get("players");
+  const need = !P || now - P.at > (near ? 6e5 : 36e5) || [...ids].some(id => !(id in P.v));
+  if(need){
+    const all = await json(SL + "/players/nfl"), v = {};
+    ids.forEach(id => { const p = all[id]; if(p) v[id] = {n:p.full_name || ((p.first_name || "") + " " + (p.last_name || "")).trim(), p:p.position, fp:p.fantasy_positions, t:p.team, i:p.injury_status || "", s:p.status || "", y:p.years_exp, nu:+p.news_updated || null}; });
+    P = {at:now, v}; kv.set("players", P);
+  }
+  const games = espnGames(espn);
+  // What each player's status was before his kickoff, as this app saw it (A.2.b.e: when was he ruled Out?).
+  const LOGK = "log:" + L + ":" + season + ":" + week, LOG = (await kv.get(LOGK)) || {};
+  let logged = false;
+  ids.forEach(id => { const p = P.v[id], g = p && games[p.t]; if(!g || P.at >= g.k) return; const was = JSON.stringify(LOG[id] || null); LOG[id] = LCLineup.logSight(LOG[id], p.i, P.at); if(JSON.stringify(LOG[id]) !== was) logged = true; });
+  if(logged) kv.set(LOGK, LOG);
+  const proj = async (w, ttl) => {
+    const key = "proj:" + season + ":" + w; let c = await kv.get(key);
+    if(c && now - c.at < ttl) return c.v;
+    try{
+      const raw = await json(`https://api.sleeper.app/projections/nfl/${season}/${w}?season_type=regular&${STAT_POS}&order_by=ppr`), v = {};
+      raw.forEach(x => { if(x && ids.has(x.player_id) && x.stats) v[x.player_id] = pts(x.stats, (x.player && x.player.position) || (P.v[x.player_id] || {}).p); });
+      kv.set(key, {at:now, v}); return v;
+    }catch(e){ return c ? c.v : {}; }
+  };
+  const stats = async (w, ttl) => {
+    const key = "st:" + season + ":" + w, c = await kv.get(key);
+    if(c && now - c.at < ttl) return c.v;
+    try{ const v = activeFrom(await json(`https://api.sleeper.app/stats/nfl/${season}/${w}?season_type=regular&${STAT_POS}`), ids); kv.set(key, {at:now, v}); return v; }catch(e){ return c ? c.v : null; }
+  };
+  const PJ = await proj(week, near ? 12e5 : 72e5);
+  const g0 = Object.values(games), started = g0.some(g => g.st !== "pre" || now >= g.k), live = g0.some(g => g.st === "in");
+  const ACT = started ? await stats(week, live ? 18e4 : 9e5) : null;
   let wb = []; try{ wb = await small("wb:" + L, SL + "/league/" + L + "/winners_bracket", 6e5) || []; }catch(e){}
   let tp = []; try{ tp = await small("tp:" + L, SL + "/league/" + L + "/traded_picks", 6e5) || []; }catch(e){}
-  const R = check({now, season, week, state, lg, users, rosters, mus, espn, P:P.v, PJ:PJ.v, pAt:P.at});
+  const R = check({now, season, week, state, lg, users, rosters, mus, espn, games, P:P.v, PJ, pAt:P.at, LOG, ACT});
+  if(prevTank){
+    const [pj, act] = await Promise.all([proj(pw, 864e5), stats(pw, 36e5)]);
+    R.tank.push(tankWeek({week:pw, mus:M[pw] || [], rosters, users, rp:lg.roster_positions || [], P:P.v, PJ:pj, avail:pid => act ? !!act.act[pid] : true, note:act ? "" : "no game data"}));
+  }
   R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, tp});
   return R;
 }
 function pts(st, pos){ let t = 0; for(const k in BOOK.scoring){ if(k === "bonus_rec_te" && pos !== "TE") continue; if(st[k]) t += BOOK.scoring[k] * st[k]; } return Math.round(t * 10) / 10; }
 function elig(p, slot){ const e = BOOK.elig[slot]; if(!e || !p) return false; return (p.fp && p.fp.length ? p.fp : [p.p]).some(x => e.includes(x)); }
+const teamName = (users, r) => { const u = (users || []).find(x => x.user_id === r.owner_id) || {}; return (u.metadata && u.metadata.team_name) || u.display_name || "Team " + r.roster_id; };
+
+/* ---------------- tanking (A.2.h) for one week, every team ---------------- */
+function tankWeek(o){
+  const eff = LCLineup.tankEffect(o.week, BOOK.deadlineWeek, BOOK.lastWeek), slots = (o.rp || []).filter(s => s !== "BN");
+  const byRid = {}; (o.mus || []).forEach(m => byRid[m.roster_id] = m);
+  const nm = pid => (o.P[pid] || {}).n || "#" + pid;
+  const teams = o.rosters.map(r => {
+    const m = byRid[r.roster_id], name = teamName(o.users, r);
+    if(!m || !(m.starters || []).length) return {rid:r.roster_id, name, rows:[], flags:0, close:0, none:true};
+    const st = m.starters || [], on = new Set(st), out = new Set((r.taxi || []).concat(r.reserve || []));
+    const bench = (m.players && m.players.length ? m.players : r.players || []).filter(pid => !on.has(pid) && !out.has(pid));
+    const rows = LCLineup.tankTeam(slots, st, bench, pid => o.PJ[pid] || 0, (pid, slot) => elig(o.P[pid], slot), o.avail).map(x => x.empty ? {s:x.slot, e:1} :
+      {s:x.slot, p:x.pid, n:nm(x.pid), pos:(o.P[x.pid] || {}).p || "", j:x.j, a:x.alt ? nm(x.alt) : "", ap:x.alt ? (o.P[x.alt] || {}).p || "" : "", aj:x.aj, pct:x.pct, tk:x.tank ? 1 : 0, cl:x.close ? 1 : 0, o:x.out ? 1 : 0});
+    return {rid:r.roster_id, name, rows, flags:rows.filter(x => x.tk).length, close:rows.filter(x => x.cl).length};
+  });
+  return {week:o.week, on:eff.on, why:eff.why || "", note:o.note || "", teams};
+}
 
 /* ---------------- the check ---------------- */
 function check(D){
-  const {now, P, PJ} = D, rp = D.lg.roster_positions || [];
-  const games = {}, wins = {};
-  (D.espn.events || []).forEach(e => {
-    const c = e.competitions && e.competitions[0]; if(!c) return;
-    const k = Date.parse(e.date), st = e.status.type.state;
-    const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
-    const g = {k, st, h:espnAb(h.team.abbreviation), a:espnAb(a.team.abbreviation), d:e.status.type.shortDetail};
-    games[g.h] = g; games[g.a] = g; (wins[k] = wins[k] || []).push(g);
-  });
+  const {now, P, PJ} = D, LOG = D.LOG || {}, ACT = D.ACT || null, rp = D.lg.roster_positions || [];
+  const games = D.games || espnGames(D.espn), wins = {};
+  new Set(Object.values(games)).forEach(g => (wins[g.k] = wins[g.k] || []).push(g));
   const byes = ((D.espn.week || {}).teamsOnBye || []).map(t => espnAb(t.abbreviation));
   const known = Object.keys(games).length > 0;   // without a schedule, nobody is called on bye or locked
   const locked = g => !!g && (g.st !== "pre" || now >= g.k);
   const users = {}; (D.users || []).forEach(u => users[u.user_id] = u);
   const ros = {}; D.rosters.forEach(r => ros[r.roster_id] = r);
-  const post = D.week > BOOK.deadlineWeek;
+  const tankOn = LCLineup.tankEffect(D.week, BOOK.deadlineWeek, BOOK.lastWeek).on;
   const lastKick = Math.max(0, ...Object.keys(wins).map(Number).filter(k => wins[k].some(g => !locked(g))));
-  const issues = [], teams = [];
+  const issues = [], teams = [], passes = [];
+  // Did he play? true = active in his game; false = game over and he wasn't active; null = not known yet.
+  const playedOf = pid => { const p = P[pid], g = p && games[p.t]; if(!g || !locked(g) || !ACT) return null; if(ACT.act[pid]) return true; return ACT.teams[p.t] && g.st === "post" ? false : null; };
+  const atKick = (pid, g) => { const lr = (LOG[pid] || []).filter(x => x[1] < g.k).slice(-1)[0]; return lr ? (lr[0] === "ok" ? "" : lr[0]) : null; };
   const usable = (pid, r) => { const p = P[pid]; if(!p) return false; const g = games[p.t]; return !!g && !locked(g) && !/^(Out|IR|PUP|NFI|Sus|Doubtful)$/.test(p.i) && !/Suspend|Injured Reserve/i.test(p.s) && !(r.taxi || []).includes(pid) && !(r.reserve || []).includes(pid); };
+  // Could this bench player have played this week? (A.2.h options: no bye, not Out, not inactive)
+  const canPlay = pid => {
+    const p = P[pid]; if(!p || !p.t) return false;
+    const g = games[p.t]; if(known && (!g || byes.includes(p.t))) return false;
+    if(g && locked(g)){ const pl = playedOf(pid); if(pl !== null) return pl; const s = atKick(pid, g); if(s !== null) return !LCLineup.CANT.test(s); }
+    return !LCLineup.CANT.test(p.i) && !/Suspend|Injured Reserve/i.test(p.s);
+  };
+  const when = t => t === -Infinity || t == null ? "an unknown time" : dt(t);
+  const TW = tankWeek({week:D.week, mus:D.mus, rosters:D.rosters, users:D.users, rp, P, PJ, avail:canPlay});
   (D.mus || []).forEach(m => {
     const r = ros[m.roster_id]; if(!r) return;
     const u = users[r.owner_id] || {}, name = (u.metadata && u.metadata.team_name) || u.display_name || "Team " + r.roster_id;
@@ -422,30 +656,43 @@ function check(D){
     const best = (slot, any, skip) => { let b = null, bp = -1; bench.forEach(pid => { if((skip && taken.has(pid)) || !(any ? healthy(pid) : usable(pid, r)) || !elig(P[pid], slot)) return; const v = PJ[pid] || 0; if(v > bp){ bp = v; b = pid; } }); return b ? {pid:b, n:P[b].n, t:P[b].t, k:(games[P[b].t] || {}).k, j:bp} : null; };
     const rows = [], T = {rid:r.roster_id, name, owner:u.display_name || "", rec:`${(r.settings || {}).wins || 0}-${(r.settings || {}).losses || 0}`, rows, fix:0, lock:0, watch:0};
     const slots = rp.filter(s => s !== "BN");
+    const tk = ((TW.teams.find(x => x.rid === r.roster_id) || {}).rows) || [];
     slots.forEach((slot, i) => {
       const pid = st[i], row = {slot};
       if(!pid || pid === "0"){ row.n = "Open slot"; row.iss = {c:"A.2.b.d", t:"has no starter"}; }
       else {
         const p = P[pid] || {n:"#" + pid}, g = games[p.t];
         Object.assign(row, {pid, n:p.n, pos:p.p, t:p.t || "", k:g ? g.k : null, gs:g ? g.st : null, inj:p.i, j:PJ[pid] || 0, lk:locked(g)});
+        const pl = row.lk ? playedOf(pid) : null;
         if(!(r.players || []).includes(pid)) row.iss = {c:"A.2.b.a", t:"isn't on the roster"};
         else if(!p.t) row.iss = {c:"A.2.b.d", t:"has no NFL team"};
         else if(known && (byes.includes(p.t) || !g)) row.iss = {c:"A.2.b.d", t:"is on bye"};
-        else if(p.i === "Sus" || /Suspend/i.test(p.s)) row.iss = {c:"A.2.b.b", t:"is suspended"};
-        else if(/^(IR|PUP|NFI)$/.test(p.i) || /Injured Reserve/i.test(p.s)) row.iss = {c:"A.2.b.c", t:"is on injured reserve"};
-        else if(p.i === "Out") row.iss = {c:"A.2.b.e", t:"is ruled Out"};
-        else if(p.i === "Doubtful" || p.i === "Questionable") row.w = p.i;
+        else if(p.i === "Sus" || /Suspend/i.test(p.s)){ if(pl) row.pass = "played, then was suspended"; else row.iss = {c:"A.2.b.b", t:"is suspended"}; }
+        else if(/^(IR|PUP|NFI)$/.test(p.i) || /Injured Reserve/i.test(p.s)){ if(pl) row.pass = "played, then went on injured reserve: hurt in the game"; else row.iss = {c:"A.2.b.c", t:"is on injured reserve"}; }
+        else {
+          const wasOut = row.lk && atKick(pid, g) === "Out";
+          if(p.i === "Out" && !g) row.iss = {c:"A.2.b.e", sev:"unsure", t:"is ruled Out"};
+          else if(p.i === "Out" || wasOut){
+            const o = LCLineup.outRuling({k:g.k, at:row.lk ? Math.max(now, g.k) : D.pAt, outNow:p.i === "Out", played:pl, final:g.st === "post", runs:LOG[pid] || [], nu:p.nu});
+            const seen = o.loS && o.lo > -Infinity ? ` (listed ${o.loS === "ok" ? "healthy" : o.loS} at ${dt(o.lo)})` : "";
+            if(o.r === "pass") row.pass = "played, then was ruled Out: hurt in the game";
+            else if(o.r === "penalty") row.iss = {c:"A.2.b.e", sev:"pen", t:row.lk ? `was ruled Out by ${when(o.hi)}, 24+ hours before kickoff` : `is ruled Out (since ${when(o.hi)}, 24+ hours before kickoff)`};
+            else if(o.r === "shame") row.iss = {c:"A.2.b.e.i", sev:"shame", t:`was ruled Out within 24 hours of kickoff${seen}`};
+            else if(o.r === "unsure") row.iss = {c:"A.2.b.e", sev:"unsure", t:row.lk ? `was ruled Out ${o.lo > -Infinity ? "after " + dt(o.lo) + " and " : ""}by ${o.hi >= g.k ? "kickoff" : dt(o.hi)}${seen}. Shame at least; penalty if it was before ${dt(g.k - LCLineup.DAY)}` : `is ruled Out (known by ${dt(o.hi)})${seen}. Penalty if that began before ${dt(g.k - LCLineup.DAY)}, shame if after`};
+            else if(o.r === "wait" || o.r === "check") row.iss = {c:"A.2.b.e", sev:"check", t:`shows Out now. If he played, it passes; Sleeper has no stats for his game ${o.r === "wait" ? "yet" : "to confirm"}`};
+          }
+          else if(p.i === "Doubtful" || p.i === "Questionable") row.w = p.i;
+        }
       }
-      if(!row.iss && row.pid && post){
-        const alt = best(slot, row.lk);
-        if(alt && alt.j > 0 && row.j <= alt.j * (1 - BOOK.tankPct)) row.iss = {c:"A.2.h", t:`projects ${row.j.toFixed(1)}, half or less of ${alt.n}'s ${alt.j.toFixed(1)}`};
-      }
+      const tr = tk[i];
+      if(!row.iss && row.pid && tankOn && tr && tr.tk) row.iss = {c:"A.2.h", sev:"pen", t:`projects ${tr.j.toFixed(1)}, ${tr.pct.toFixed(1)}% below ${tr.a}'s ${tr.aj.toFixed(1)} (50% or more is tanking)`};
       if(row.iss){
         row.sug = row.lk ? null : best(slot, false, true); if(row.sug) taken.add(row.sug.pid);
         const due = row.lk ? null : row.k && !row.iss.c.match(/A\.2\.b\.d/) ? row.k : row.sug ? row.sug.k : lastKick || null;
-        const it = {rid:T.rid, team:name, slot, n:row.n, pos:row.pos, t:row.t, c:row.iss.c, why:row.iss.t, lk:!!row.lk, due, sug:row.sug};
+        const it = {rid:T.rid, team:name, slot, n:row.n, pos:row.pos, t:row.t, c:row.iss.c, sev:row.iss.sev || "pen", why:row.iss.t, lk:!!row.lk, due, sug:row.sug};
         issues.push(it); row.lk ? T.lock++ : T.fix++;
       } else if(row.w && !row.lk){ T.watch++; }
+      if(row.pass && row.lk) passes.push({rid:T.rid, team:name, slot, n:row.n, pos:row.pos, t:row.t, why:row.pass});
       rows.push(row);
     });
     // A.2.b.f: offense starters vs the best offense the active roster allows
@@ -459,7 +706,7 @@ function check(D){
     if(top > 0 && cur < top * (1 - BOOK.lineupPct)){
       const open = off.some(x => !x.lk);
       const add = picks.filter(pid => !set.has(pid)).map(pid => P[pid].n).slice(0, 3);
-      issues.push({rid:T.rid, team:name, slot:"Offense", n:"Starting offense", c:"A.2.b.f", why:`projects ${cur.toFixed(1)}, ${Math.round((1 - cur / top) * 100)}% under its best ${top.toFixed(1)}`, lk:!open, due:open ? Math.min(...off.filter(x => !x.lk && x.k).map(x => x.k), Infinity) : null, sug:add.length ? {n:"Start " + add.join(", "), text:true} : null});
+      issues.push({rid:T.rid, team:name, slot:"Offense", n:"Starting offense", c:"A.2.b.f", sev:"pen", why:`projects ${cur.toFixed(1)}, ${Math.round((1 - cur / top) * 100)}% under its best ${top.toFixed(1)}`, lk:!open, due:open ? Math.min(...off.filter(x => !x.lk && x.k).map(x => x.k), Infinity) : null, sug:add.length ? {n:"Start " + add.join(", "), text:true} : null});
       open ? T.fix++ : T.lock++;
     }
     teams.push(T);
@@ -471,7 +718,9 @@ function check(D){
     let starters = 0; teams.forEach(T => T.rows.forEach(x => { if(teamsIn.has(x.t)) starters++; }));
     return {k, n:gs.length, st:gs.every(g => g.st === "post") ? "post" : gs.some(g => g.st === "in") ? "in" : "pre", starters, fixes:issues.filter(i => !i.lk && i.due === k).length, games:gs.map(g => g.a + " @ " + g.h)};
   });
-  return {v:1, at:now, pAt:D.pAt, league:{id:D.lg.league_id, name:D.lg.name}, season:D.season, week:D.week, type:D.state.season_type, post, byes, windows:W, teams, issues};
+  const tank = [TW];
+  return {v:2, at:now, pAt:D.pAt, league:{id:D.lg.league_id, name:D.lg.name}, season:D.season, week:D.week, type:D.state.season_type, post:tankOn, byes, windows:W, teams, issues, passes, tank,
+    deadline:D.week === BOOK.deadlineWeek ? {closed:W.length > 0 && W.every(w => w.st === "post"), last:W.length ? W[W.length - 1].k : null} : null};
 }
 
 /* ---------------- playoff seeding by the rule book (H.1-H.4, D.2-D.3) ---------------- */
@@ -627,11 +876,14 @@ function render(){
   const groups = {}; open.forEach(i => { const k = i.due || 0; (groups[k] = groups[k] || []).push(i); });
   const card = i => `<div class="card${i.rid === my ? " mine" : ""}${i.lk ? " locked" : ""}"><div class="top"><span class="tm">${esc(i.team)}</span><span class="code">${esc(i.c)} ${esc(RULE[i.c] || "")}</span></div>
     <div class="what"><b>${esc(i.slot)}</b> · ${esc(i.n)}${i.t ? ` <span style="color:var(--mute)">(${esc(i.pos || "")}, ${esc(i.t)})</span>` : ""} ${esc(i.why)}</div>
-    ${i.lk ? "" : i.sug ? `<div class="fix">${i.sug.text ? esc(i.sug.n) : `Start ${esc(i.sug.n)} (${esc(i.sug.t)}, ${esc(dt(i.sug.k))}) · ${i.sug.j.toFixed(1)} proj`}</div>` : `<div class="fix none">No healthy bench player fits this slot: add one from free agency.</div>`}</div>`;
+    ${SEVL(i)}${i.lk ? "" : i.sug ? `<div class="fix">${i.sug.text ? esc(i.sug.n) : `Start ${esc(i.sug.n)} (${esc(i.sug.t)}, ${esc(dt(i.sug.k))}) · ${i.sug.j.toFixed(1)} proj`}</div>` : `<div class="fix none">No healthy bench player fits this slot: add one from free agency.</div>`}</div>`;
   $("fixes").innerHTML = open.length ? Object.keys(groups).map(Number).sort((a, b) => (a || 9e15) - (b || 9e15)).map(k => `<div class="due">${k ? "By " + esc(dt(k)) : "Before the last game"}<span data-left="${k}">${k ? "in " + fmtLeft(k - Date.now()) : ""}</span></div>` + groups[k].sort((a, b) => (b.rid === my) - (a.rid === my)).map(card).join("")).join("") : `<div class="empty">Nothing to fix. Every starter whose game is still to come is active and on the field.</div>`;
   const watch = []; R.teams.forEach(T => T.rows.forEach(x => { if(x.w && !x.lk) watch.push(`<div class="row"><b>${esc(T.name)}</b> · ${esc(x.slot)} ${esc(x.n)} (${esc(x.t)}) is <b>${esc(x.w)}</b> · ${x.k ? esc(dt(x.k)) : ""}</div>`); }));
   $("watchBox").classList.toggle("hidden", !watch.length); $("watchH").textContent = `Watch list: ${watch.length} questionable or doubtful starter${watch.length === 1 ? "" : "s"}`; $("watch").innerHTML = watch.join("");
   $("lockBox").classList.toggle("hidden", !lk.length); $("lockH").textContent = `Locked with a problem: ${lk.length} (for the commissioner)`; $("locked").innerHTML = lk.map(card).join("");
+  const ps = R.passes || [];
+  $("passBox").classList.toggle("hidden", !ps.length); $("passH").textContent = `Passed: ${ps.length} hurt during the game`;
+  $("passes").innerHTML = ps.map(x => `<div class="row"><b>${esc(x.team)}</b> · ${esc(x.slot)} ${esc(x.n)} (${esc(x.pos || "")}, ${esc(x.t)}) ${esc(x.why)}. <span class="ok">Passes</span></div>`).join("");
   const nk = nextKick(R, Date.now());
   $("byes").textContent = R.byes.length ? "On bye: " + R.byes.join(", ") + "." : "";
   $("wins").innerHTML = R.windows.map(w => `<div class="win ${w.st === "post" ? "done" : w.st === "in" ? "now" : w.k === nk ? "next" : ""}"><b>${esc(dt(w.k))}</b><span>${w.n} game${w.n > 1 ? "s" : ""} · ${w.starters} starters</span><span>${w.st === "post" ? "Final" : w.st === "in" ? "Live, locked" : w.fixes ? `<span class="x">${w.fixes} to fix</span>` : "All set"}</span></div>`).join("");
@@ -642,9 +894,71 @@ function render(){
     <div class="lu">${T.rows.map(x => `<div class="r${x.iss ? " bad" : ""}${x.lk ? " lk" : ""}"><span class="sl">${esc(x.slot.replace("SUPER_FLEX", "SFLEX").replace("IDP_FLEX", "IDP"))}</span><span class="pn">${esc(x.n)}<small>${esc([x.pos, x.t, x.iss ? x.iss.t : x.w].filter(Boolean).join(" · "))}</small></span><span class="gt">${x.k ? (x.lk ? "Locked" : esc(dt(x.k))) : "-"}<br>${x.pid ? (x.j || 0).toFixed(1) : ""}</span></div>`).join("")}
     ${T.rid === my ? "" : `<button type="button" class="mine" data-mine="${T.rid}">This is my team</button>`}</div></details>`; }).join("");
   renderSeed();
+  renderTank();
   const sel = $("mySel"); sel.innerHTML = R.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(T => `<option value="${T.rid}"${T.rid === my ? " selected" : ""}>${esc(T.name)}</option>`).join("");
   tick();
 }
+
+const SEV = {pen:"Penalty if confirmed (A.2.a)", shame:"Shame only, no penalty (A.2.b.e.i)", unsure:"Check: shame at least, penalty if 24+ hours", check:"Check after his game"};
+function SEVL(i){
+  if(i.lk) return `<div class="sevl ${esc(i.sev || "pen")}">${esc(SEV[i.sev || "pen"])}</div>`;
+  if(/^A\.2\.b\.e/.test(i.c)) return `<div class="sevl ${esc(i.sev)}">${i.sev === "pen" ? "Penalty if he's still starting at kickoff" : i.sev === "shame" ? "Shame if he's still starting at kickoff" : "Fix it: a penalty if he was ruled Out 24+ hours before kickoff"}</div>`;
+  return "";
+}
+
+/* ---------------- tanking tab ---------------- */
+function gameOf(rid, w){
+  const S = R && R.seed; if(!S || !S.bracket || !S.seeds) return "";
+  const me = S.seeds.find(x => x.rid === rid); if(!me) return "";
+  const seed = me.seed, g = S.bracket.champ.concat(S.bracket.cons).find(g => g.a && (g.a === seed || g.b === seed) && (g.w === String(w) || (g.w === "16+17" && (w === 16 || w === 17))));
+  if(g) return "Week " + w + ": " + g.label.replace(/ \(D\.[^)]*\)/, "");
+  if(w === 15 && seed <= 2) return "Week 15: playoff bye";
+  if(w === 15 && (seed === 7 || seed === 8)) return "Week 15: consolation bye";
+  if(seed >= 13) return "No bracket game";
+  return "";
+}
+function renderTank(){
+  const TK = (R && R.tank) || []; if(!TK.length){ $("tVerdict").textContent = "Needs a refresh"; return; }
+  let w = +LS.get("tw", 0); if(!TK.some(x => x.week === w)) w = (TK.find(x => x.on) || TK[0]).week;
+  const T = TK.find(x => x.week === w), my = mine();
+  $("tWeeks").innerHTML = TK.length > 1 ? TK.slice().sort((a, b) => b.week - a.week).map(x => `<button type="button" data-tw="${x.week}" aria-pressed="${x.week === w}">Week ${x.week}${x.week === R.week ? " · now" : ""}</button>`).join("") : "";
+  const flags = [], close = [];
+  T.teams.forEach(t => t.rows.forEach(x => { if(x.tk) flags.push([t, x]); else if(x.cl) close.push([t, x]); }));
+  flags.sort((a, b) => (b[0].rid === my) - (a[0].rid === my) || b[1].pct - a[1].pct);
+  const v = $("tVerdict"), dl = R.deadline;
+  if(!T.on){
+    v.className = "sv"; v.textContent = T.why === "after" ? "Season's over" : "Not in effect yet";
+    $("tWhen").innerHTML = T.why === "after" ? "Tanking checks cover Weeks 15-17." : `<b>Starts with Week 15 lineups.</b> ${dl && dl.closed ? "The trade deadline has closed." : "The trade deadline closes at the end of Week 14's last game" + (dl && dl.last ? " (kickoff " + esc(dt(dl.last)) + ")." : ".")} Week ${w} numbers below are for information only.`;
+  } else if(flags.length){
+    v.className = "sv bad"; const nT = new Set(flags.map(f => f[0].rid)).size;
+    v.textContent = `${flags.length} flag${flags.length > 1 ? "s" : ""} · ${nT} team${nT > 1 ? "s" : ""}`;
+    $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · for the commissioner to review${flags.some(f => f[0].rid === my) ? " · yours included" : ""}`;
+  } else {
+    v.className = "sv good"; v.textContent = "No tanking";
+    $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · every starter is within 50% of his best bench option`;
+  }
+  $("tFlagsH").innerHTML = T.on ? (flags.length ? `Flagged starters <em>${flags.length}</em>` : "Flagged starters") : `Would be flagged <em style="color:var(--mute)">${flags.length || ""}</em>`;
+  $("tFlagsSub").textContent = T.on ? "Starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h)." : `Not in effect for Week ${w}, so none of these count. Shown so the numbers can be checked before Week 15.`;
+  const fl = ([t, x]) => `<div class="tf${t.rid === my ? " mine" : ""}${T.on ? "" : " info"}"><div class="top"><span class="tm">${esc(t.name)}</span><span class="pc">${x.pct.toFixed(1)}%</span></div>
+    <div class="vs"><b>${esc(SLOTN(x.s))}</b> · started <b>${esc(x.n)}</b> (${esc(x.pos)}) at ${x.j.toFixed(1)} over <b>${esc(x.a)}</b> (${esc(x.ap)}) at ${x.aj.toFixed(1)}</div>
+    <div class="gmL">${esc(x.j.toFixed(1))} is ${x.pct.toFixed(1)}% below ${x.aj.toFixed(1)}; the line is ${(x.aj / 2).toFixed(2)} or less${gameOf(t.rid, w) ? " · " + esc(gameOf(t.rid, w)) : ""}</div></div>`;
+  $("tFlags").innerHTML = flags.length ? flags.map(fl).join("") : `<div class="empty">${T.on ? "No starter is 50% or more below his best bench option." : "Nothing would be flagged."}</div>`;
+  $("tCloseBox").classList.toggle("hidden", !close.length); $("tCloseH").textContent = `Close calls: ${close.length} at 40-49.9%`;
+  $("tClose").innerHTML = close.sort((a, b) => b[1].pct - a[1].pct).map(([t, x]) => `<div class="row"><b>${esc(t.name)}</b> · ${esc(SLOTN(x.s))} ${esc(x.n)} ${x.j.toFixed(1)} vs ${esc(x.a)} ${x.aj.toFixed(1)}: <b>${x.pct.toFixed(1)}%</b> below</div>`).join("");
+  const openNow = new Set([...document.querySelectorAll("details.tteam[open]")].map(d => d.dataset.rid));
+  const order = T.teams.slice().sort((a, b) => (b.rid === my) - (a.rid === my) || b.flags - a.flags || b.close - a.close || a.name.localeCompare(b.name));
+  $("tTeams").innerHTML = order.map(t => { const cls = t.flags ? "lock" : t.close ? "fix" : "";
+    return `<details class="team tteam" data-rid="${t.rid}"${openNow.has(String(t.rid)) ? " open" : ""}><summary><i class="dot ${cls}"></i><span class="nm">${esc(t.name)}${t.rid === my ? " · yours" : ""}<small>${esc(gameOf(t.rid, w) || "Week " + w)}</small></span><span class="tsum ${t.flags ? "tk" : t.close ? "cl" : ""}">${t.none ? "No lineup" : t.flags ? t.flags + " flagged" : t.close ? t.close + " close" : "Clear"}</span></summary>
+    <div class="lu">${t.none ? `<p class="sub">Sleeper has no Week ${w} lineup for this team.</p>` : t.rows.map(x => x.e ? `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">Empty slot<small>A missing starter is A.2.b.d, not tanking</small></span><span class="pv na">-</span></div>` :
+      x.o ? `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">${esc(x.n)} · ${x.j.toFixed(1)}<small>Couldn't play (Out, IR, suspended, bye or inactive): judged under A.2.b, not tanking</small></span><span class="pv na">A.2.b</span></div>` :
+      `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">${esc(x.n)} · ${x.j.toFixed(1)}<small>${x.a ? "Best bench: " + esc(x.a) + " · " + x.aj.toFixed(1) : "No bench option for this slot"}</small></span><span class="pv ${x.tk ? "tk" : x.cl ? "cl" : x.pct == null ? "na" : ""}">${x.pct == null ? "None" : x.pct <= 0 ? "Best" : x.pct.toFixed(1) + "%"}</span>${x.pct != null && x.pct > 0 ? `<span class="dvb"><i class="${x.tk ? "tk" : x.cl ? "cl" : ""}" style="width:${Math.min(100, x.pct)}%"></i><b></b></span>` : ""}</div>`).join("")}</div></details>`; }).join("");
+  const cur = R.week;
+  $("tLine").innerHTML = [["Weeks 1-14", "Not in effect", cur <= 14, false], ["Weeks 15-17", "Tanking checked", cur >= 15 && cur <= 17, true], ["After 17", "Off", cur > 17, false]]
+    .map(([a, b, now, on]) => `<div class="${on ? "on" : ""}${now ? " now" : ""}">${a}<small>${b}</small></div>`).join("");
+  $("tDeadline").textContent = "The trade deadline is the end of Week 14's final game (B.3.e). The tanking policy applies only after it closes (A.2.h), so Week 15, 16 and 17 lineups are judged.";
+}
+const SLOTN = s => s.replace("SUPER_FLEX", "SFLEX").replace("IDP_FLEX", "IDP");
+document.addEventListener("click", e => { const b = e.target.closest("[data-tw]"); if(b){ LS.set("tw", +b.dataset.tw); renderTank(); } });
 
 function renderSeed(){
   const S = R && R.seed; if(!S){ $("sVerdict").textContent = "Needs a refresh"; return; }
@@ -715,11 +1029,11 @@ document.querySelectorAll(".rf").forEach(b => b.addEventListener("click", () => 
 function tab(t){
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("hidden", x.dataset.tab !== t));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === t));
-  LS.set("tab", t); try{ history.replaceState(null, "", t === "s" ? "#seeding" : "#kickoff"); }catch(e){}
+  LS.set("tab", t); try{ history.replaceState(null, "", t === "s" ? "#seeding" : t === "t" ? "#tanking" : "#kickoff"); }catch(e){}
   window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.go)));
-tab(location.hash === "#seeding" ? "s" : location.hash === "#kickoff" ? "k" : LS.get("tab", "k"));
+tab(location.hash === "#seeding" ? "s" : location.hash === "#tanking" ? "t" : location.hash === "#kickoff" ? "k" : LS.get("tab", "k"));
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && (!R || Date.now() - (lastOk || 0) > 3e4)) refresh("open"); });
 window.addEventListener("online", () => refresh("online"));
 setInterval(tick, 1000);
@@ -806,8 +1120,8 @@ function drawIcon(){ const c = document.createElement("canvas"); c.width = c.hei
     if(tip){ const p = document.createElement("p"); p.textContent = tip; p.style.cssText = "color:var(--chalk);font-weight:600"; $("src").after(p); }
   }
 }
-// Keyboard on a computer: R refreshes, 1 and 2 switch tabs
-addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); if(e.key === "1") tab("k"); if(e.key === "2") tab("s"); });
+// Keyboard on a computer: R refreshes, 1, 2 and 3 switch tabs
+addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); if(e.key === "1") tab("k"); if(e.key === "2") tab("s"); if(e.key === "3") tab("t"); });
 
 /* ---------------- start ---------------- */
 (async function start(){
