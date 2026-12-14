@@ -255,7 +255,7 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </div>
 <section>
   <h2>How the ties were broken</h2>
-  <p class="sub">The book uses NFL-style steps (H.1-H.3): head-to-head first, then all-play, then points scored. One team comes out of a tie at a time and the rest start over.</p>
+  <p class="sub">NFL-style steps (H.1-H.3). Two teams: head-to-head, then all-play, then points scored. Three or more: head-to-head sweep, then all-play, then points scored. All-play is each team's winning % in games against the other tied teams (H.1.b), used when each has at least 3 such games. One team comes out at a time and the rest start over at step 1.</p>
   <div id="sTies"></div>
 </section>
 <section>
@@ -502,26 +502,34 @@ function seeding(D){
   Object.values(S).forEach(x => { x.pct = pct(x.w, x.l, x.t); x.ap = pct(x.aw, x.al, x.at); x.pf = Math.round(x.pf * 100) / 100; x.pa = Math.round(x.pa * 100) / 100; });
   const live = counted.includes(D.week) && D.week <= REG && !weekOver;
   const nm = id => S[id] ? S[id].name : "?";
-  const h2h = (a, grp) => { let w = 0, l = 0, t = 0; grp.forEach(b => { if(b === a) return; const h = S[a].h[b]; if(h){ w += h.w; l += h.l; t += h.t; } }); return {p:pct(w, l, t), g:w + l + t, w, l, t}; };
-  // One team at a time comes out of a tie (H.1.a); the rest start the steps again.
+  // Record against the other teams in a tie, counting every game they played each other (repeat matchups too).
+  const vs = (a, grp) => { let w = 0, l = 0, t = 0; grp.forEach(b => { if(b === a) return; const h = S[a].h[b]; if(h){ w += h.w; l += h.l; t += h.t; } }); return {w, l, t, g:w + l + t, p:pct(w, l, t)}; };
+  const rec3 = x => `${x.w}-${x.l}${x.t ? "-" + x.t : ""}`, p3 = p => p.toFixed(3).replace(/^0/, "");
+  // H.1-H.3: one team comes out of a tie at a time (H.1.a); every remaining team starts again at step 1.
+  // Two teams: head-to-head %, all-play %, points scored, points against, Yahtzee.
+  // Three or more: head-to-head sweep, all-play %, points scored, points against, Yahtzee.
+  // All-play % = winning % in games against the other tied teams (H.1.b); used only when every tied team has 3+ such games.
   function pickTop(grp){
     if(grp.length === 1) return {rid:grp[0], why:""};
-    if(grp.length === 2){
-      const [a, b] = grp, A = h2h(a, grp), B = h2h(b, grp);
-      if(A.g && A.p !== B.p){ const win = A.p > B.p ? a : b, x = win === a ? A : B; return {rid:win, why:`head-to-head ${x.w}-${x.l}${x.t ? "-" + x.t : ""} vs ${nm(win === a ? b : a)} (H.3.a.i)`}; }
+    const two = grp.length === 2, n = grp.length - 1;
+    if(two){
+      const [a, b] = grp, A = vs(a, grp), B = vs(b, grp);
+      if(A.g && A.p !== B.p){ const win = A.p > B.p ? a : b; return {rid:win, why:`won head-to-head ${rec3(win === a ? A : B)} vs ${nm(win === a ? b : a)} (H.3.a.i)`}; }
     } else {
-      for(const x of grp) if(grp.every(y => y === x || (S[x].h[y] && S[x].h[y].w > 0 && !S[x].h[y].l && !S[x].h[y].t))) return {rid:x, why:`beat each of the others head-to-head (H.3.b.ii)`};
+      for(const x of grp) if(grp.every(y => y === x || (S[x].h[y] && S[x].h[y].w > 0 && !S[x].h[y].l && !S[x].h[y].t))) return {rid:x, why:`beat each of the other ${n} tied teams head-to-head (H.3.b.ii)`};
       const swept = grp.filter(x => grp.every(y => y === x || (S[x].h[y] && S[x].h[y].l > 0 && !S[x].h[y].w && !S[x].h[y].t)));
-      if(swept.length && swept.length < grp.length){ const t = pickTop(grp.filter(x => !swept.includes(x))); return {rid:t.rid, why:t.why || "head-to-head sweep (H.3.b.ii)"}; }
+      if(swept.length && swept.length < grp.length){ const t = pickTop(grp.filter(x => !swept.includes(x))); return {rid:t.rid, why:`${swept.map(nm).join(" and ")} lost to each of the others and dropped out (H.3.b.ii); then ${t.why}`}; }
     }
-    for(const k of ["ap", "pf"]){
-      if(k === "ap" && counted.length < 3) continue;
-      const best = Math.max(...grp.map(x => S[x][k])), tops = grp.filter(x => Math.abs(S[x][k] - best) < 1e-9);
-      const lab = k === "ap" ? `all-play ${(S[tops[0]].ap * 100).toFixed(1)}% (H.3.${grp.length === 2 ? "a.ii" : "b.iii"})` : `points scored ${S[tops[0]].pf.toFixed(2)} (H.3.${grp.length === 2 ? "a.iii" : "b.iv"})`;
-      if(tops.length === 1) return {rid:tops[0], why:lab};
-      if(tops.length < grp.length) return pickTop(tops);
+    const AP = {}; grp.forEach(x => AP[x] = vs(x, grp));
+    if(grp.every(x => AP[x].g >= 3)){
+      const best = Math.max(...grp.map(x => AP[x].p)), tops = grp.filter(x => Math.abs(AP[x].p - best) < 1e-9), step = `(H.3.${two ? "a.ii" : "b.iii"})`;
+      if(tops.length === 1) return {rid:tops[0], why:`best all-play: ${rec3(AP[tops[0]])} (${p3(best)}) vs the other ${n} tied teams ${step}`};
+      if(tops.length < grp.length){ const t = pickTop(tops); return {rid:t.rid, why:`tied for best all-play at ${p3(best)} vs the other ${n} tied teams ${step}; then ${t.why}`}; }
     }
-    return {rid:null, why:"still tied: the book doesn't say whether more or fewer points against wins (H.3), then a Yahtzee game"};
+    const bp = Math.max(...grp.map(x => S[x].pf)), tp = grp.filter(x => Math.abs(S[x].pf - bp) < 1e-9), stp = `(H.3.${two ? "a.iii" : "b.iv"})`;
+    if(tp.length === 1) return {rid:tp[0], why:`most points scored, ${bp.toFixed(2)} ${stp}`};
+    if(tp.length < grp.length){ const t = pickTop(tp); return {rid:t.rid, why:`tied for most points scored ${stp}; then ${t.why}`}; }
+    return {rid:null, why:"still tied after points scored: the book doesn't say whether more or fewer points against wins (H.3), then a Yahtzee game"};
   }
   const groups = {}; Object.values(S).forEach(x => (groups[x.pct.toFixed(6)] = groups[x.pct.toFixed(6)] || []).push(x.rid));
   const order = [], ties = [];
@@ -530,7 +538,7 @@ function seeding(D){
     while(g.length){
       if(g.length === 1){ order.push(g[0]); if(lines.length) lines.push({rid:g[0], why:"last of the tie"}); break; }
       const t = pickTop(g);
-      if(!t.rid){ g.sort((a, b) => S[b].pf - S[a].pf); g.forEach(x => { order.push(x); lines.push({rid:x, why:t.why}); }); break; }
+      if(!t.rid){ g.sort((a, b) => S[b].pf - S[a].pf || a - b); g.forEach(x => { order.push(x); lines.push({rid:x, why:t.why}); }); break; }
       order.push(t.rid); lines.push({rid:t.rid, why:t.why}); g = g.filter(x => x !== t.rid);
     }
     if(lines.length) ties.push({rec, lines});
@@ -646,7 +654,7 @@ function renderSeed(){
   else if(diffs){ v.className = "sv bad"; v.textContent = diffs + " seed" + (diffs > 1 ? "s" : "") + " differ from Sleeper"; }
   else { v.className = "sv good"; v.textContent = "Sleeper matches the book"; }
   $("sWhen").innerHTML = S.final ? `<b>Final seeds</b> · Week 14 scores become official the Wednesday after (D.1.c)` : S.live ? `<b>If the season ended now</b> · counting Week ${S.live} live scores` : `<b>Through Week ${S.weeks}</b> of 14`;
-  const row = x => `<div class="seed${x.sl !== x.seed && x.seed <= 8 ? " diff" : ""}${x.rid === my ? " me" : ""}"><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.seed <= 2 ? '<span class="bye">BYE</span>' : ""}${x.rid === my ? " · yours" : ""}<small>${esc(x.why || (x.ap + "% all-play"))}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts${x.sl !== x.seed ? `<br><span class="sl">Sleeper: ${x.sl}</span>` : ""}</span>${(x.stakes || []).length ? `<div class="stk">${x.stakes.map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div>` : ""}</div>`;
+  const row = x => `<div class="seed${x.sl !== x.seed && x.seed <= 8 ? " diff" : ""}${x.rid === my ? " me" : ""}"><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.seed <= 2 ? '<span class="bye">BYE</span>' : ""}${x.rid === my ? " · yours" : ""}<small>${esc(x.why || "No tie")}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts${x.sl !== x.seed ? `<br><span class="sl">Sleeper: ${x.sl}</span>` : ""}</span>${(x.stakes || []).length ? `<div class="stk">${x.stakes.map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div>` : ""}</div>`;
   $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6).map(row).join("") +
     `<p class="sub" style="margin-top:8px">Seeds 7-12 play the consolation bracket (D.3.a); the book gives seeds 13 and 14 no games.</p>`;
   $("dH").textContent = (S.next || "") + " rookie draft order";
