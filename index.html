@@ -95,7 +95,7 @@ button{cursor:pointer}
       <div>
         <div class="lab">Tanking check · A.2.h</div>
         <div class="sv" id="tVerdict">Checking…</div>
-        <div class="when" id="tWhen">Starters 50%+ below the best bench option for their slot.</div>
+        <div class="when" id="tWhen">Offensive starters 50%+ below the best bench option for their slot.</div>
       </div>
       <div class="wheel">
         <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
@@ -316,13 +316,13 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 <section>
   <div class="seg" id="tWeeks" role="group" aria-label="Week"></div>
   <h2 id="tFlagsH">Flagged starters</h2>
-  <p class="sub" id="tFlagsSub">Starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h).</p>
+  <p class="sub" id="tFlagsSub">Offensive starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h).</p>
   <div id="tFlags"></div>
   <details class="more hidden" id="tCloseBox"><summary id="tCloseH">Close calls</summary><p class="sub" style="margin:0 0 6px">40-49.9% below: inside the line, so it's the manager's call (A.2.h).</p><div id="tClose"></div></details>
 </section>
 <section>
   <h2>Every team</h2>
-  <p class="sub">Each starter against the best bench option for his slot. The bar shows how far below that option he projects; the white mark is the 50% line.</p>
+  <p class="sub">Each offensive starter against the best bench option for his slot. The bar shows how far below that option he projects; the white mark is the 50% line. Defensive slots aren't judged.</p>
   <div id="tTeams"></div>
 </section>
 </div>
@@ -335,8 +335,9 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 <section>
   <h2>How it's measured</h2>
   <div class="guide">
-    <div><b>The line: 50%</b><span>A starter projected 50% or more below the best bench option for his slot is tanking. Under 50% is a high-risk, high-reward call left to the manager (A.2.h).</span></div>
-    <div><b>Same slot</b><span>QB, RB, WR, TE, DL, LB and DB compare within the position. FLEX: RB, WR or TE. Superflex: QB, RB, WR or TE. IDP flex: DL, LB or DB. A player listed at two positions counts for both.</span></div>
+    <div><b>The line: 50%</b><span>An offensive starter projected 50% or more below the best bench option for his slot is tanking. Under 50% is a high-risk, high-reward call left to the manager (A.2.h).</span></div>
+    <div><b>Offense only</b><span>QB, RB, WR, TE, the two FLEX slots and Superflex: 9 of the 16 starters. DL, LB, DB and IDP flex aren't judged, per the rule book's note on A.2.h: the league's custom defensive scoring doesn't line up with Sleeper's IDP projections. Defensive starters still count for A.2.b (Out, IR, bye, empty slot).</span></div>
+    <div><b>Same slot</b><span>QB, RB, WR and TE compare within the position. FLEX: RB, WR or TE. Superflex: QB, RB, WR or TE. A player listed at two positions counts for both.</span></div>
     <div><b>Bench options</b><span>Anyone on the active bench who could have played that week. Left out: IR, taxi squad, players on bye, and players who were Out or inactive for their game.</span></div>
     <div><b>Starters who couldn't play</b><span>A starter who was Out, on IR, suspended, on bye or inactive is a missing starter under A.2.b, judged by when he was ruled Out. He isn't counted again as tanking.</span></div>
     <div><b>Projections</b><span>Sleeper's projections, scored with the rule book's scoring and compared to a tenth of a point. Exactly half counts as 50%.</span></div>
@@ -370,7 +371,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   <button type="button" role="tab" data-go="t" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-3"/><path d="M3 9.5h18" stroke-dasharray="2 2.5"/></svg>Tanking</button>
 </nav>
 <footer class="w">
-  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h (tanking) in Weeks 15-17 after the Week 14 trade deadline.</p>
+  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline.</p>
   <p id="modeLine"></p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
@@ -436,10 +437,13 @@ const json = async url => JSON.parse(await text(url));
    - A starter ruled Out 24+ hours before his kickoff = penalty (A.2.b.e).
    - Ruled Out within the last 24 hours before kickoff = shame only (A.2.b.e.i).
    - Hurt during his game (he played, then went Out) = passes. Not the manager's fault.
-   - Tanking (A.2.h) is judged for every team, Weeks 15-17 (after the Week 14 trade deadline). */
+   - Tanking (A.2.h) is judged for every team, Weeks 15-17 (after the Week 14 trade deadline), offensive slots only. */
 var LCLineup = (function(){
   var DAY = 864e5;
   var CANT = /^(Out|IR|PUP|NFI|Sus|NA|DNR|COV)$/;   // injury tags that mean he can't play
+  // A.2.h covers offense only: the book's Oct 1, 2026 note on A.2.h ("OFFENSE players only", because the league's
+  // custom defensive scoring doesn't line up with Sleeper's IDP projections). DL, LB, DB and IDP flex aren't judged.
+  var TANK_SLOTS = ["QB", "RB", "WR", "TE", "FLEX", "SUPER_FLEX", "WRRB_FLEX", "REC_FLEX"];
 
   /* When was a starter ruled Out?
      o.k        his kickoff (ms)
@@ -491,7 +495,7 @@ var LCLineup = (function(){
     return runs;
   }
 
-  /* Tanking (A.2.h): each starter against the best bench option for the same slot.
+  /* Tanking (A.2.h): each offensive starter against the best bench option for the same slot.
      slots[i] and starters[i] are the starting lineup. bench is the active bench (IR and taxi left out).
      proj(pid) gives projected points; elig(pid, slot); avail(pid) is false when that player couldn't have played
      (bye, Out, IR, suspended, inactive). A starter who couldn't play is a missing starter under A.2.b, judged there with
@@ -500,6 +504,7 @@ var LCLineup = (function(){
     var t10 = function(v){ return Math.round((+v || 0) * 10); };
     return slots.map(function(slot, i){
       var pid = starters[i];
+      if(TANK_SLOTS.indexOf(slot) < 0) return {slot:slot, pid:pid && pid !== "0" ? pid : null, skip:true};   // defense: not judged
       if(!pid || pid === "0") return {slot:slot, pid:null, empty:true};
       var S = t10(proj(pid)), best = null, A = 0, out = !avail(pid);
       bench.forEach(function(b){ if(b === pid || !elig(b, slot) || !avail(b)) return; var v = t10(proj(b)); if(v > A){ A = v; best = b; } });
@@ -515,7 +520,7 @@ var LCLineup = (function(){
     return {on:true};
   }
 
-  return {outRuling:outRuling, logSight:logSight, tankTeam:tankTeam, tankEffect:tankEffect, CANT:CANT, DAY:DAY};
+  return {outRuling:outRuling, logSight:logSight, tankTeam:tankTeam, tankEffect:tankEffect, CANT:CANT, DAY:DAY, TANK_SLOTS:TANK_SLOTS};
 })();
 /*/LCLINEUP*/
 
@@ -613,7 +618,7 @@ function tankWeek(o){
     if(!m || !(m.starters || []).length) return {rid:r.roster_id, name, rows:[], flags:0, close:0, none:true};
     const st = m.starters || [], on = new Set(st), out = new Set((r.taxi || []).concat(r.reserve || []));
     const bench = (m.players && m.players.length ? m.players : r.players || []).filter(pid => !on.has(pid) && !out.has(pid));
-    const rows = LCLineup.tankTeam(slots, st, bench, pid => o.PJ[pid] || 0, (pid, slot) => elig(o.P[pid], slot), o.avail).map(x => x.empty ? {s:x.slot, e:1} :
+    const rows = LCLineup.tankTeam(slots, st, bench, pid => o.PJ[pid] || 0, (pid, slot) => elig(o.P[pid], slot), o.avail).map(x => x.skip ? {s:x.slot, k:1} : x.empty ? {s:x.slot, e:1} :
       {s:x.slot, p:x.pid, n:nm(x.pid), pos:(o.P[x.pid] || {}).p || "", j:x.j, a:x.alt ? nm(x.alt) : "", ap:x.alt ? (o.P[x.alt] || {}).p || "" : "", aj:x.aj, pct:x.pct, tk:x.tank ? 1 : 0, cl:x.close ? 1 : 0, o:x.out ? 1 : 0});
     return {rid:r.roster_id, name, rows, flags:rows.filter(x => x.tk).length, close:rows.filter(x => x.cl).length};
   });
@@ -935,21 +940,21 @@ function renderTank(){
     $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · for the commissioner to review${flags.some(f => f[0].rid === my) ? " · yours included" : ""}`;
   } else {
     v.className = "sv good"; v.textContent = "No tanking";
-    $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · every starter is within 50% of his best bench option`;
+    $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · every offensive starter is within 50% of his best bench option`;
   }
   $("tFlagsH").innerHTML = T.on ? (flags.length ? `Flagged starters <em>${flags.length}</em>` : "Flagged starters") : `Would be flagged <em style="color:var(--mute)">${flags.length || ""}</em>`;
-  $("tFlagsSub").textContent = T.on ? "Starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h)." : `Not in effect for Week ${w}, so none of these count. Shown so the numbers can be checked before Week 15.`;
+  $("tFlagsSub").textContent = T.on ? "Offensive starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h)." : `Not in effect for Week ${w}, so none of these count. Shown so the numbers can be checked before Week 15.`;
   const fl = ([t, x]) => `<div class="tf${t.rid === my ? " mine" : ""}${T.on ? "" : " info"}"><div class="top"><span class="tm">${esc(t.name)}</span><span class="pc">${x.pct.toFixed(1)}%</span></div>
     <div class="vs"><b>${esc(SLOTN(x.s))}</b> · started <b>${esc(x.n)}</b> (${esc(x.pos)}) at ${x.j.toFixed(1)} over <b>${esc(x.a)}</b> (${esc(x.ap)}) at ${x.aj.toFixed(1)}</div>
     <div class="gmL">${esc(x.j.toFixed(1))} is ${x.pct.toFixed(1)}% below ${x.aj.toFixed(1)}; the line is ${(x.aj / 2).toFixed(2)} or less${gameOf(t.rid, w) ? " · " + esc(gameOf(t.rid, w)) : ""}</div></div>`;
-  $("tFlags").innerHTML = flags.length ? flags.map(fl).join("") : `<div class="empty">${T.on ? "No starter is 50% or more below his best bench option." : "Nothing would be flagged."}</div>`;
+  $("tFlags").innerHTML = flags.length ? flags.map(fl).join("") : `<div class="empty">${T.on ? "No offensive starter is 50% or more below his best bench option." : "Nothing would be flagged."}</div>`;
   $("tCloseBox").classList.toggle("hidden", !close.length); $("tCloseH").textContent = `Close calls: ${close.length} at 40-49.9%`;
   $("tClose").innerHTML = close.sort((a, b) => b[1].pct - a[1].pct).map(([t, x]) => `<div class="row"><b>${esc(t.name)}</b> · ${esc(SLOTN(x.s))} ${esc(x.n)} ${x.j.toFixed(1)} vs ${esc(x.a)} ${x.aj.toFixed(1)}: <b>${x.pct.toFixed(1)}%</b> below</div>`).join("");
   const openNow = new Set([...document.querySelectorAll("details.tteam[open]")].map(d => d.dataset.rid));
   const order = T.teams.slice().sort((a, b) => (b.rid === my) - (a.rid === my) || b.flags - a.flags || b.close - a.close || a.name.localeCompare(b.name));
   $("tTeams").innerHTML = order.map(t => { const cls = t.flags ? "lock" : t.close ? "fix" : "";
     return `<details class="team tteam" data-rid="${t.rid}"${openNow.has(String(t.rid)) ? " open" : ""}><summary><i class="dot ${cls}"></i><span class="nm">${esc(t.name)}${t.rid === my ? " · yours" : ""}<small>${esc(gameOf(t.rid, w) || "Week " + w)}</small></span><span class="tsum ${t.flags ? "tk" : t.close ? "cl" : ""}">${t.none ? "No lineup" : t.flags ? t.flags + " flagged" : t.close ? t.close + " close" : "Clear"}</span></summary>
-    <div class="lu">${t.none ? `<p class="sub">Sleeper has no Week ${w} lineup for this team.</p>` : t.rows.map(x => x.e ? `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">Empty slot<small>A missing starter is A.2.b.d, not tanking</small></span><span class="pv na">-</span></div>` :
+    <div class="lu">${t.none ? `<p class="sub">Sleeper has no Week ${w} lineup for this team.</p>` : t.rows.filter(x => !x.k).map(x => x.e ? `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">Empty slot<small>A missing starter is A.2.b.d, not tanking</small></span><span class="pv na">-</span></div>` :
       x.o ? `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">${esc(x.n)} · ${x.j.toFixed(1)}<small>Couldn't play (Out, IR, suspended, bye or inactive): judged under A.2.b, not tanking</small></span><span class="pv na">A.2.b</span></div>` :
       `<div class="tr"><span class="sl">${esc(SLOTN(x.s))}</span><span class="pn">${esc(x.n)} · ${x.j.toFixed(1)}<small>${x.a ? "Best bench: " + esc(x.a) + " · " + x.aj.toFixed(1) : "No bench option for this slot"}</small></span><span class="pv ${x.tk ? "tk" : x.cl ? "cl" : x.pct == null ? "na" : ""}">${x.pct == null ? "None" : x.pct <= 0 ? "Best" : x.pct.toFixed(1) + "%"}</span>${x.pct != null && x.pct > 0 ? `<span class="dvb"><i class="${x.tk ? "tk" : x.cl ? "cl" : ""}" style="width:${Math.min(100, x.pct)}%"></i><b></b></span>` : ""}</div>`).join("")}</div></details>`; }).join("");
   const cur = R.week;
