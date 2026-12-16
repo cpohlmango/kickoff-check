@@ -67,7 +67,7 @@ button{cursor:pointer}
 <div id="pull" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
 <header class="hero">
   <div class="w">
-    <div class="bar"><span><b>Kickoff Check</b> <span id="lgname">The Last Call</span></span><span class="pill" id="pill"><i></i><span id="pillT">Starting</span></span></div>
+    <div class="bar"><span><b id="appTitle">Kickoff Check</b> <span id="lgname">The Last Call</span></span><span class="pill" id="pill"><i></i><span id="pillT">Starting</span></span></div>
     <div class="grid" data-tab="k">
       <div>
         <div class="lab" id="nextLab">Next kickoff</div>
@@ -241,20 +241,20 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 <div>
 <section>
   <h2>What every finish means</h2>
-  <p class="sub">Straight from Rule Book v1.2.3. Money is real dollars ($); FAAB is shown as $$.</p>
+  <p class="sub">Straight from Rule Book v1.2.3 (FAAB table as updated Dec 14, 2026). Money is real dollars ($); FAAB is shown as $$.</p>
   <div class="guide">
-    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d) · pick 14 · 20$$</span></div>
-    <div><b>Runner-up</b><span>$400 (E.1.e) · pick 13 · 25$$</span></div>
-    <div><b>3rd place</b><span>$200 (E.1.f) · pick 12 · 30$$. 4th place: pick 11 · 35$$</span></div>
-    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game, Weeks 16-17: winner pick 9 (45$$), loser pick 10 (40$$) (D.2.g, B.2.d)</span></div>
-    <div><b>Missed the playoffs (seeds 7-14)</b><span>Picks 1-8 go by lowest regular-season Max Points For, not by record (B.2.d). Allotments: 180, 175, 170, 165, 160, 155, 150, then 50$$ for pick 8, a 100$$ drop between picks 7 and 8 (C.e.iii)</span></div>
+    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d) · pick 14 · <span data-alloc="14"></span>$$</span></div>
+    <div><b>Runner-up</b><span>$400 (E.1.e) · pick 13 · <span data-alloc="13"></span>$$</span></div>
+    <div><b>3rd place</b><span>$200 (E.1.f) · pick 12 · <span data-alloc="12"></span>$$. 4th place: pick 11 · <span data-alloc="11"></span>$$</span></div>
+    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game, Weeks 16-17: winner pick 9 (<span data-alloc="9"></span>$$), loser pick 10 (<span data-alloc="10"></span>$$) (D.2.g, B.2.d)</span></div>
+    <div><b>Missed the playoffs (seeds 7-14)</b><span>Picks 1-8 go by lowest regular-season Max Points For, not by record (B.2.d). FAAB allotments: <span data-alloc="1"></span>$$ for pick 1, then 5$$ less for each pick: <span data-alloc="8"></span>$$ for pick 8 (C.e.iii)</span></div>
     <div><b>Seeds 7-8</b><span>Consolation byes in Week 15, so they can't land in the Toilet Bowl (D.3.a)</span></div>
     <div><b>Consolation Bowl winner</b><span>Runs the league vote to rename the last-place team and announces it at the annual meeting (D.3.c.iii)</span></div>
     <div><b>Seeds 9-12</b><span>Week 15 consolation games; the two losers play a two-week Toilet Bowl. The Toilet Bowl loser plans the in-person rookie draft (D.3.b)</span></div>
     <div><b>Seeds 13-14</b><span>No bracket games in the book (D.3.a); on the Fix list</span></div>
     <div class="sh"><b>Last place (record)</b><span>Team renamed by league consensus, kept until its next playoff trip; the Last Call Cup on visible display at draft calls, podcasts and in-person events; Last Call Duty at the next gathering: buy the final round or drive (D.3.c)</span></div>
     <div class="sh"><b>Fewest total points</b><span>Wear the league's Waiver Wire Reject novelty item to next year's draft and give a 2-3 minute self-roast (D.3.d). Tracked separately from last place</span></div>
-    <div><b>Everyone</b><span>Up to 50$$ of this year's FAAB rolls over; the allotment above is added (C.c). Traded picks follow the original team's finish</span></div>
+    <div><b>Everyone</b><span>Up to 50$$ of this year's FAAB rolls over; the allotment for your draft slot is added: <span data-alloc="1"></span>$$ for pick 1 down to <span data-alloc="14"></span>$$ for the champion (C.c, C.e.iii). Traded picks follow the original team's finish, and the allotment goes with the finish, not the pick</span></div>
   </div>
 </section>
 <section>
@@ -388,7 +388,9 @@ const BOOK = {
   scoring:{pass_yd:.04,pass_td:4,pass_2pt:2,pass_int:-2,pass_int_td:-2,rush_yd:.1,rush_td:6,rush_fd:.5,rush_2pt:2,rec:.5,bonus_rec_te:.5,rec_yd:.1,rec_td:6,rec_fd:.5,rec_2pt:2,fum:-1,fum_lost:-2,st_td:8,st_ff:2.5,st_fum_rec:3,st_tkl_solo:1,kr_yd:.04,pr_yd:.04,idp_def_td:6,idp_sack:4,idp_qb_hit:1.5,idp_tkl_solo:1,idp_tkl_ast:.5,idp_tkl_loss:.5,idp_pass_def:3,idp_int:5,idp_int_ret_yd:.04,idp_ff:2.5,idp_fum_rec:3,idp_fum_ret_yd:.04,idp_blk_kick:5,idp_safe:5},
   elig:{QB:["QB"],RB:["RB"],WR:["WR"],TE:["TE"],K:["K"],FLEX:["RB","WR","TE"],WRRB_FLEX:["RB","WR"],REC_FLEX:["WR","TE"],SUPER_FLEX:["QB","RB","WR","TE"],DL:["DL","DE","DT"],LB:["LB","ILB","OLB","MLB"],DB:["DB","CB","S","SS","FS"],IDP_FLEX:["DL","DE","DT","LB","ILB","OLB","MLB","DB","CB","S","SS","FS"]},
   offense:["QB","RB","WR","TE","FLEX","SUPER_FLEX","WRRB_FLEX","REC_FLEX"],
-  deadlineWeek:14, lastWeek:17, tankPct:.5, lineupPct:.15
+  deadlineWeek:14, lastWeek:17, tankPct:.5, lineupPct:.15,
+  // C.e.iii season-end FAAB by rookie draft slot (pick 1 ... pick 14 = champion). Updated in the book Dec 14, 2026.
+  faabAlloc:[180,175,170,165,160,155,150,145,140,135,130,125,120,115]
 };
 const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.e.i":"Out on game day","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
 const DEFAULT_LEAGUE = "1394899688020267008", DEFAULT_MINE = 1;
@@ -828,7 +830,7 @@ function seeding(D){
   }
   // What each finish is worth: payouts (E.1), draft slots (B.2.d), FAAB allotments (C.e.iii), brackets and penalties (D.2, D.3)
   const isFinal = !live && counted.length >= REG;
-  const next = (+D.season || new Date().getFullYear()) + 1, ALLOC = [180,175,170,165,160,155,150,50,45,40,35,30,25,20];
+  const next = (+D.season || new Date().getFullYear()) + 1, ALLOC = BOOK.faabAlloc;
   const ppts = {}; D.rosters.forEach(r => { const s = r.settings || {}; ppts[r.roster_id] = num(s.ppts) + num(s.ppts_decimal) / 100; });
   const tp = (D.tp || []).filter(p => +p.season === next);
   const owner = (orig, rd) => { const t = tp.find(p => +p.round === rd && +p.roster_id === +orig); return t ? +t.owner_id : +orig; };
@@ -843,8 +845,8 @@ function seeding(D){
   const opp = {3:6, 6:3, 4:5, 5:4, 9:12, 12:9, 10:11, 11:10};
   seeds.forEach(x => {
     const out = [], seed = x.seed, rid = x.rid, vs = opp[seed] ? `(${opp[seed]}) ${nm(order[opp[seed] - 1])}` : "";
-    if(seed <= 2) out.push(["title", "Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team, pick 14. Runner-up $400, pick 13. 3rd $200, pick 12. 4th: pick 11."]);
-    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week pick-9 game for pick 9 (45$$) or pick 10 (40$$).`]);
+    if(seed <= 2) out.push(["title", `Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team, pick 14, ${ALLOC[13]}$$. Runner-up $400, pick 13, ${ALLOC[12]}$$. 3rd $200, pick 12, ${ALLOC[11]}$$. 4th: pick 11, ${ALLOC[10]}$$.`]);
+    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800 (picks 11-14, ${ALLOC[10]}$$ down to ${ALLOC[13]}$$). Lose: the two-week pick-9 game for pick 9 (${ALLOC[8]}$$) or pick 10 (${ALLOC[9]}$$).`]);
     else if(seed <= 8) out.push(["safe", "Consolation bye in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
     else if(seed <= 12) out.push(["risk", `Consolation Week 15 vs ${vs}. Lose and you're in the two-week Toilet Bowl; lose that and you plan the in-person rookie draft.`]);
     else out.push(["risk", "The book gives seeds 13 and 14 no bracket games."]);
@@ -910,6 +912,8 @@ function SEVL(i){
   if(/^A\.2\.b\.e/.test(i.c)) return `<div class="sevl ${esc(i.sev)}">${i.sev === "pen" ? "Penalty if he's still starting at kickoff" : i.sev === "shame" ? "Shame if he's still starting at kickoff" : "Fix it: a penalty if he was ruled Out 24+ hours before kickoff"}</div>`;
   return "";
 }
+
+document.querySelectorAll("[data-alloc]").forEach(e => { e.textContent = BOOK.faabAlloc[+e.dataset.alloc - 1]; });
 
 /* ---------------- tanking tab ---------------- */
 function gameOf(rid, w){
@@ -1031,7 +1035,11 @@ async function refresh(why){
 }
 $("refresh").addEventListener("click", () => refresh("tap"));
 document.querySelectorAll(".rf").forEach(b => b.addEventListener("click", () => refresh("tap")));
+const TITLES = {k:"Kickoff Check", s:"Playoff Seeding", t:"Tanking Check"};
 function tab(t){
+  if(!TITLES[t]) t = "k";
+  $("appTitle").textContent = TITLES[t];
+  document.title = TITLES[t] + (t === "k" ? "" : " · Kickoff Check");
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("hidden", x.dataset.tab !== t));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === t));
   LS.set("tab", t); try{ history.replaceState(null, "", t === "s" ? "#seeding" : t === "t" ? "#tanking" : "#kickoff"); }catch(e){}
