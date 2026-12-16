@@ -91,6 +91,17 @@ button{cursor:pointer}
         <small class="autoT">Auto refresh</small>
       </div>
     </div>
+    <div class="grid hidden" data-tab="d">
+      <div>
+        <div class="lab" id="dLab">Rookie draft</div>
+        <div class="sv" id="dVerdict">Checking…</div>
+        <div class="when" id="dWhen">Order by the rule book (B.2.d)</div>
+      </div>
+      <div class="wheel">
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <small class="autoT">Auto refresh</small>
+      </div>
+    </div>
     <div class="grid hidden" data-tab="t">
       <div>
         <div class="lab">Tanking check · A.2.h</div>
@@ -228,8 +239,49 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .dr.tbd .t{color:var(--mute)}
 .cols{display:block}
 @media(min-width:1000px){.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}}
+.brkS{margin-bottom:6px}
+.brks{display:block}
+.brk{background:rgba(0,0,0,.16);border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px}
+.brk.off{display:none}
+.brk h3{font-size:18px;font-weight:800;margin:0}
+.brk .bsub{font-size:13px;color:var(--mute);margin:2px 0 0}
+.rl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin:12px 0 6px}
+.rn{font-size:12.5px;color:var(--mute);margin:-3px 0 7px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.r1{display:flex;justify-content:center}.r1 .bx{width:calc(50% - 5px);min-width:min(220px,100%)}
+.bx{background:var(--card);border-radius:10px;padding:7px 9px 6px;border:1px solid transparent;min-width:0}
+.bx.live{border-color:var(--flag)}
+.bx.me{box-shadow:0 0 0 2px var(--flag) inset}
+.bx.ttl{background:linear-gradient(180deg,#1a6a4e,#11503b)}
+.bh{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:2px;white-space:nowrap}
+.bh .st{color:var(--faint)}.bh .st.live{color:var(--flag)}.bh .st.fin{color:var(--ok)}
+.tm{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;font-size:14.5px;line-height:1.2}
+.tm+.tm{border-top:1px solid var(--line)}
+.tm .sd{font-size:12px;font-weight:800;color:var(--faint);text-align:center}
+.tm .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.tm .sc{font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px}
+.tm.w{font-weight:750}.tm.w .sc{color:var(--ok)}
+.tm.l{color:var(--faint)}
+.tm.ph .nm{color:var(--faint);font-style:italic;font-weight:500}
+.tm.mine .nm{color:var(--flag)}
+.bx .nt{font-size:11.5px;color:var(--mute);margin-top:3px}
+.cn{position:relative;height:18px}
+.cn::before,.cn::after{content:"";position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
+.cn::before{left:calc(25% - 3.5px)}.cn::after{left:calc(75% + 1.5px)}
+.cn.dash::before,.cn.dash::after{border-left-style:dashed}
+.mg{position:relative;height:24px}
+.mg::before{content:"";position:absolute;left:calc(25% - 2.5px);right:calc(25% - 2.5px);top:0;height:12px;border:2px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
+.mg::after{content:"";position:absolute;left:calc(50% - 1px);top:12px;height:12px;border-left:2px solid var(--line)}
+.champ{margin-top:8px;text-align:center;font-size:14px;font-weight:700;color:var(--flag)}
+@media(min-width:1000px){.brks{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.brk.off{display:block}.bkseg{display:none!important}}
 </style>
 <div data-tab="s" class="hidden">
+<section class="brkS">
+  <h2>Playoff bracket</h2>
+  <p class="sub" id="bkSub">By the rule book (D.2, D.3), with each team's weekly points. Final, live and upcoming games in one view.</p>
+  <div class="seg bkseg" id="bkSeg" role="group" aria-label="Bracket"><button type="button" data-bk="c" aria-pressed="true">Championship</button><button type="button" data-bk="k" aria-pressed="false">Consolation</button></div>
+  <div class="brks" id="brks"></div>
+</section>
 <div class="cols">
 <div>
 <section>
@@ -241,26 +293,19 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 <div>
 <section>
   <h2>What every finish means</h2>
-  <p class="sub">Straight from Rule Book v1.2.3 (FAAB table as updated Dec 14, 2026). Money is real dollars ($); FAAB is shown as $$.</p>
+  <p class="sub">Straight from Rule Book v1.2.3. Money is real dollars ($). Draft order, traded picks and season-end FAAB are on the Draft tab.</p>
   <div class="guide">
-    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d) · pick 14 · <span data-alloc="14"></span>$$</span></div>
-    <div><b>Runner-up</b><span>$400 (E.1.e) · pick 13 · <span data-alloc="13"></span>$$</span></div>
-    <div><b>3rd place</b><span>$200 (E.1.f) · pick 12 · <span data-alloc="12"></span>$$. 4th place: pick 11 · <span data-alloc="11"></span>$$</span></div>
-    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game, Weeks 16-17: winner pick 9 (<span data-alloc="9"></span>$$), loser pick 10 (<span data-alloc="10"></span>$$) (D.2.g, B.2.d)</span></div>
-    <div><b>Missed the playoffs (seeds 7-14)</b><span>Picks 1-8 go by lowest regular-season Max Points For, not by record (B.2.d). FAAB allotments: <span data-alloc="1"></span>$$ for pick 1, then 5$$ less for each pick: <span data-alloc="8"></span>$$ for pick 8 (C.e.iii)</span></div>
+    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d)</span></div>
+    <div><b>Runner-up</b><span>$400 (E.1.e)</span></div>
+    <div><b>3rd place</b><span>$200 (E.1.f)</span></div>
+    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game in Weeks 16-17 for draft picks 9 and 10 (D.2.g). Draft order and FAAB: Draft tab</span></div>
     <div><b>Seeds 7-8</b><span>Consolation byes in Week 15, so they can't land in the Toilet Bowl (D.3.a)</span></div>
     <div><b>Consolation Bowl winner</b><span>Runs the league vote to rename the last-place team and announces it at the annual meeting (D.3.c.iii)</span></div>
     <div><b>Seeds 9-12</b><span>Week 15 consolation games; the two losers play a two-week Toilet Bowl. The Toilet Bowl loser plans the in-person rookie draft (D.3.b)</span></div>
     <div><b>Seeds 13-14</b><span>No bracket games in the book (D.3.a); on the Fix list</span></div>
     <div class="sh"><b>Last place (record)</b><span>Team renamed by league consensus, kept until its next playoff trip; the Last Call Cup on visible display at draft calls, podcasts and in-person events; Last Call Duty at the next gathering: buy the final round or drive (D.3.c)</span></div>
     <div class="sh"><b>Fewest total points</b><span>Wear the league's Waiver Wire Reject novelty item to next year's draft and give a 2-3 minute self-roast (D.3.d). Tracked separately from last place</span></div>
-    <div><b>Everyone</b><span>Up to 50$$ of this year's FAAB rolls over; the allotment for your draft slot is added: <span data-alloc="1"></span>$$ for pick 1 down to <span data-alloc="14"></span>$$ for the champion (C.c, C.e.iii). Traded picks follow the original team's finish, and the allotment goes with the finish, not the pick</span></div>
   </div>
-</section>
-<section>
-  <h2 id="dH">Rookie draft order</h2>
-  <p class="sub">Projected from today's seeds and Max PF; picks 9-14 fill in as the playoffs finish. Rounds 2-4 follow the same order (NFL format from 2027, B.2.c).</p>
-  <div id="sDraft"></div>
 </section>
 <section>
   <h2>Week 15 by the book</h2>
@@ -272,11 +317,6 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
   <h2>How the ties were broken</h2>
   <p class="sub">NFL-style steps (H.1-H.3). Two teams: head-to-head, then all-play, then points scored. Three or more: head-to-head sweep, then all-play, then points scored. All-play is each team's winning % in games against the other tied teams (H.1.b), used when each has at least 3 such games. One team comes out at a time and the rest start over at step 1.</p>
   <div id="sTies"></div>
-</section>
-<section>
-  <h2>Bracket by the book</h2>
-  <p class="sub">Scores are each team's weekly points. Week 16 follows D.2.d as written: the 1 seed plays the highest seed left. Sleeper's reseeding does the opposite, so settle that before Week 16.</p>
-  <div id="sBr"></div>
 </section>
 </div>
 
@@ -310,6 +350,88 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .tsum{font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}
 .tsum.tk{color:var(--red)}.tsum.cl{color:var(--flag)}
 </style>
+<style>
+.pk{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.pk:first-child{border-top:0}
+.pk .no{font-size:17px;font-weight:850;font-stretch:75%;font-variant-numeric:tabular-nums;padding-top:1px}
+.pk .t{font-size:15.5px;font-weight:700;min-width:0}
+.pk .t small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.pk.tbd .t{color:var(--mute);font-weight:600}
+.pk.mine .t{color:var(--flag)}
+.pk.trd .no{color:#7fb6ff}
+.tb{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:rgba(127,182,255,.18);color:#9cc7ff}
+.td{grid-column:2;margin-top:4px;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.2);font-size:12.5px;line-height:1.4;color:var(--mute)}
+.td b{color:var(--chalk);font-weight:700}
+.td .dt{display:block;font-weight:700;color:#9cc7ff;margin-bottom:2px}
+.td .sd2{display:block}
+.td .sd2+.sd2{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)}
+.td .mg2{font-size:11.5px;color:var(--faint);font-weight:600}
+.td .gv,.td .gt{display:block;padding-left:10px}
+.td .gv{color:#ffb3a8}.td .gt{color:#a9e8c4}
+.rcard{background:var(--card);border-radius:12px;padding:6px 14px 8px}
+.tcard{background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:8px;border-left:4px solid #7fb6ff}
+.tcard .h{display:flex;justify-content:space-between;gap:8px;font-size:15.5px;font-weight:750}
+.tcard .h span:last-child{font-size:13px;color:#9cc7ff;font-weight:700;white-space:nowrap}
+.tcard .now{font-size:14px;margin-top:2px}
+.tcard .td{margin-top:7px}
+.ft{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+.ft th{font-size:11.5px;font-weight:700;color:var(--faint);text-align:left;padding:8px 8px 6px;letter-spacing:.03em;text-transform:uppercase}
+.ft td{padding:8px;border-top:1px solid var(--line)}
+.ft .num{text-align:right;font-variant-numeric:tabular-nums}
+.ft tr.mine td{color:var(--flag)}
+.ft tr.tbd td{color:var(--mute)}
+.ow{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:6px}
+.ow .h{font-size:15px;font-weight:750;display:flex;justify-content:space-between;gap:8px}
+.ow .h span:last-child{font-size:12.5px;color:var(--mute);font-weight:600}
+.ow .y{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;padding-top:5px;align-items:baseline}
+.ow .y b{font-weight:800;color:var(--faint)}
+.chip{display:inline-block;margin:0 4px 4px 0;padding:2px 7px;border-radius:6px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.22)}
+.chip.plus{background:rgba(127,182,255,.18);color:#9cc7ff}
+.chip.minus{background:rgba(255,106,87,.14);color:#ffb3a8;text-decoration:line-through;text-decoration-thickness:1px}
+.ow.mine{box-shadow:0 0 0 2px var(--flag) inset}
+</style>
+<div data-tab="d" class="hidden">
+<div class="cols">
+<div>
+<section>
+  <h2 id="dOrderH">Draft order</h2>
+  <p class="sub" id="dOrderSub">Four rounds, the same order every round (NFL format from 2027, B.2.c). Picks 1-8 by lowest regular-season Max Points For; 9-14 by playoff finish (B.2.d).</p>
+  <div class="seg" id="dRounds" role="group" aria-label="Round"></div>
+  <div class="rcard" id="dOrder"></div>
+</section>
+<section>
+  <h2>Season-end FAAB</h2>
+  <p class="sub">Up to 50$$ of what's left rolls over, plus the allotment for the team's own draft slot (C.c, C.e.iii). The allotment follows the finish, even when the pick was traded. Deposited after Week 17; rollover uses what's left today, so FAAB spent before then changes it.</p>
+  <table class="ft" id="dFaab"></table>
+</section>
+</div>
+<div>
+<section>
+  <h2 id="dTradedH">Traded picks</h2>
+  <p class="sub">Every future pick that changed hands, with the trade that moved it: who gave and got what, and when.</p>
+  <div id="dTraded"></div>
+</section>
+<section>
+  <h2>Picks each team owns</h2>
+  <p class="sub" id="dOwnSub">Rounds 1-4 for the next three drafts. Blue: picks gained in trades. Crossed out: picks traded away.</p>
+  <div id="dOwn"></div>
+</section>
+<section>
+  <h2>How the order is set</h2>
+  <div class="guide">
+    <div><b>Picks 1-8</b><span>The eight teams that missed the playoffs, lowest regular-season Max Points For first, not by record (B.2.d)</span></div>
+    <div><b>Picks 9-10</b><span>Winner and loser of the two-week pick-9 game between the Week 15 losers, Weeks 16-17 (D.2.g)</span></div>
+    <div><b>Picks 11-14</b><span>4th place, 3rd place, runner-up, champion (B.2.d)</span></div>
+    <div><b>Every round</b><span>Same order each round, NFL format, starting 2027 (B.2.c). Four rounds, NFL rookies only (B.2.a)</span></div>
+    <div><b>FAAB allotment</b><span><span data-alloc="1"></span>$$ for pick 1, 5$$ less for each slot, <span data-alloc="14"></span>$$ for the champion (C.e.iii)</span></div>
+    <div class="sh"><b>Second A.2.a offense</b><span>The team's draft position moves back 2 spots in every round once the order is set (A.2.a.b). Applied by the commissioner; not shown here</span></div>
+    <div><b>When it's official</b><span>The Tuesday after Week 18 (B.3.i). The rookie draft runs online in Sleeper, starting late February or March (B.2.e)</span></div>
+  </div>
+</section>
+</div>
+</div>
+</div>
+
 <div data-tab="t" class="hidden">
 <div class="cols">
 <div>
@@ -358,16 +480,17 @@ footer button.go{background:var(--flag);color:var(--turf);border:0;font-weight:8
 footer label{display:grid;gap:4px;font-weight:600}
 </style>
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr;background:#082a1f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:#082a1f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--mute);font-size:13px;font-weight:700}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{color:var(--flag)}
 body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:480px;transform:translateX(-50%);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}body{padding-bottom:100px}}
+@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}body{padding-bottom:100px}}
 </style>
 <nav class="tabs" role="tablist" aria-label="App sections">
   <button type="button" role="tab" data-go="k" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Kickoff</button>
   <button type="button" role="tab" data-go="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg>Seeding</button>
+  <button type="button" role="tab" data-go="d" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Draft</button>
   <button type="button" role="tab" data-go="t" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-3"/><path d="M3 9.5h18" stroke-dasharray="2 2.5"/></svg>Tanking</button>
 </nav>
 <footer class="w">
@@ -563,7 +686,9 @@ async function pull(){
     try{ M[w] = await small("m:" + L + ":" + w, SL + "/league/" + L + "/matchups/" + w, w < week - 1 ? 864e5 : 18e5); }catch(e){}
   }));
   const pw = week - 1, prevTank = LCLineup.tankEffect(pw, BOOK.deadlineWeek, BOOK.lastWeek).on;
+  const trades = await pickTrades(L, lg, week, now);
   const ids = new Set(); rosters.forEach(r => (r.players || []).forEach(p => ids.add(p)));
+  trades.forEach(t => Object.keys(t.adds).concat(Object.keys(t.drops)).forEach(p => ids.add(p)));
   (mus || []).concat(prevTank ? M[pw] || [] : []).forEach(m => (m.players || []).concat(m.starters || []).forEach(p => { if(p && p !== "0") ids.add(p); }));
   // Players: injury status matters most near kickoff, so the 15 MB file is refreshed every 10 minutes then, hourly otherwise.
   let P = await kv.get("players");
@@ -604,10 +729,83 @@ async function pull(){
     R.tank.push(tankWeek({week:pw, mus:M[pw] || [], rosters, users, rp:lg.roster_positions || [], P:P.v, PJ:pj, avail:pid => act ? !!act.act[pid] : true, note:act ? "" : "no game data"}));
   }
   R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, tp});
+  R.draft = draftBoard({season, S:R.seed, tp, trades, rosters, users, P:P.v, budget:+(lg.settings || {}).waiver_budget || 200});
   return R;
 }
 function pts(st, pos){ let t = 0; for(const k in BOOK.scoring){ if(k === "bonus_rec_te" && pos !== "TE") continue; if(st[k]) t += BOOK.scoring[k] * st[k]; } return Math.round(t * 10) / 10; }
 function elig(p, slot){ const e = BOOK.elig[slot]; if(!e || !p) return false; return (p.fp && p.fp.length ? p.fp : [p.p]).some(x => e.includes(x)); }
+/* ---------------- trades that moved draft picks ---------------- */
+// Sleeper keeps trades per week ("leg"). Finished weeks are cached a day; earlier seasons' leagues a week.
+async function pickTrades(L, lg, week, now){
+  const leagues = [[L, true]]; let prev = lg.previous_league_id;
+  for(let n = 0; prev && prev !== "0" && n < 2; n++){ leagues.push([prev, false]); try{ const c = await kv.get("lg:" + prev); const pl = c && now - c.at < 6048e5 ? c.v : await json(SL + "/league/" + prev); kv.set("lg:" + prev, {at:now, v:pl}); prev = pl && pl.previous_league_id; }catch(e){ prev = null; } }
+  const week1 = async (id, w, ttl) => {
+    const key = "tx:" + id + ":" + w, c = await kv.get(key); if(c && now - c.at < ttl) return c.v;
+    try{
+      const v = ((await json(SL + "/league/" + id + "/transactions/" + w)) || []).filter(x => x && x.type === "trade" && x.status === "complete" && (x.draft_picks || []).length).map(x => ({
+        id:x.transaction_id, at:+x.status_updated || +x.created || 0, wk:+x.leg || w, rids:(x.roster_ids || []).map(Number), adds:x.adds || {}, drops:x.drops || {},
+        picks:(x.draft_picks || []).map(d => ({s:+d.season, r:+d.round, o:+d.roster_id, from:+d.previous_owner_id, to:+d.owner_id})),
+        faab:(x.waiver_budget || []).map(b => ({from:+b.sender, to:+b.receiver, amt:+b.amount}))}));
+      kv.set(key, {at:now, v}); return v;
+    }catch(e){ return c ? c.v : []; }
+  };
+  const all = [];
+  for(const [id, cur] of leagues){ const got = await Promise.all(Array.from({length:19}, (_, w) => week1(id, w, !cur || w < week - 1 ? 864e5 : 9e5))); got.forEach(a => all.push(...a)); }
+  const seen = new Set(); return all.filter(t => !seen.has(t.id) && seen.add(t.id)).sort((a, b) => a.at - b.at);
+}
+
+/* ---------------- the rookie draft board: order, owners, trades, FAAB (B.2, C.e.iii) ---------------- */
+function draftBoard(o){
+  const S = o.S || {}, next = S.next || (+o.season || new Date().getFullYear()) + 1, rosters = o.rosters || [];
+  const rOf = rid => rosters.find(r => r.roster_id === rid) || {roster_id:rid};
+  const nm = rid => teamName(o.users, rOf(rid));
+  const mgr = rid => { const u = (o.users || []).find(x => x.user_id === rOf(rid).owner_id) || {}; return u.display_name || ""; };
+  const pn = pid => { const p = o.P[pid]; return p ? `${p.n} (${p.p || "?"}${p.t ? ", " + p.t : ""})` : "Player #" + pid; };
+  const tp = (o.tp || []).filter(p => +p.season >= next).map(p => ({s:+p.season, r:+p.round, o:+p.roster_id, owner:+p.owner_id}));
+  const trades = (o.trades || []).filter(t => t.picks.some(p => p.s >= next));
+  const draft = S.draft || [], slot = orig => draft.find(d => d.rid === orig);
+  const label = (s, r, orig) => { const d = s === next ? slot(orig) : null; return d ? `${r}.${String(d.pick).padStart(2, "0")}` : `R${r}`; };
+  const pickName = p => { const l = label(p.s, p.r, p.o); return l === "R" + p.r ? `${p.s} round ${p.r}` : `${p.s} ${l} (round ${p.r})`; };
+  const pickTxt = (p, focus) => focus && p.s === focus.s && p.r === focus.r && p.o === focus.o ? `this pick, ${pickName(p)}` : `${nm(p.o)}'s ${pickName(p)} pick`;
+  // One trade, written per team: what each side gave and got
+  const describe = (t, focus) => ({at:t.at, wk:t.wk, sides:t.rids.map(rid => {
+    const got = [], gave = [];
+    Object.entries(t.adds).forEach(([pid, to]) => { if(+to === rid) got.push(pn(pid)); });
+    Object.entries(t.drops).forEach(([pid, from]) => { if(+from === rid) gave.push(pn(pid)); });
+    t.picks.forEach(p => { if(p.to === rid) got.push(pickTxt(p, focus)); if(p.from === rid) gave.push(pickTxt(p, focus)); });
+    t.faab.forEach(b => { if(b.to === rid) got.push(b.amt + "$$ FAAB"); if(b.from === rid) gave.push(b.amt + "$$ FAAB"); });
+    return {rid, team:nm(rid), mgr:mgr(rid), gave, got};
+  })});
+  const owner = (s, r, orig) => { const t = tp.find(p => p.s === s && p.r === r && p.o === orig); return t ? t.owner : orig; };
+  const history = (s, r, orig) => trades.filter(t => t.picks.some(p => p.s === s && p.r === r && p.o === orig)).map(t => describe(t, {s, r, o:orig}));
+  const ROUNDS = 4;
+  const rounds = Array.from({length:ROUNDS}, (_, i) => i + 1).map(r => draft.map(d => {
+    const row = {r, pick:d.pick, lab:`${r}.${String(d.pick).padStart(2, "0")}`, why:d.why, orig:d.rid || null};
+    if(!d.rid) return Object.assign(row, {tbd:true, name:"To be decided"});
+    const own = owner(next, r, d.rid), h = history(next, r, d.rid);
+    return Object.assign(row, {name:nm(own), owner:own, origName:nm(d.rid), traded:own !== d.rid || h.length > 0, trades:h});
+  }));
+  // Every traded future pick, all seasons Sleeper tracks
+  const traded = tp.map(p => ({s:p.s, r:p.r, o:p.o, owner:p.owner, lab:label(p.s, p.r, p.o), origName:nm(p.o), ownerName:nm(p.owner), slotSet:!!(p.s === next && slot(p.o)), trades:history(p.s, p.r, p.o)}))
+    .sort((a, b) => a.s - b.s || a.r - b.r || ((slot(a.o) || {}).pick || 99) - ((slot(b.o) || {}).pick || 99));
+  // Who owns what, three drafts out
+  const seasons = [next, next + 1, next + 2];
+  const own = rosters.map(r => ({rid:r.roster_id, name:nm(r.roster_id), years:seasons.map(s => {
+    const mine = [], away = [], extra = [];
+    for(let rd = 1; rd <= ROUNDS; rd++){ const ow = owner(s, rd, r.roster_id); if(ow === r.roster_id) mine.push(rd); else away.push({r:rd, to:nm(ow)}); }
+    tp.filter(p => p.s === s && p.owner === r.roster_id && p.o !== r.roster_id).forEach(p => extra.push({r:p.r, from:nm(p.o), lab:label(p.s, p.r, p.o)}));
+    const sk = (rd, orig) => rd * 100 + ((s === next && slot(orig)) || {pick:99}).pick;
+    const labs = mine.map(rd => ({k:sk(rd, r.roster_id), t:label(s, rd, r.roster_id)})).concat(tp.filter(p => p.s === s && p.owner === r.roster_id && p.o !== r.roster_id).map(p => ({k:sk(p.r, p.o), t:label(s, p.r, p.o) === "R" + p.r ? nm(p.o) + "'s R" + p.r : label(s, p.r, p.o)})))
+      .sort((a, b) => a.k - b.k).map(x => x.t);
+    return {s, mine, mineLab:mine.map(rd => label(s, rd, r.roster_id)), away, extra, labs, n:mine.length + extra.length};
+  })})).sort((a, b) => a.name.localeCompare(b.name));
+  // Season-end FAAB (C.c, C.e.iii): up to 50$$ rolls over, plus the allotment for the team's own draft slot
+  const faab = draft.map(d => { if(!d.rid) return {pick:d.pick, alloc:d.alloc, tbd:true, why:d.why};
+    const st = rOf(d.rid).settings || {}, left = Math.max(0, o.budget - (+st.waiver_budget_used || 0)), roll = Math.min(50, left);
+    return {pick:d.pick, rid:d.rid, name:nm(d.rid), alloc:d.alloc, left, roll, total:roll + d.alloc}; });
+  return {next, final:!!S.final, set:draft.length > 0 && draft.every(d => d.rid), rounds, traded, own, seasons, faab};
+}
+
 const teamName = (users, r) => { const u = (users || []).find(x => x.user_id === r.owner_id) || {}; return (u.metadata && u.metadata.team_name) || u.display_name || "Team " + r.roster_id; };
 
 /* ---------------- tanking (A.2.h) for one week, every team ---------------- */
@@ -845,20 +1043,14 @@ function seeding(D){
   const opp = {3:6, 6:3, 4:5, 5:4, 9:12, 12:9, 10:11, 11:10};
   seeds.forEach(x => {
     const out = [], seed = x.seed, rid = x.rid, vs = opp[seed] ? `(${opp[seed]}) ${nm(order[opp[seed] - 1])}` : "";
-    if(seed <= 2) out.push(["title", `Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team, pick 14, ${ALLOC[13]}$$. Runner-up $400, pick 13, ${ALLOC[12]}$$. 3rd $200, pick 12, ${ALLOC[11]}$$. 4th: pick 11, ${ALLOC[10]}$$.`]);
-    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800 (picks 11-14, ${ALLOC[10]}$$ down to ${ALLOC[13]}$$). Lose: the two-week pick-9 game for pick 9 (${ALLOC[8]}$$) or pick 10 (${ALLOC[9]}$$).`]);
+    if(seed <= 2) out.push(["title", "Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
+    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week pick-9 game (draft picks 9 and 10; see the Draft tab).`]);
     else if(seed <= 8) out.push(["safe", "Consolation bye in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
     else if(seed <= 12) out.push(["risk", `Consolation Week 15 vs ${vs}. Lose and you're in the two-week Toilet Bowl; lose that and you plan the in-person rookie draft.`]);
     else out.push(["risk", "The book gives seeds 13 and 14 no bracket games."]);
     if(seed === order.length) out.push(["shame", "Last place: the league renames your team (kept until you make the playoffs), the Last Call Cup stays on display at every league event, and you have Last Call Duty: final round or designated driver."]);
     if(rid === lowRid) out.push(["shame", "Fewest points: wear the Waiver Wire Reject novelty item to the draft and give a 2-3 minute self-roast."]);
-    const d = draft.find(y => y.rid === rid);
-    if(seed > 6 && d) out.push(["pick", `${next} draft: pick ${d.pick} by Max PF${isFinal ? "" : " so far"}, with a ${d.alloc}$$ FAAB allotment.`]);
-    const gone = [1, 2, 3, 4].filter(rd => owner(rid, rd) !== rid).map(rd => `R${rd} belongs to ${nm(owner(rid, rd))}`);
-    const got = tp.filter(p => +p.owner_id === rid && +p.roster_id !== rid).map(p => `${nm(+p.roster_id)}'s R${p.round}`);
-    if(gone.length) out.push(["pick", `Your ${next} ${gone.join("; ")}, so your finish sets their pick.`]);
-    if(got.length) out.push(["pick", `You also own ${got.join(" and ")}, so their finish matters to you.`]);
-    x.stakes = out;
+    x.stakes = out;   // draft position and traded picks live on the Draft tab
   });
   return {final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
     book15:{byes:bookByes.map(nm), pairs:bookPairs.map(p => [seedOf[p[0]], nm(p[0]), seedOf[p[1]], nm(p[1])])},
@@ -901,6 +1093,7 @@ function render(){
     <div class="lu">${T.rows.map(x => `<div class="r${x.iss ? " bad" : ""}${x.lk ? " lk" : ""}"><span class="sl">${esc(x.slot.replace("SUPER_FLEX", "SFLEX").replace("IDP_FLEX", "IDP"))}</span><span class="pn">${esc(x.n)}<small>${esc([x.pos, x.t, x.iss ? x.iss.t : x.w].filter(Boolean).join(" · "))}</small></span><span class="gt">${x.k ? (x.lk ? "Locked" : esc(dt(x.k))) : "-"}<br>${x.pid ? (x.j || 0).toFixed(1) : ""}</span></div>`).join("")}
     ${T.rid === my ? "" : `<button type="button" class="mine" data-mine="${T.rid}">This is my team</button>`}</div></details>`; }).join("");
   renderSeed();
+  renderDraft();
   renderTank();
   const sel = $("mySel"); sel.innerHTML = R.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(T => `<option value="${T.rid}"${T.rid === my ? " selected" : ""}>${esc(T.name)}</option>`).join("");
   tick();
@@ -914,6 +1107,49 @@ function SEVL(i){
 }
 
 document.querySelectorAll("[data-alloc]").forEach(e => { e.textContent = BOOK.faabAlloc[+e.dataset.alloc - 1]; });
+
+
+/* ---------------- draft tab ---------------- */
+const fmtDay = t => { try{ return new Date(t).toLocaleDateString("en-US", {timeZone:"America/New_York", month:"short", day:"numeric", year:"numeric"}); }catch(e){ return ""; } };
+function tradeHtml(t){
+  const side = s => `<span class="sd2"><b>${esc(s.team)}</b>${s.mgr ? ` <span class="mg2">manager ${esc(s.mgr)}</span>` : ""}<span class="gv">Gave: ${s.gave.length ? esc(s.gave.join(" · ")) : "nothing"}</span><span class="gt">Got: ${s.got.length ? esc(s.got.join(" · ")) : "nothing"}</span></span>`;
+  return `<div class="td"><span class="dt">Traded ${esc(fmtDay(t.at))}${t.wk ? " · Week " + t.wk : ""}</span>${t.sides.map(side).join("")}</div>`;
+}
+function renderDraft(){
+  const B = R && R.draft; if(!B){ $("dVerdict").textContent = "Needs a refresh"; return; }
+  const my = mine(), r1 = B.rounds[0] || [], setN = r1.filter(x => !x.tbd).length;
+  $("dLab").textContent = `${B.next} rookie draft · 4 rounds`;
+  const v = $("dVerdict");
+  if(B.set){ v.className = "sv good"; v.textContent = "Order set"; }
+  else if(B.final){ v.className = "sv"; v.textContent = `Picks 1-${setN} set`; }
+  else { v.className = "sv"; v.textContent = "If the season ended now"; }
+  const myOwn = (B.own.find(t => t.rid === my) || {years:[]}).years[0], myPicks = myOwn ? myOwn.labs : [];
+  const open = myPicks.filter(l => /R\d/.test(l)).length;
+  const myTraded = B.traded.filter(x => x.o === my || x.owner === my).length;
+  $("dWhen").innerHTML = (B.set ? "Official the Tuesday after Week 18 (B.3.i)" : B.final ? "Picks 9-14 come from the playoffs, set after Week 17" : "Picks 1-8 follow Max Points For through Week 14") +
+    (myPicks.length ? ` · <b>Yours: ${esc(myPicks.join(", "))}</b>${open ? " (slot set by the playoffs)" : ""}` : my && myOwn ? ` · <b>You have no ${B.next} picks</b>` : "") + (myTraded ? ` · ${myTraded} of your picks moved in trades` : "");
+  let rd = +LS.get("dr", 1); if(!(rd >= 1 && rd <= B.rounds.length)) rd = 1;
+  $("dRounds").innerHTML = B.rounds.map((x, i) => `<button type="button" data-dr="${i + 1}" aria-pressed="${i + 1 === rd}">Round ${i + 1}${B.traded.some(y => y.s === B.next && y.r === i + 1) ? " · " + B.traded.filter(y => y.s === B.next && y.r === i + 1).length + " traded" : ""}</button>`).join("");
+  $("dOrderH").textContent = `${B.next} draft order`;
+  $("dOrder").innerHTML = (B.rounds[rd - 1] || []).map(x => x.tbd ?
+    `<div class="pk tbd"><span class="no">${esc(x.lab)}</span><span class="t">To be decided<small>${esc(x.why)}</small></span></div>` :
+    `<div class="pk${x.traded ? " trd" : ""}${x.owner === my ? " mine" : ""}"><span class="no">${esc(x.lab)}</span><span class="t">${esc(x.name)}${x.traded ? '<span class="tb">TRADED</span>' : ""}<small>${x.traded ? esc(x.origName) + "'s pick · " : ""}${esc(x.why)}</small></span>${x.traded ? x.trades.map(tradeHtml).join("") || `<div class="td">Sleeper shows this pick moved, but no trade record was found.</div>` : ""}</div>`).join("") || `<div class="empty">The order appears once the seeds are set.</div>`;
+  const loose = B.traded.filter(x => x.s === B.next && x.r === rd && !x.slotSet);
+  if(loose.length) $("dOrder").innerHTML += `<div class="pk tbd"><span class="no">?</span><span class="t">Traded, slot still open<small>${esc(loose.map(x => x.origName + "'s pick, owned by " + x.ownerName).join(" · "))}. It lands in 9-14 once the playoffs finish; details under Traded picks.</small></span></div>`;
+  $("dTradedH").innerHTML = B.traded.length ? `Traded picks <em style="color:#9cc7ff">${B.traded.length}</em>` : "Traded picks";
+  $("dTraded").innerHTML = B.traded.length ? B.traded.map(x => `<div class="tcard"><div class="h"><span>${x.s} ${esc(x.lab === "R" + x.r ? "Round " + x.r : x.lab)} · ${esc(x.origName)}'s pick</span><span>TRADED</span></div>
+    <div class="now">Now owned by <b>${esc(x.ownerName)}</b>${x.s === B.next && !x.slotSet ? " · slot set by the playoffs" : ""}</div>${x.trades.map(tradeHtml).join("")}</div>`).join("") : `<div class="empty">No future picks have been traded.</div>`;
+  $("dFaab").innerHTML = `<thead><tr><th>Pick</th><th>Team</th><th class="num">Rolls over</th><th class="num">Allotment</th><th class="num">${B.next} start</th></tr></thead><tbody>` +
+    B.faab.map(f => f.tbd ? `<tr class="tbd"><td>${f.pick}</td><td>${esc(f.why)}</td><td class="num"></td><td class="num">${f.alloc}$$</td><td class="num"></td></tr>` :
+      `<tr${f.rid === my ? ' class="mine"' : ""}><td>${f.pick}</td><td>${esc(f.name)}<small style="display:block;font-size:12px;color:var(--mute)">${f.left}$$ left now</small></td><td class="num">${f.roll}$$</td><td class="num">${f.alloc}$$</td><td class="num"><b>${f.total}$$</b></td></tr>`).join("") + "</tbody>";
+  $("dOwnSub").textContent = `Rounds 1-4 for the ${B.seasons.join(", ")} drafts. Blue: picks gained in trades. Crossed out: picks traded away.`;
+  const moved = t => t.years.some(y => y.away.length || y.extra.length);
+  const own = B.own.filter(t => t.rid === my || moved(t)).sort((a, b) => (b.rid === my) - (a.rid === my) || a.name.localeCompare(b.name)), still = B.own.filter(t => t.rid !== my && !moved(t));
+  $("dOwn").innerHTML = own.map(t => `<div class="ow${t.rid === my ? " mine" : ""}"><div class="h"><span>${esc(t.name)}${t.rid === my ? " · yours" : ""}</span><span>${t.years.map(y => y.n).join(" / ")} picks</span></div>` +
+    t.years.map(y => `<div class="y"><b>${y.s}</b><span>${y.mineLab.map(l => `<span class="chip">${esc(l)}</span>`).join("")}${y.extra.map(e => `<span class="chip plus">+ ${esc(e.lab === "R" + e.r ? "R" + e.r : e.lab)} from ${esc(e.from)}</span>`).join("")}${y.away.map(a => `<span class="chip minus">R${a.r}</span><span class="chip" style="background:none;padding-left:0;color:var(--mute);font-weight:600">to ${esc(a.to)}</span>`).join("")}</span></div>`).join("") + `</div>`).join("") +
+    (still.length ? `<p class="sub" style="margin-top:8px">Holding all ${4 * B.seasons.length} of their own picks, none traded: ${esc(still.map(t => t.name).join(", "))}.</p>` : "");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-dr]"); if(b){ LS.set("dr", +b.dataset.dr); renderDraft(); } });
 
 /* ---------------- tanking tab ---------------- */
 function gameOf(rid, w){
@@ -969,6 +1205,81 @@ function renderTank(){
 const SLOTN = s => s.replace("SUPER_FLEX", "SFLEX").replace("IDP_FLEX", "IDP");
 document.addEventListener("click", e => { const b = e.target.closest("[data-tw]"); if(b){ LS.set("tw", +b.dataset.tw); renderTank(); } });
 
+
+/* ---------------- visual bracket (D.2 championship, D.3 consolation) ---------------- */
+function renderBracket(S, my){
+  const el = $("brks"); if(!S.bracket || !S.seeds || S.seeds.length < 12){ el.innerHTML = `<div class="empty">The bracket appears once the seeds are set.</div>`; return; }
+  const sd = n => S.seeds[n - 1] || {}, nmOf = n => sd(n).name || "Seed " + n;
+  const begun = g => !!g && (g.fin || (g.pa || 0) + (g.pb || 0) > 0);   // Sleeper shows 0.00 until the week's first kickoff
+  const st = (g, w) => g && g.fin ? ["fin", "Final"] : begun(g) ? ["live", "Live"] : ["", w === "16+17" ? "Weeks 16-17" : "Week " + w];
+  const team = (n, g, side) => {
+    if(!n) return null;
+    const pts = g && g.ta && begun(g) ? (side === "a" ? g.pa : g.pb) : null, res = g && g.win ? (g.win === n ? "w" : "l") : "";
+    return `<div class="tm ${res}${sd(n).rid === my ? " mine" : ""}"><span class="sd">${n}</span><span class="nm">${esc(nmOf(n))}</span><span class="sc">${pts == null ? "" : pts.toFixed(2)}</span></div>`;
+  };
+  const hold = text => `<div class="tm ph"><span class="sd"></span><span class="nm">${esc(text)}</span><span class="sc"></span></div>`;
+  // One game box: title, status, two rows (a seed or a placeholder), optional note
+  const box = (title, w, g, a, b, pa, pb, note, cls) => {
+    const [sc, sl] = st(g && g.ta ? g : null, w), me = [a, b].some(n => n && sd(n).rid === my);
+    const ra = a ? team(a, g && g.ta ? g : null, g && g.ta && g.a === a ? "a" : "b") : hold(pa), rb = b ? team(b, g && g.ta ? g : null, g && g.ta && g.a === b ? "a" : "b") : hold(pb);
+    return `<div class="bx ${sc}${me ? " me" : ""}${cls ? " " + cls : ""}"><div class="bh"><span>${esc(title)}</span><span class="st ${sc}">${esc(sl)}</span></div>${ra}${rb}${note ? `<div class="nt">${esc(note)}</div>` : ""}</div>`;
+  };
+  const bothWon = (x, y) => x.win && y.win;
+  // Championship (D.2): Week 15 3v6 and 4v5; Week 16: 1 vs the highest seed left, 2 vs the lowest (D.2.d as written)
+  const [c1, c2, s1, s2, ch, th, p9] = S.bracket.champ;
+  const champTree = (() => {
+    const rem = bothWon(c1, c2) ? [c1.win, c2.win].sort((x, y) => x - y) : null;
+    const left = rem ? (c1.win === rem[0] ? c1 : c2) : c2, right = left === c1 ? c2 : c1;   // the game feeding the 1 seed sits above it
+    const q = g => box(g === c1 ? "4 vs 5" : "3 vs 6", 15, g, g.a, g.b, "", "", g.note);
+    const semi = (g, top, ph) => box(top === 1 ? "Semifinal · 1 seed" : "Semifinal · 2 seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top - 1] : null), "", ph, g.note);
+    const fa = s1.win || null, fb = s2.win || null;
+    const fin = ch.ta ? box("Championship", 17, ch, ch.a, ch.b, "", "", ch.note, "ttl") : box("Championship", 17, null, fa, fb, "Winner, 1 seed's semifinal", "Winner, 2 seed's semifinal", "", "ttl");
+    const third = th.ta ? box("3rd place", 17, th, th.a, th.b, "", "", th.note) : box("3rd place", 17, null, s1.lose || null, s2.lose || null, "Loser, 1 seed's semifinal", "Loser, 2 seed's semifinal");
+    const nine = p9.ta ? box("Pick-9 game", "16+17", p9, p9.a, p9.b, "", "", "Two-week total (D.2.g)") : box("Pick-9 game", "16+17", null, c1.lose || null, c2.lose || null, "Loser, 4 vs 5", "Loser, 3 vs 6", "Two-week total (D.2.g)");
+    const winner = ch.fin && ch.win ? `<div class="champ">Champion: ${esc(nmOf(ch.win))}</div>` : "";
+    return `<h3>Championship</h3><p class="bsub">Seeds 1-6. $800 / $400 / $200 (E.1)</p>
+      <div class="rl">Week 15 · first round</div><div class="rn">Byes to Week 16: (1) ${esc(nmOf(1))} and (2) ${esc(nmOf(2))}</div>
+      <div class="r2">${q(left)}${q(right)}</div>
+      <div class="cn${rem ? "" : " dash"}"></div>
+      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? "Reseeded after Week 15: the 1 seed plays the highest seed left (D.2.d)" : "The 1 seed plays the highest seed left, the 2 seed the lowest (D.2.d)"}</div>
+      <div class="r2">${semi(s1, 1, "Highest seed left")}${semi(s2, 2, "Lowest seed left")}</div>
+      <div class="mg"></div>
+      <div class="rl">Week 17 · title game</div>
+      <div class="r1">${fin}</div>${winner}
+      <div class="rl">Also on the line</div><div class="rn">3rd place: $200. Pick-9 game: draft picks 9 and 10 (Draft tab)</div>
+      <div class="r2">${third}${nine}</div>`;
+  })();
+  // Consolation (D.3): Week 15 9v12 and 10v11; Week 16: 7 vs the highest seed left, 8 vs the lowest; Toilet Bowl for the Week 15 losers
+  const [k1, k2, ks1, ks2, kb, tb] = S.bracket.cons;
+  const consTree = (() => {
+    const rem = bothWon(k1, k2) ? [k1.win, k2.win].sort((x, y) => x - y) : null;
+    const left = rem ? (k1.win === rem[0] ? k1 : k2) : k1, right = left === k1 ? k2 : k1;
+    const q = g => box(g === k1 ? "9 vs 12" : "10 vs 11", 15, g, g.a, g.b, "", "", g.note);
+    const semi = (g, top, ph) => box("Semifinal · " + top + " seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top === 7 ? 0 : 1] : null), "", ph, g.note);
+    const fin = kb.ta ? box("Consolation Bowl", 17, kb, kb.a, kb.b, "", "", "Winner runs the last-place renaming (D.3.c.iii)", "ttl") : box("Consolation Bowl", 17, null, ks1.win || null, ks2.win || null, "Winner, 7 seed's semifinal", "Winner, 8 seed's semifinal", "Winner runs the last-place renaming (D.3.c.iii)", "ttl");
+    const toilet = tb.ta ? box("Toilet Bowl", "16+17", tb, tb.a, tb.b, "", "", "Two-week total. Loser plans the rookie draft (D.3.b)") : box("Toilet Bowl", "16+17", null, k1.lose || null, k2.lose || null, "Loser, 9 vs 12", "Loser, 10 vs 11", "Two-week total. Loser plans the rookie draft (D.3.b)");
+    const none = `<div class="bx"><div class="bh"><span>No games</span><span class="st">Weeks 15-17</span></div>${team(13, null)}${team(14, null)}<div class="nt">The book gives seeds 13-14 no bracket games (D.3.a)</div></div>`;
+    const winner = kb.fin && kb.win ? `<div class="champ">Consolation Bowl: ${esc(nmOf(kb.win))}</div>` : "";
+    return `<h3>Consolation</h3><p class="bsub">Seeds 7-14. Draft picks 1-8 go by Max Points For, not these games (B.2.d)</p>
+      <div class="rl">Week 15 · first round</div><div class="rn">Byes to Week 16: (7) ${esc(nmOf(7))} and (8) ${esc(nmOf(8))}, safe from the Toilet Bowl</div>
+      <div class="r2">${q(left)}${q(right)}</div>
+      <div class="cn${rem ? "" : " dash"}"></div>
+      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? "Reseeded after Week 15: the 7 seed plays the highest seed left" : "The 7 seed plays the highest seed left, the 8 seed the lowest"}</div>
+      <div class="r2">${semi(ks1, 7, "Highest seed left")}${semi(ks2, 8, "Lowest seed left")}</div>
+      <div class="mg"></div>
+      <div class="rl">Week 17 · Consolation Bowl</div>
+      <div class="r1">${fin}</div>${winner}
+      <div class="rl">Also on the line</div><div class="rn">Toilet Bowl loser plans the in-person rookie draft</div>
+      <div class="r2">${toilet}${none}</div>`;
+  })();
+  const ms = (S.seeds.find(x => x.rid === my) || {}).seed;
+  let bk = LS.get("bk", null); if(bk !== "c" && bk !== "k") bk = ms && ms >= 7 ? "k" : "c";
+  document.querySelectorAll("#bkSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.bk === bk));
+  el.innerHTML = `<div class="brk${bk === "c" ? "" : " off"}" data-bk="c">${champTree}</div><div class="brk${bk === "k" ? "" : " off"}" data-bk="k">${consTree}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("#bkSeg button"); if(!b) return; LS.set("bk", b.dataset.bk);
+  document.querySelectorAll("#bkSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll("#brks .brk").forEach(x => x.classList.toggle("off", x.dataset.bk !== b.dataset.bk)); });
+
 function renderSeed(){
   const S = R && R.seed; if(!S){ $("sVerdict").textContent = "Needs a refresh"; return; }
   const my = mine(), diffs = S.seeds.filter(x => x.seed <= 8 && x.sl !== x.seed).length;
@@ -980,19 +1291,12 @@ function renderSeed(){
   const row = x => `<div class="seed${x.sl !== x.seed && x.seed <= 8 ? " diff" : ""}${x.rid === my ? " me" : ""}"><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.seed <= 2 ? '<span class="bye">BYE</span>' : ""}${x.rid === my ? " · yours" : ""}<small>${esc(x.why || "No tie")}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts${x.sl !== x.seed ? `<br><span class="sl">Sleeper: ${x.sl}</span>` : ""}</span>${(x.stakes || []).length ? `<div class="stk">${x.stakes.map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div>` : ""}</div>`;
   $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6).map(row).join("") +
     `<p class="sub" style="margin-top:8px">Seeds 7-12 play the consolation bracket (D.3.a); the book gives seeds 13 and 14 no games.</p>`;
-  $("dH").textContent = (S.next || "") + " rookie draft order";
-  $("sDraft").innerHTML = (S.draft || []).map(d => `<div class="dr${d.rid ? "" : " tbd"}"><span class="n">${d.pick}</span><span class="t">${esc(d.name)}<small>${esc(d.why)}</small>${d.moved.length ? `<em>Traded: ${esc(d.moved.join(" · "))}</em>` : ""}</span><span class="a">${d.alloc}$$</span></div>`).join("") +
-    ((S.traded || []).length ? `<p class="sub" style="margin-top:10px">Traded ${S.next} picks: ${esc(S.traded.map(t => `${t.from}'s R${t.rd} → ${t.to}`).join(" · "))}.</p>` : "");
   const B = S.book15;
   $("s15").innerHTML = `<div class="gm"><div class="lb">Byes</div><div class="ln"><span>(1) ${esc(B.byes[0])}</span></div><div class="ln"><span>(2) ${esc(B.byes[1])}</span></div></div>` +
     B.pairs.map(p => `<div class="gm"><div class="lb">Week 15</div><div class="ln"><span>(${p[0]}) ${esc(p[1])}</span></div><div class="ln"><span>(${p[2]}) ${esc(p[3])}</span></div></div>`).join("") +
     (S.sleeper ? (S.mismatch ? `<div class="warn"><b>Sleeper's bracket doesn't match.</b> Sleeper has byes for ${esc(S.sleeper.byes.join(" and "))} and plays ${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join(", "))}. Sleeper breaks ties on points scored; the book (H.3) goes head-to-head first, and the book supersedes Sleeper.${S.final ? "" : " This can still change with Week 14's results."}</div>` : `<div class="warn" style="border-color:var(--line);background:rgba(0,0,0,.14)">Sleeper's Week 15 bracket matches the book.</div>`) : "");
   $("sTies").innerHTML = S.ties.length ? S.ties.map(t => `<div class="tie"><b>${esc(t.rec)} tie</b><ol>${t.lines.map(l => `<li>Seed ${l.seed}: <b>${esc(S.seeds[l.seed - 1].name)}</b>, ${esc(l.why)}</li>`).join("")}</ol></div>`).join("") : `<div class="tie">No ties to break.</div>`;
-  const gm = g => !g.ta ? `<div class="gm wait"><div class="lb">Week ${esc(g.w)} · ${esc(g.label)}</div>Waiting on earlier games</div>` :
-    `<div class="gm"><div class="lb">Week ${esc(g.w)} · ${esc(g.label)}${g.note ? " · " + esc(g.note) : ""}${g.fin ? "" : g.pa != null ? " · live" : ""}</div>
-     <div class="ln ${g.win === g.a ? "w" : g.win ? "l" : ""}"><span>(${g.a}) ${esc(g.ta)}</span><span class="num">${g.pa == null ? "" : g.pa.toFixed(2)}</span></div>
-     <div class="ln ${g.win === g.b ? "w" : g.win ? "l" : ""}"><span>(${g.b}) ${esc(g.tb)}</span><span class="num">${g.pb == null ? "" : g.pb.toFixed(2)}</span></div></div>`;
-  $("sBr").innerHTML = S.bracket ? `<h3 style="font-size:17px;margin:4px 0 8px">Championship</h3>${S.bracket.champ.map(gm).join("")}<h3 style="font-size:17px;margin:14px 0 8px">Consolation and Toilet Bowl</h3>${S.bracket.cons.map(gm).join("")}` : "";
+  renderBracket(S, my);
 }
 function tick(){
   if(!R) return;
@@ -1035,18 +1339,19 @@ async function refresh(why){
 }
 $("refresh").addEventListener("click", () => refresh("tap"));
 document.querySelectorAll(".rf").forEach(b => b.addEventListener("click", () => refresh("tap")));
-const TITLES = {k:"Kickoff Check", s:"Playoff Seeding", t:"Tanking Check"};
+const TITLES = {k:"Kickoff Check", s:"Playoff Seeding", d:"Rookie Draft", t:"Tanking Check"};
+const HASH = {k:"#kickoff", s:"#seeding", d:"#draft", t:"#tanking"};
 function tab(t){
   if(!TITLES[t]) t = "k";
   $("appTitle").textContent = TITLES[t];
   document.title = TITLES[t] + (t === "k" ? "" : " · Kickoff Check");
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("hidden", x.dataset.tab !== t));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === t));
-  LS.set("tab", t); try{ history.replaceState(null, "", t === "s" ? "#seeding" : t === "t" ? "#tanking" : "#kickoff"); }catch(e){}
+  LS.set("tab", t); try{ history.replaceState(null, "", HASH[t]); }catch(e){}
   window.scrollTo(0, 0);
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.go)));
-tab(location.hash === "#seeding" ? "s" : location.hash === "#tanking" ? "t" : location.hash === "#kickoff" ? "k" : LS.get("tab", "k"));
+tab(Object.keys(HASH).find(k => HASH[k] === location.hash) || LS.get("tab", "k"));
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && (!R || Date.now() - (lastOk || 0) > 3e4)) refresh("open"); });
 window.addEventListener("online", () => refresh("online"));
 setInterval(tick, 1000);
@@ -1133,8 +1438,8 @@ function drawIcon(){ const c = document.createElement("canvas"); c.width = c.hei
     if(tip){ const p = document.createElement("p"); p.textContent = tip; p.style.cssText = "color:var(--chalk);font-weight:600"; $("src").after(p); }
   }
 }
-// Keyboard on a computer: R refreshes, 1, 2 and 3 switch tabs
-addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); if(e.key === "1") tab("k"); if(e.key === "2") tab("s"); if(e.key === "3") tab("t"); });
+// Keyboard on a computer: R refreshes, 1-4 switch tabs
+addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); const K = {"1":"k", "2":"s", "3":"d", "4":"t"}; if(K[e.key]) tab(K[e.key]); });
 
 /* ---------------- start ---------------- */
 (async function start(){
