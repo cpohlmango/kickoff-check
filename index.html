@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c3a2b">
 <title>Kickoff Check</title>
+<meta name="kc-version" content="2026.12.16-3">
 <meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Football-field green with penalty-flag yellow, a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -496,6 +497,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <footer class="w">
   <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline.</p>
   <p id="modeLine"></p>
+  <p id="verLine">App version 2026.12.16-3 · FAAB table from the rule book as updated Dec 14, 2026: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -730,6 +732,7 @@ async function pull(){
   }
   R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, tp});
   R.draft = draftBoard({season, S:R.seed, tp, trades, rosters, users, P:P.v, budget:+(lg.settings || {}).waiver_budget || 200});
+  R.code = CODE;
   return R;
 }
 function pts(st, pos){ let t = 0; for(const k in BOOK.scoring){ if(k === "bonus_rec_te" && pos !== "TE") continue; if(st[k]) t += BOOK.scoring[k] * st[k]; } return Math.round(t * 10) / 10; }
@@ -1059,7 +1062,10 @@ function seeding(D){
 function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" && x.k > now); return w ? w.k : null; }
 
 /* ---------------- drawing ---------------- */
-let R = LS.get("last", null), busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
+// Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
+const CODE = "2026.12.16-3";
+let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
+let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
 function ago(t){ const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : tm(t); }
 function render(){
@@ -1140,8 +1146,8 @@ function renderDraft(){
   $("dTraded").innerHTML = B.traded.length ? B.traded.map(x => `<div class="tcard"><div class="h"><span>${x.s} ${esc(x.lab === "R" + x.r ? "Round " + x.r : x.lab)} · ${esc(x.origName)}'s pick</span><span>TRADED</span></div>
     <div class="now">Now owned by <b>${esc(x.ownerName)}</b>${x.s === B.next && !x.slotSet ? " · slot set by the playoffs" : ""}</div>${x.trades.map(tradeHtml).join("")}</div>`).join("") : `<div class="empty">No future picks have been traded.</div>`;
   $("dFaab").innerHTML = `<thead><tr><th>Pick</th><th>Team</th><th class="num">Rolls over</th><th class="num">Allotment</th><th class="num">${B.next} start</th></tr></thead><tbody>` +
-    B.faab.map(f => f.tbd ? `<tr class="tbd"><td>${f.pick}</td><td>${esc(f.why)}</td><td class="num"></td><td class="num">${f.alloc}$$</td><td class="num"></td></tr>` :
-      `<tr${f.rid === my ? ' class="mine"' : ""}><td>${f.pick}</td><td>${esc(f.name)}<small style="display:block;font-size:12px;color:var(--mute)">${f.left}$$ left now</small></td><td class="num">${f.roll}$$</td><td class="num">${f.alloc}$$</td><td class="num"><b>${f.total}$$</b></td></tr>`).join("") + "</tbody>";
+    B.faab.map(f => { const a = BOOK.faabAlloc[f.pick - 1]; return f.tbd ? `<tr class="tbd"><td>${f.pick}</td><td>${esc(f.why)}</td><td class="num"></td><td class="num">${a}$$</td><td class="num"></td></tr>` :
+      `<tr${f.rid === my ? ' class="mine"' : ""}><td>${f.pick}</td><td>${esc(f.name)}<small style="display:block;font-size:12px;color:var(--mute)">${f.left}$$ left now</small></td><td class="num">${f.roll}$$</td><td class="num">${a}$$</td><td class="num"><b>${f.roll + a}$$</b></td></tr>`; }).join("") + "</tbody>";
   $("dOwnSub").textContent = `Rounds 1-4 for the ${B.seasons.join(", ")} drafts. Blue: picks gained in trades. Crossed out: picks traded away.`;
   const moved = t => t.years.some(y => y.away.length || y.extra.length);
   const own = B.own.filter(t => t.rid === my || moved(t)).sort((a, b) => (b.rid === my) - (a.rid === my) || a.name.localeCompare(b.name)), still = B.own.filter(t => t.rid !== my && !moved(t));
@@ -1352,7 +1358,15 @@ function tab(t){
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.go)));
 tab(Object.keys(HASH).find(k => HASH[k] === location.hash) || LS.get("tab", "k"));
-document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && (!R || Date.now() - (lastOk || 0) > 3e4)) refresh("open"); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible"){ checkUpdate(); if(!R || Date.now() - (lastOk || 0) > 3e4) refresh("open"); } });
+async function checkUpdate(){
+  if(MODE !== "direct") return;
+  try{
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"})).text(), m = t.match(/name="kc-version" content="([^"]+)"/);
+    if(m && m[1] !== CODE && sessionStorage.getItem("kc-reload") !== m[1]){ sessionStorage.setItem("kc-reload", m[1]); LS.set("last", null); location.reload(); }
+  }catch(e){}
+}
+setInterval(checkUpdate, 18e5);
 window.addEventListener("online", () => refresh("online"));
 setInterval(tick, 1000);
 
@@ -1408,7 +1422,8 @@ async function startClaude(){
     MODE = "relay";
     if(!R){ $("verdict").className = "verdict"; $("verdict").innerHTML = "<b>Waiting for your PC</b><span>Kickoff Check on your PC sends the first check here</span>"; $("count").textContent = "--:--"; $("when").textContent = "The schedule arrives with the first check."; }
     let first = true;
-    db.doc("kick/snap").onSnapshot(snap => { if(snap.exists){ R = JSON.parse(JSON.stringify(snap.data())); lastOk = R.at; LS.set("last", R); render(); relayPill(); if(R.at >= askAt) note(""); } if(first){ first = false; if(!R || Date.now() - R.at > 2 * 6e4) askPC(); } }, () => {});
+    db.doc("kick/snap").onSnapshot(snap => { if(snap.exists && snap.data().code !== CODE){ note("Your PC is running an older version of Kickoff Check. Close it there and open it again to update; these numbers will follow."); }
+      else if(snap.exists){ R = JSON.parse(JSON.stringify(snap.data())); lastOk = R.at; LS.set("last", R); render(); relayPill(); if(R.at >= askAt) note(""); } if(first){ first = false; if(!R || Date.now() - R.at > 2 * 6e4) askPC(); } }, () => {});
     setInterval(relayPill, 3e4);
     $("auto").innerHTML = "From your PC<br>Tap to ask";
     if(desk && desk.install){ try{ const st = await desk.install.state(); if(st === "available") showAct("Install on this PC", () => desk.install.request()); }catch(e){} }
@@ -1446,7 +1461,7 @@ addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /inp
   if(R){ render(); pill("stale", "Saved " + tm(R.at)); }
   try{ if("serviceWorker" in navigator && location.protocol === "https:" && !/claude|anthropic/i.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {}); }catch(e){}
   const direct = await within(fetch(SL + "/state/nfl", {cache:"no-store"}).then(r => r.ok, () => false), 6000);
-  if(direct){ MODE = "direct"; $("modeLine").textContent = "Reads Sleeper and ESPN directly every time it opens."; refresh("open"); return; }
+  if(direct){ MODE = "direct"; $("modeLine").textContent = "Reads Sleeper and ESPN directly every time it opens. Updates itself when a new version is uploaded."; checkUpdate(); refresh("open"); return; }
   startClaude();
 })();
 }
