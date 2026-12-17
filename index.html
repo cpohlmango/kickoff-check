@@ -3,34 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c3a2b">
+<meta name="theme-color" content="#ffd03a">
 <title>Kickoff Check</title>
-<meta name="kc-version" content="2026.12.16-3">
-<meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Football-field green with penalty-flag yellow, a big refresh wheel and auto refresh.">
+<meta name="kc-version" content="2026.12.17-3">
+<meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Flat badge look: penalty-flag yellow, bar green and referee stripes, with a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kickoff Check">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access", "notifications"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
 <style>
-/* Turf at night: field green leads, chalk for text, penalty-flag yellow for what needs fixing, red only for what's locked. */
-:root{--turf:#0c3a2b;--turf2:#0f4634;--card:#11503b;--line:#2a6b53;--chalk:#f4f1e8;--mute:#b8cbc1;--faint:#86a597;--flag:#ffd03a;--red:#ff6a57;--ok:#8be0b0;
---f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+/* Flat badge: the app icon as an interface. Yellow bar-room wall on top with the referee behind a green bar, white cards with ink text
+   laid on the bar, referee stripes at the playoff line. Solid color only: no gradients, no shadows.
+   Tokens change by surface: :root is the green bar, .hero is the yellow wall, the card list further down is white. */
+:root{--yel:#ffd03a;--pale:#ffe27c;--ink:#14181a;--bar:#0f6b4a;--edge:#0a4a33;--coral:#d23a26;--white:#fff;
+--turf:#0f6b4a;--card:#fff;--line:#3f8f6f;--chalk:#fff;--mute:#d5e9df;--faint:#b9d8ca;--flag:#ffd03a;--red:#ffc2b8;--ok:#c4f3d8;--blue:#cfe2ff;--well:#0a4a33;
+--f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{overscroll-behavior-y:contain}
+html{background:var(--bar)}
 body{margin:0;background:var(--turf);color:var(--chalk);font:400 16px/1.45 var(--f);font-stretch:100%;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--yel)}
 .w{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
 @media(min-width:1000px){.w{max-width:1180px}}
-@media(hover:hover){button:hover{filter:brightness(1.12)}}
 .hidden{display:none!important}
 .num{font-variant-numeric:tabular-nums}
+/* White cards: ink text, and darker versions of every accent so it reads on white */
+.card,.win,.team,.seed,.gm,.guide>div,.bx,.tf,.rcard,.tcard,.ft,.ow,.empty,.tie,.warn,.more,.note,.seg button,.set button,.set select,.set input,.cmp{
+--chalk:#14181a;--mute:#4b565a;--faint:#667075;--line:#dde2e0;--flag:#8a5a00;--red:#bf2f1c;--ok:#0f6b4a;--blue:#1d5aa6;--well:#eef2f0;color:var(--chalk)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -38,37 +45,48 @@ button{cursor:pointer}
 
 <style>
 /* Top third: the countdown sits on the left two-thirds, the refresh wheel on the right third. */
-.hero{min-height:34svh;padding:calc(env(safe-area-inset-top) + 10px) 0 18px;background:repeating-linear-gradient(180deg,transparent 0 47px,rgba(244,241,232,.06) 47px 49px),linear-gradient(180deg,#0f4836,var(--turf));border-bottom:1px solid var(--line)}
+.hero{--chalk:#14181a;--mute:#4a3f12;--faint:#6b5c1c;--line:#14181a;--flag:#14181a;color:var(--chalk);position:relative;overflow:hidden;min-height:34svh;padding:calc(env(safe-area-inset-top) + 10px) 0 18px;background:var(--yel);border-bottom:12px solid var(--edge)}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--pale);right:max(-150px,calc(50% - 640px));bottom:-150px}
+.hero>.w{position:relative}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--mute)}
-.bar b{font-weight:800;color:var(--chalk);font-stretch:110%;letter-spacing:-.01em;font-size:17px}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
-.pill.live i{background:var(--ok)}.pill.stale i{background:var(--flag)}.pill.off i{background:var(--red)}
-.grid{display:grid;grid-template-columns:2fr 1fr;align-items:center;margin-top:18px;gap:8px}
-.lab{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
-.count{font-size:clamp(52px,15vw,84px);line-height:.95;font-weight:850;font-stretch:72%;letter-spacing:-.02em;margin:4px 0 6px}
-.when{font-size:15px;font-weight:500;color:var(--mute)}
-.when b{font-weight:700;color:var(--chalk)}
+.bar .id{display:flex;align-items:center;gap:9px}
+.bar .id img{width:38px;height:38px;border-radius:10px;flex:none;border:2px solid var(--ink)}
+.bar .id span{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.bar b{display:block;font-weight:850;color:var(--chalk);font-stretch:105%;letter-spacing:-.01em;font-size:17px;line-height:1.15}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pill i{width:10px;height:10px;border-radius:50%;background:#8d7a2c}
+.pill.live i{background:var(--bar)}.pill.stale i{background:var(--white);box-shadow:0 0 0 2px var(--ink)}.pill.off i{background:var(--coral)}
+.grid{display:grid;grid-template-columns:2fr 1fr;align-items:center;margin-top:16px;gap:8px}
+.lab{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--mute)}
+.count{font-size:clamp(52px,15vw,84px);line-height:.95;font-weight:900;font-stretch:72%;letter-spacing:-.02em;margin:4px 0 6px}
+.when{font-size:15px;font-weight:550;color:var(--mute)}
+.when b{font-weight:750;color:var(--chalk)}
 .wheel{justify-self:end;display:grid;justify-items:center;gap:6px}
-.wheel button{width:84px;height:84px;border-radius:50%;border:0;background:conic-gradient(var(--flag) var(--p,0%),rgba(244,241,232,.14) 0);display:grid;place-items:center;padding:0}
-.wheel button span{width:72px;height:72px;border-radius:50%;background:var(--turf2);display:grid;place-items:center}
-.wheel svg{width:34px;height:34px}
+.wheel button{width:84px;height:84px;border-radius:50%;border:0;background:conic-gradient(var(--bar) var(--p,0%),#d9a91a 0);display:grid;place-items:center;padding:0}
+.wheel button span{width:68px;height:68px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center}
+.wheel svg{width:32px;height:32px}
 .wheel.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.wheel small{font-size:12px;font-weight:600;color:var(--mute);text-align:center;line-height:1.25}
-.verdict{margin-top:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.verdict b{font-size:clamp(24px,6.4vw,32px);font-weight:800;font-stretch:90%;letter-spacing:-.01em;line-height:1.1}
-.verdict.bad b{color:var(--flag)}.verdict.good b{color:var(--ok)}
-.verdict span{font-size:15px;color:var(--mute)}
-#pull{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,-80px);width:44px;height:44px;border-radius:50%;background:var(--flag);color:var(--turf);display:grid;place-items:center;z-index:9;transition:transform .15s}
+.wheel small{font-size:12px;font-weight:650;color:var(--mute);text-align:center;line-height:1.25}
+/* The verdict row: the referee stands behind the bar and signals it. Arms out = no good, arms up = good. */
+.call{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:14px 0 -18px}
+.verdict{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding-bottom:18px;align-self:center}
+.verdict b,.sv{font-weight:850;font-stretch:80%;letter-spacing:-.012em}
+.verdict b{font-size:clamp(23px,6.2vw,32px);line-height:1.1}
+.verdict span{font-size:15px;font-weight:550;color:var(--mute);line-height:1.3}
+.verdict.bad b,.verdict.good b,.sv.bad,.sv.good{color:#fff;border-radius:9px;padding:4px 11px 5px}
+.verdict.bad b,.sv.bad{background:var(--coral)}.verdict.good b,.sv.good{background:var(--bar)}
+.ref{width:clamp(128px,37vw,176px);height:auto;display:block}
+.ref .up{display:none}.call.good .ref .up{display:inline}.call.good .ref .out{display:none}
+#pull{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);transform:translate(-50%,-80px);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center;z-index:9;transition:transform .15s}
 #pull svg{width:24px;height:24px}
-.note{margin-top:12px;font-size:14px;font-weight:500;background:rgba(255,208,58,.12);border:1px solid rgba(255,208,58,.4);border-radius:10px;padding:9px 12px}
-.note button{margin-left:6px;background:var(--flag);color:var(--turf);border:0;border-radius:8px;padding:6px 12px;font-weight:700;min-height:36px}
+.note{position:relative;margin-top:14px;font-size:14px;font-weight:550;background:var(--white);border-left:6px solid var(--ink);border-radius:10px;padding:9px 12px}
+.note button{margin-left:6px;background:var(--ink);color:var(--yel);border:0;border-radius:8px;padding:6px 12px;font-weight:750;min-height:36px}
 </style>
 <div id="pull" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
 <header class="hero">
   <div class="w">
-    <div class="bar"><span><b id="appTitle">Kickoff Check</b> <span id="lgname">The Last Call</span></span><span class="pill" id="pill"><i></i><span id="pillT">Starting</span></span></div>
+    <div class="bar"><div class="id"><img src="icon-192.png?v=3" alt="" width="38" height="38"><div><b id="appTitle">Kickoff Check</b><span id="lgname">The Last Call</span></div></div><span class="pill" id="pill"><i></i><span id="pillT">Starting</span></span></div>
     <div class="grid" data-tab="k">
       <div>
         <div class="lab" id="nextLab">Next kickoff</div>
@@ -76,11 +94,11 @@ button{cursor:pointer}
         <div class="when" id="when">Loading the schedule…</div>
       </div>
       <div class="wheel" id="wheel">
-        <button type="button" id="refresh" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <button type="button" id="refresh" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
         <small id="auto">Auto refresh</small>
       </div>
     </div>
-    <div data-tab="k"><div class="verdict" id="verdict"><b>Checking lineups…</b></div></div>
+    <div data-tab="k"><div class="call" id="call"><div class="verdict" id="verdict"><b>Checking lineups…</b></div><svg class="ref" viewBox="40 62 944 642" aria-hidden="true"><defs><clipPath id="refT"><path d="M318 440Q330 396 408 384L512 372L616 384Q694 396 706 440L716 710H308z"/></clipPath></defs><g class="up"><g transform="rotate(82 336 452)"><g transform="translate(300 464) scale(-1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g><g transform="rotate(-82 688 452)"><g transform="translate(724 464) scale(1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><g transform="translate(1024 0) scale(-1 1)"><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g></g></g><rect x="452" y="300" width="120" height="110" fill="#c97f4e"/><path d="M398 210H626V262Q620 350 512 352Q404 350 398 262z" fill="#e79a66"/><path d="M388 220Q384 84 512 80Q640 84 636 220Q512 182 388 220z" fill="#14181a"/><path d="M512 84V190M446 100Q426 140 424 196M578 100Q598 140 600 196" stroke="#ffffff" stroke-width="11" fill="none"/><path d="M372 226Q512 170 652 226Q512 282 372 226z" fill="#14181a"/><path d="M400 226Q512 188 624 226" stroke="#4a5458" stroke-width="9" fill="none"/><path d="M418 306Q452 258 512 284Q572 258 606 306Q560 330 512 304Q464 330 418 306z" fill="#14181a"/><path d="M318 440Q330 396 408 384L512 372L616 384Q694 396 706 440L716 710H308z" fill="#ffffff"/><g clip-path="url(#refT)"><rect x="305" y="360" width="46" height="360" fill="#14181a"/><rect x="397" y="360" width="46" height="360" fill="#14181a"/><rect x="489" y="360" width="46" height="360" fill="#14181a"/><rect x="581" y="360" width="46" height="360" fill="#14181a"/><rect x="673" y="360" width="46" height="360" fill="#14181a"/></g><path d="M512 410L432 366V454zM512 410L592 366V454z" fill="#ee5340"/><g class="out"><g fill="none" stroke="#0f6b4a" stroke-width="24" stroke-linecap="round"><path d="M62 366Q96 330 150 326M962 366Q928 330 874 326M962 562Q928 598 874 602"/></g><g transform="translate(300 464) scale(-1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/><g transform="translate(724 464) scale(1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><g transform="translate(1024 0) scale(-1 1)"><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g></g></svg></div></div>
     <div class="grid hidden" data-tab="s">
       <div>
         <div class="lab">Playoff seeds by the rule book</div>
@@ -88,7 +106,7 @@ button{cursor:pointer}
         <div class="when" id="sWhen">Ties broken by H.3, not Sleeper's points-for default.</div>
       </div>
       <div class="wheel">
-        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
         <small class="autoT">Auto refresh</small>
       </div>
     </div>
@@ -99,7 +117,7 @@ button{cursor:pointer}
         <div class="when" id="dWhen">Order by the rule book (B.2.d)</div>
       </div>
       <div class="wheel">
-        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
         <small class="autoT">Auto refresh</small>
       </div>
     </div>
@@ -110,7 +128,7 @@ button{cursor:pointer}
         <div class="when" id="tWhen">Offensive starters 50%+ below the best bench option for their slot.</div>
       </div>
       <div class="wheel">
-        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd03a" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
         <small class="autoT">Auto refresh</small>
       </div>
     </div>
@@ -120,28 +138,29 @@ button{cursor:pointer}
 
 <style>
 section{padding:22px 0 4px}
-h2{font-size:22px;font-weight:800;font-stretch:90%;letter-spacing:-.01em;margin:0 0 4px;line-height:1.15}
-h2 em{font-style:normal;color:var(--flag)}
+h2{font-size:23px;font-weight:850;font-stretch:88%;letter-spacing:-.012em;margin:0 0 4px;line-height:1.15}
+h2 em{font-style:normal;display:inline-block;min-width:1.5em;text-align:center;background:var(--yel);color:var(--ink);border-radius:7px;padding:0 7px;font-size:.86em}
+h2 em:empty{display:none}
 .sub{font-size:14px;color:var(--mute);margin:0 0 12px}
-.due{font-size:14px;font-weight:700;color:var(--chalk);margin:16px 0 8px;display:flex;gap:8px;align-items:center}
-.due span{font-weight:500;color:var(--mute)}
-.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--flag)}
-.card.mine{box-shadow:0 0 0 2px var(--flag) inset}
-.card.locked{border-left-color:var(--red)}
+.due{font-size:14px;font-weight:750;color:var(--chalk);margin:16px 0 8px;display:flex;gap:8px;align-items:center}
+.due span{font-weight:550;color:var(--mute)}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:8px solid var(--yel)}
+.card.mine{box-shadow:0 0 0 3px var(--yel)}
+.card.locked{border-left-color:var(--coral)}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.card .tm{font-size:17px;font-weight:750;letter-spacing:-.005em}
-.code{font-size:12.5px;font-weight:700;font-stretch:75%;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:rgba(255,208,58,.16);color:var(--flag);max-width:58%;text-align:right;flex:none}
-.locked .code{background:rgba(255,106,87,.16);color:var(--red)}
+.card .top .tm{font-size:17px;font-weight:800;letter-spacing:-.005em}
+.code{font-size:12.5px;font-weight:750;font-stretch:78%;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:var(--pale);color:var(--ink);max-width:58%;text-align:right;flex:none}
+.locked .code{background:#fbe0db;color:var(--red)}
 .what{margin-top:4px;font-size:15.5px}
-.what b{font-weight:700}
-.fix{margin-top:6px;font-size:14.5px;color:var(--ok);font-weight:600}
-.fix.none{color:var(--mute);font-weight:500}
-.sevl{margin-top:6px;font-size:13.5px;font-weight:700}
+.what b{font-weight:750}
+.fix{margin-top:6px;font-size:14.5px;color:var(--ok);font-weight:700}
+.fix.none{color:var(--mute);font-weight:550}
+.sevl{margin-top:6px;font-size:13.5px;font-weight:750}
 .sevl.pen{color:var(--red)}.sevl.shame{color:var(--flag)}.sevl.unsure{color:var(--flag)}.sevl.check{color:var(--mute)}
-.ok{color:var(--ok);font-weight:700}
-.empty{background:var(--card);border-radius:12px;padding:16px;font-weight:600;color:var(--ok)}
-details.more{margin-top:10px;background:rgba(0,0,0,.14);border-radius:12px;padding:2px 14px}
-details.more summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;cursor:pointer}
+.ok{color:var(--ok);font-weight:750}
+.empty{background:var(--card);border-radius:12px;padding:16px;font-weight:700;color:var(--ok)}
+details.more{margin-top:10px;background:var(--card);border-radius:12px;padding:2px 14px}
+details.more summary{min-height:44px;display:flex;align-items:center;font-weight:750;font-size:15px;cursor:pointer}
 details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
 </style>
 <main class="w">
@@ -157,13 +176,14 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </section>
 
 <style>
-.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 8px;margin:0 -3px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .win{flex:none;scroll-snap-align:start;min-width:132px;background:var(--card);border-radius:12px;padding:10px 12px}
-.win b{display:block;font-size:17px;font-weight:800;font-stretch:80%}
+.win b{display:block;font-size:17px;font-weight:850;font-stretch:80%}
 .win span{display:block;font-size:13px;color:var(--mute)}
-.win .x{color:var(--flag);font-weight:700}
-.win.done{opacity:.5}.win.now{box-shadow:0 0 0 2px var(--ok) inset}.win.next{box-shadow:0 0 0 2px var(--flag) inset}
+.win .x{color:var(--red);font-weight:750}
+.win.done{--mute:#dcebe4;--chalk:#fff;background:var(--edge);color:#fff}
+.win.now{box-shadow:0 0 0 3px var(--ink)}.win.next{background:var(--yel);--mute:#4a3f12;--red:#9c2111}
 </style>
 </div>
 <div>
@@ -177,19 +197,19 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .team{background:var(--card);border-radius:12px;margin-bottom:8px}
 .team summary{list-style:none;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;min-height:56px;padding:8px 14px;cursor:pointer}
 .team summary::-webkit-details-marker{display:none}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--ok)}
-.dot.fix{background:var(--flag)}.dot.lock{background:var(--red)}.dot.watch{background:#cfe9dc;opacity:.6}
-.team .nm{font-weight:700;font-size:16px}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--bar)}
+.dot.fix{background:var(--yel);box-shadow:0 0 0 2px var(--ink)}.dot.lock{background:var(--coral)}.dot.watch{background:#b3bdb9}
+.team .nm{font-weight:750;font-size:16px}
 .team .nm small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
-.team .st{font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}
+.team .st{font-size:13.5px;font-weight:650;color:var(--mute);text-align:right}
 .team .st.fix{color:var(--flag)}.team .st.lock{color:var(--red)}
 .lu{padding:0 14px 12px}
 .lu .r{display:grid;grid-template-columns:62px 1fr auto;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:center}
-.lu .sl{font-size:12px;font-weight:700;font-stretch:75%;color:var(--mute)}
+.lu .sl{font-size:12px;font-weight:750;font-stretch:75%;color:var(--mute)}
 .lu .pn small{display:block;font-size:12.5px;color:var(--mute)}
 .lu .gt{font-size:12.5px;color:var(--mute);text-align:right}
-.lu .r.bad .pn{color:var(--flag)}.lu .r.lk{opacity:.6}
-.lu .mine{margin-top:8px;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:600;font-size:14px}
+.lu .r.bad .pn{color:var(--red);font-weight:650}.lu .r.lk .pn,.lu .r.lk .gt{color:var(--faint)}.lu .r.lk.bad .pn{color:var(--red)}
+.lu .mine{margin-top:8px;background:transparent;border:2px solid var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px}
 </style>
 <section>
   <h2>Every lineup</h2>
@@ -200,106 +220,126 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </div></div>
 
 <style>
-.sv{font-size:clamp(30px,8.6vw,46px);line-height:1;font-weight:850;font-stretch:78%;letter-spacing:-.015em;margin:6px 0 8px}
-.sv.bad{color:var(--flag)}.sv.good{color:var(--ok)}
-.seed{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:6px}
-.seed.me{box-shadow:0 0 0 2px #7fb6ff inset}.seed.me.diff{box-shadow:0 0 0 2px var(--flag) inset,0 0 0 4px #7fb6ff inset}
-.seed .n{font-size:28px;font-weight:850;font-stretch:72%;line-height:1;text-align:center}
-.seed .t{font-weight:700;font-size:16px}
+.sv{display:inline-block;font-size:clamp(28px,7.9vw,44px);line-height:1.04;font-weight:900;font-stretch:78%;margin:6px 0 8px}
+.seed{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.seed.me{box-shadow:0 0 0 3px var(--yel)}.seed.diff{border-left:8px solid var(--yel);padding-left:6px}
+.seed .n{font-size:28px;font-weight:900;font-stretch:72%;line-height:1;text-align:center}
+.seed .t{font-weight:750;font-size:16px}
 .seed .t small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
 .seed .r{text-align:right;font-size:13px;color:var(--mute);font-weight:600}
-.seed .r b{display:block;font-size:15px;color:var(--chalk);font-weight:700}
-.seed.diff{box-shadow:0 0 0 2px var(--flag) inset}
-.seed .sl{color:var(--flag)}
-.bye{font-size:11.5px;font-weight:800;font-stretch:75%;letter-spacing:.04em;background:var(--ok);color:var(--turf);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.cut{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:13px;font-weight:700;color:var(--flag)}
-.cut::before,.cut::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--flag) 0 10px,transparent 10px 16px)}
+.seed .r b{display:block;font-size:15px;color:var(--chalk);font-weight:750}
+.seed .sl{color:var(--flag);font-weight:700}
+.bye{font-size:11.5px;font-weight:850;font-stretch:78%;letter-spacing:.04em;background:var(--bar);color:#fff;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+/* The playoff line wears the referee's stripes */
+.cut{display:flex;align-items:center;gap:10px;margin:14px 0;font-size:14px;font-weight:800;color:#fff}
+.cut::before,.cut::after{content:"";flex:1;height:14px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,#fff 10px 20px)}
 .gm{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px}
-.gm .lb{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.gm .lb{font-size:12.5px;font-weight:650;color:var(--mute);margin-bottom:2px}
 .gm .ln{display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
-.gm .ln.w{font-weight:750}.gm .ln.l{color:var(--mute)}
+.gm .ln.w{font-weight:800}.gm .ln.l{color:var(--mute)}
 .gm.wait{color:var(--mute);font-size:14.5px}
-.warn{background:rgba(255,208,58,.12);border:1px solid rgba(255,208,58,.45);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:14.5px}
-.warn b{color:var(--flag)}
-.tie{background:rgba(0,0,0,.14);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14.5px}
+.warn{background:var(--pale);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:14.5px}
+.warn.fine{background:#fff}
+.warn b{font-weight:800}
+.tie{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:14.5px}
 .tie b{font-weight:750}
 .tie ol{margin:6px 0 0;padding-left:20px}.tie li{margin:3px 0}
-.stk{grid-column:1/-1;display:grid;gap:4px;margin-top:2px;padding-top:8px;border-top:1px solid var(--line)}
-.stk span{font-size:13.5px;line-height:1.35;color:#d9e5de;padding-left:18px;position:relative}
-.stk span::before{content:"";position:absolute;left:2px;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--mute)}
-.stk .title::before{background:var(--ok)}.stk .safe::before{background:#cfe9dc}.stk .risk::before{background:var(--flag)}.stk .shame::before{background:var(--red)}.stk .pick::before{background:#7fb6ff}
+.stk{grid-column:1/-1;display:grid;gap:5px;margin-top:2px;padding-top:8px;border-top:1px solid var(--line)}
+.stk span{font-size:13.5px;line-height:1.35;color:var(--mute);padding-left:18px;position:relative}
+.stk span::before{content:"";position:absolute;left:1px;top:.36em;width:10px;height:10px;border-radius:3px;background:#b3bdb9}
+.stk .title::before{background:var(--bar)}.stk .safe::before{background:#b3bdb9}.stk .risk::before{background:var(--yel)}.stk .shame::before{background:var(--coral)}
+.stk .faab{color:var(--chalk);font-weight:650}.stk .faab::before{background:var(--ink)}
 .guide{display:grid;gap:6px}
-.guide div{background:var(--card);border-radius:10px;padding:9px 12px;display:grid;gap:2px}
-.guide b{font-size:15px;font-weight:750}.guide span{font-size:13.5px;color:#d9e5de}
-.guide .sh{border-left:4px solid var(--red)}
-.dr{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 12px;background:var(--card);border-radius:10px;margin-bottom:5px}
-.dr .n{font-size:22px;font-weight:850;font-stretch:72%;text-align:center}
-.dr .t{font-weight:700;font-size:15px}.dr .t small{display:block;font-weight:500;font-size:12.5px;color:var(--mute)}
-.dr .t em{display:block;font-style:normal;font-size:12.5px;color:#7fb6ff;font-weight:600}
-.dr .a{font-size:14px;font-weight:700;color:var(--ok)}
-.dr.tbd .t{color:var(--mute)}
+.guide>div{background:var(--card);border-radius:10px;padding:9px 12px;display:grid;gap:2px}
+.guide b{font-size:15px;font-weight:800}.guide span{font-size:13.5px;color:var(--mute)}.guide i{font-style:normal}
+.guide .sh{border-left:6px solid var(--coral)}
 .cols{display:block}
 @media(min-width:1000px){.cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start}}
+/* Which bracket counts: the book against Sleeper, game by game */
+.cmp{background:var(--card);border-radius:12px;padding:12px 14px 4px;margin-bottom:14px}
+.cmp{padding-bottom:0}
+.cmp>p{margin:0 0 8px;font-size:15px}
+.cmp summary{min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:750;cursor:pointer;border-top:1px solid var(--line);margin:0 -14px;padding:0 14px}
+.cmp summary::after{content:"";flex:none;margin:0 4px 0 auto;width:9px;height:9px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.cmp details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.cmp>p b{font-weight:800}
+.cmp .cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.38}
+.cmp .cr>b{font-size:14.5px;font-weight:800}
+.cmp .cr div{grid-column:1/-1;color:var(--mute)}
+.cmp .cr div b{color:var(--chalk);font-weight:700}
+.tag{align-self:start;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--bar);color:#fff}
+.tag.no{background:var(--coral)}.tag.ask{background:var(--yel);color:var(--ink)}
 .brkS{margin-bottom:6px}
 .brks{display:block}
-.brk{background:rgba(0,0,0,.16);border:1px solid var(--line);border-radius:14px;padding:12px 12px 14px}
+.brk{background:var(--edge);border-radius:14px;padding:12px 12px 14px;--faint:#c9e2d6}
 .brk.off{display:none}
-.brk h3{font-size:18px;font-weight:800;margin:0}
+.brk h3{font-size:19px;font-weight:850;font-stretch:90%;margin:0}
 .brk .bsub{font-size:13px;color:var(--mute);margin:2px 0 0}
-.rl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);margin:12px 0 6px}
-.rn{font-size:12.5px;color:var(--mute);margin:-3px 0 7px}
+.rl{font-size:14px;font-weight:800;color:var(--yel);margin:14px 0 4px}
+.rn{font-size:12.5px;color:var(--mute);margin:-2px 0 7px}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .r1{display:flex;justify-content:center}.r1 .bx{width:calc(50% - 5px);min-width:min(220px,100%)}
-.bx{background:var(--card);border-radius:10px;padding:7px 9px 6px;border:1px solid transparent;min-width:0}
-.bx.live{border-color:var(--flag)}
-.bx.me{box-shadow:0 0 0 2px var(--flag) inset}
-.bx.ttl{background:linear-gradient(180deg,#1a6a4e,#11503b)}
-.bh{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:var(--mute);margin-bottom:2px;white-space:nowrap}
-.bh .st{color:var(--faint)}.bh .st.live{color:var(--flag)}.bh .st.fin{color:var(--ok)}
-.tm{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;font-size:14.5px;line-height:1.2}
-.tm+.tm{border-top:1px solid var(--line)}
-.tm .sd{font-size:12px;font-weight:800;color:var(--faint);text-align:center}
-.tm .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.tm .sc{font-variant-numeric:tabular-nums;font-weight:700;font-size:13.5px}
-.tm.w{font-weight:750}.tm.w .sc{color:var(--ok)}
-.tm.l{color:var(--faint)}
-.tm.ph .nm{color:var(--faint);font-style:italic;font-weight:500}
-.tm.mine .nm{color:var(--flag)}
-.bx .nt{font-size:11.5px;color:var(--mute);margin-top:3px}
+.bx{background:var(--card);border-radius:10px;padding:7px 9px 7px;min-width:0}
+.bx.live{box-shadow:0 0 0 3px var(--coral)}
+.bx.me{box-shadow:0 0 0 3px var(--yel)}
+.bx.ttl{background:var(--yel);--mute:#4a3f12;--faint:#6b5c1c;--line:#d9a91a;--ok:#0a4a33}
+.bh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:11.5px;font-weight:750;color:var(--mute);margin-bottom:2px}
+.bh span{white-space:nowrap}
+.bh .st{color:var(--faint)}.bh .st.live{color:var(--red)}.bh .st.fin{color:var(--ok)}
+.bx .tm{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:center;padding:4px 0;font-size:14.5px;line-height:1.2}
+.bx .tm+.tm{border-top:1px solid var(--line)}
+.bx .sd{font-size:12px;font-weight:850;color:var(--faint);text-align:center}
+.bx .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bx .sc{font-variant-numeric:tabular-nums;font-weight:750;font-size:13.5px}
+.bx .tm.w{font-weight:800}.bx .tm.w .sc{color:var(--ok)}
+.bx .tm.l{color:var(--faint)}
+.bx .tm.ph .nm{color:var(--faint);font-style:italic;font-weight:500}
+.bx .tm.mine .nm{font-weight:850}.bx .tm.mine .sd{background:var(--yel);color:var(--ink);border-radius:5px}
+.bx.ttl .tm.mine .sd{background:var(--ink);color:var(--yel)}
+.bx .nt{font-size:11.5px;line-height:1.35;color:var(--mute);margin-top:3px}
+.bx .fb{font-size:12px;line-height:1.35;font-weight:750;margin-top:4px;padding-top:4px;border-top:1px solid var(--line)}
 .cn{position:relative;height:18px}
-.cn::before,.cn::after{content:"";position:absolute;top:0;bottom:0;border-left:2px solid var(--line)}
-.cn::before{left:calc(25% - 3.5px)}.cn::after{left:calc(75% + 1.5px)}
+.cn::before,.cn::after{content:"";position:absolute;top:0;bottom:0;border-left:3px solid var(--yel)}
+.cn::before{left:calc(25% - 4px)}.cn::after{left:calc(75% + 1px)}
 .cn.dash::before,.cn.dash::after{border-left-style:dashed}
 .mg{position:relative;height:24px}
-.mg::before{content:"";position:absolute;left:calc(25% - 2.5px);right:calc(25% - 2.5px);top:0;height:12px;border:2px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
-.mg::after{content:"";position:absolute;left:calc(50% - 1px);top:12px;height:12px;border-left:2px solid var(--line)}
-.champ{margin-top:8px;text-align:center;font-size:14px;font-weight:700;color:var(--flag)}
-@media(min-width:1000px){.brks{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.brk.off{display:block}.bkseg{display:none!important}}
+.mg::before{content:"";position:absolute;left:calc(25% - 4px);right:calc(25% - 4px);top:0;height:13px;border:3px solid var(--yel);border-top:0;border-radius:0 0 8px 8px}
+.mg::after{content:"";position:absolute;left:calc(50% - 1.5px);top:12px;height:12px;border-left:3px solid var(--yel)}
+.champ{margin-top:8px;text-align:center;font-size:15px;font-weight:800;color:var(--yel)}
+@media(min-width:1000px){.brks{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.brk.off{display:block}.bkseg{display:none!important}.cmp .rows{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}}
 </style>
 <div data-tab="s" class="hidden">
 <section class="brkS">
   <h2>Playoff bracket</h2>
   <p class="sub" id="bkSub">By the rule book (D.2, D.3), with each team's weekly points. Final, live and upcoming games in one view.</p>
+  <div class="cmp" id="bkCmp"></div>
   <div class="seg bkseg" id="bkSeg" role="group" aria-label="Bracket"><button type="button" data-bk="c" aria-pressed="true">Championship</button><button type="button" data-bk="k" aria-pressed="false">Consolation</button></div>
   <div class="brks" id="brks"></div>
+</section>
+<section>
+  <h2>FAAB by finish</h2>
+  <p class="sub" id="finSub">What each finish adds for next season, by rookie draft position (C.e.iii).</p>
+  <table class="ft" id="finT"></table>
 </section>
 <div class="cols">
 <div>
 <section>
   <h2>Playoff field and what's at stake</h2>
-  <p class="sub" id="sSub">Six teams make the playoffs; seeds 1 and 2 get a Week 15 bye (D.2). Under each team: what its finish is worth by the book. A yellow outline means Sleeper's default would seed that team differently.</p>
+  <p class="sub" id="sSub">Six teams make the playoffs; seeds 1 and 2 get a Week 15 bye (D.2). Under each team: what its finish is worth by the book. A yellow edge means Sleeper's points-for tiebreak would seed that team differently.</p>
   <div id="sField"></div>
 </section>
 </div>
 <div>
 <section>
   <h2>What every finish means</h2>
-  <p class="sub">Straight from Rule Book v1.2.3. Money is real dollars ($). Draft order, traded picks and season-end FAAB are on the Draft tab.</p>
+  <p class="sub">Straight from Rule Book v1.2.3. Real money is written $25, FAAB is written 25$$ (C.e). Draft order and traded picks are on the Draft tab.</p>
   <div class="guide">
-    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d)</span></div>
-    <div><b>Runner-up</b><span>$400 (E.1.e)</span></div>
-    <div><b>3rd place</b><span>$200 (E.1.f)</span></div>
-    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game in Weeks 16-17 for draft picks 9 and 10 (D.2.g). Draft order and FAAB: Draft tab</span></div>
+    <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d). <i data-alloc="14"></i>$$ FAAB</span></div>
+    <div><b>Runner-up</b><span>$400 (E.1.e). <i data-alloc="13"></i>$$ FAAB</span></div>
+    <div><b>3rd place</b><span>$200 (E.1.f). <i data-alloc="12"></i>$$ FAAB</span></div>
+    <div><b>4th place</b><span>Rookie pick 11. <i data-alloc="11"></i>$$ FAAB</span></div>
+    <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week pick-9 game in Weeks 16-17 for rookie picks 9 and 10 (D.2.g). Winner <i data-alloc="9"></i>$$ FAAB, loser <i data-alloc="10"></i>$$</span></div>
+    <div><b>Seeds 7-14</b><span><i data-alloc="1"></i>$$ FAAB for the lowest regular-season Max Points For, 5$$ less for each step up, <i data-alloc="8"></i>$$ for the 8th lowest (B.2.d, C.e.iii). Consolation results don't change it</span></div>
     <div><b>Seeds 7-8</b><span>Consolation byes in Week 15, so they can't land in the Toilet Bowl (D.3.a)</span></div>
     <div><b>Consolation Bowl winner</b><span>Runs the league vote to rename the last-place team and announces it at the annual meeting (D.3.c.iii)</span></div>
     <div><b>Seeds 9-12</b><span>Week 15 consolation games; the two losers play a two-week Toilet Bowl. The Toilet Bowl loser plans the in-person rookie draft (D.3.b)</span></div>
@@ -322,74 +362,80 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </div>
 
 <style>
-.seg{display:flex;gap:6px;margin:0 0 6px;flex-wrap:wrap}
-.seg button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;font-weight:700;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--flag);border-color:var(--flag);color:var(--turf)}
+.seg{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.seg button{background:#fff;border:0;border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;font-weight:750;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--yel);box-shadow:0 0 0 3px var(--ink)}
 .tl{display:grid;grid-template-columns:1.5fr 1.5fr 1fr;gap:6px;margin:4px 0 8px}
-.tl div{border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;background:rgba(0,0,0,.18);color:var(--mute);line-height:1.25}
-.tl div.on{background:rgba(255,208,58,.16);color:var(--flag)}
-.tl div.now{box-shadow:0 0 0 2px var(--chalk) inset}
-.tl small{display:block;font-weight:500;font-size:12px}
-.tf{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:5px solid var(--red)}
-.tf.mine{box-shadow:0 0 0 2px var(--flag) inset}
+.tl div{border-radius:8px;padding:8px 10px;font-size:13px;font-weight:750;background:var(--edge);color:var(--mute);line-height:1.25}
+.tl div.on{background:var(--yel);color:var(--ink)}
+.tl div.now{box-shadow:0 0 0 3px #fff}
+.tl small{display:block;font-weight:550;font-size:12px}
+.tf{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:8px solid var(--coral)}
+.tf.mine{box-shadow:0 0 0 3px var(--yel)}
 .tf .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.tf .tm{font-size:17px;font-weight:750}
-.tf.info{border-left-color:var(--faint)}.tf.info .pc{color:var(--mute)}
-.tf .pc{font-size:22px;font-weight:850;font-stretch:72%;color:var(--red)}
+.tf .top .tm{font-size:17px;font-weight:800}
+.tf.info{border-left-color:#b3bdb9}.tf.info .pc{color:var(--mute)}
+.tf .pc{font-size:22px;font-weight:900;font-stretch:72%;color:var(--red)}
 .tf .vs{margin-top:4px;font-size:15px}
-.tf .vs b{font-weight:700}
+.tf .vs b{font-weight:750}
 .tf .gmL{font-size:12.5px;color:var(--mute);margin-top:4px}
 .tr{display:grid;grid-template-columns:54px minmax(0,1fr) 64px;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.tr .sl{font-size:12px;font-weight:700;font-stretch:75%;color:var(--mute)}
+.tr .sl{font-size:12px;font-weight:750;font-stretch:75%;color:var(--mute)}
 .tr .pn small{display:block;font-size:12.5px;color:var(--mute)}
-.tr .pv{text-align:right;font-weight:800;font-stretch:80%;font-size:16px}
+.tr .pv{text-align:right;font-weight:850;font-stretch:80%;font-size:16px}
 .tr .pv.tk{color:var(--red)}.tr .pv.cl{color:var(--flag)}.tr .pv.na{color:var(--faint);font-weight:600;font-size:13px}
-.dvb{grid-column:2/4;position:relative;height:8px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden}
-.dvb i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:4px}
-.dvb i.cl{background:var(--flag)}.dvb i.tk{background:var(--red)}
-.dvb b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--chalk)}
-.tsum{font-size:13.5px;font-weight:600;color:var(--mute);text-align:right}
+.dvb{grid-column:2/4;position:relative;height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.dvb i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:5px}
+.dvb i.cl{background:var(--yel)}.dvb i.tk{background:var(--coral)}
+.dvb b{position:absolute;left:50%;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.tsum{font-size:13.5px;font-weight:650;color:var(--mute);text-align:right}
 .tsum.tk{color:var(--red)}.tsum.cl{color:var(--flag)}
 </style>
 <style>
 .pk{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
 .pk:first-child{border-top:0}
-.pk .no{font-size:17px;font-weight:850;font-stretch:75%;font-variant-numeric:tabular-nums;padding-top:1px}
-.pk .t{font-size:15.5px;font-weight:700;min-width:0}
+.pk .no{font-size:17px;font-weight:900;font-stretch:75%;font-variant-numeric:tabular-nums;padding-top:1px}
+.pk .t{font-size:15.5px;font-weight:750;min-width:0}
 .pk .t small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
 .pk.tbd .t{color:var(--mute);font-weight:600}
-.pk.mine .t{color:var(--flag)}
-.pk.trd .no{color:#7fb6ff}
-.tb{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:rgba(127,182,255,.18);color:#9cc7ff}
-.td{grid-column:2;margin-top:4px;padding:7px 9px;border-radius:8px;background:rgba(0,0,0,.2);font-size:12.5px;line-height:1.4;color:var(--mute)}
-.td b{color:var(--chalk);font-weight:700}
-.td .dt{display:block;font-weight:700;color:#9cc7ff;margin-bottom:2px}
+.pk.mine{background:var(--pale);margin:0 -14px;padding-left:14px;padding-right:14px;--mute:#4a3f12}
+.pk.trd .no{color:var(--blue)}
+.tb{display:inline-block;vertical-align:2px;margin-left:6px;font-size:11px;font-weight:850;letter-spacing:.05em;padding:2px 6px;border-radius:5px;background:var(--blue);color:#fff}
+.td{grid-column:2;margin-top:4px;padding:7px 9px;border-radius:8px;background:var(--well);font-size:12.5px;line-height:1.4;color:var(--mute)}
+.td b{color:var(--chalk);font-weight:750}
+.td .dt{display:block;font-weight:750;color:var(--blue);margin-bottom:2px}
 .td .sd2{display:block}
-.td .sd2+.sd2{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)}
+.td .sd2+.sd2{margin-top:6px;padding-top:6px;border-top:1px solid #ccd5d1}
 .td .mg2{font-size:11.5px;color:var(--faint);font-weight:600}
 .td .gv,.td .gt{display:block;padding-left:10px}
-.td .gv{color:#ffb3a8}.td .gt{color:#a9e8c4}
-.rcard{background:var(--card);border-radius:12px;padding:6px 14px 8px}
-.tcard{background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:8px;border-left:4px solid #7fb6ff}
-.tcard .h{display:flex;justify-content:space-between;gap:8px;font-size:15.5px;font-weight:750}
-.tcard .h span:last-child{font-size:13px;color:#9cc7ff;font-weight:700;white-space:nowrap}
+.td .gv{color:var(--red)}.td .gt{color:var(--ok)}
+.rcard{background:var(--card);border-radius:12px;padding:6px 14px 8px;overflow:hidden}
+.tcard{background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:8px;border-left:8px solid var(--blue)}
+.tcard .h{display:flex;justify-content:space-between;gap:8px;font-size:15.5px;font-weight:800}
+.tcard .h span:last-child{flex:none;font-size:13px;color:var(--blue);font-weight:750;white-space:nowrap}
 .tcard .now{font-size:14px;margin-top:2px}
 .tcard .td{margin-top:7px}
 .ft{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
-.ft th{font-size:11.5px;font-weight:700;color:var(--faint);text-align:left;padding:8px 8px 6px;letter-spacing:.03em;text-transform:uppercase}
+.ft th{font-size:12px;font-weight:750;color:#fff;background:var(--ink);text-align:left;padding:8px 8px 7px;vertical-align:bottom;line-height:1.2}
 .ft td{padding:8px;border-top:1px solid var(--line)}
-.ft .num{text-align:right;font-variant-numeric:tabular-nums}
-.ft tr.mine td{color:var(--flag)}
-.ft tr.tbd td{color:var(--mute)}
+.ft td small{display:block;font-size:12px;line-height:1.3;color:var(--mute);font-weight:500}
+.ft td:first-child,.ft th:first-child{padding-left:14px}.ft td:last-child,.ft th:last-child{padding-right:14px}
+#finT{max-width:760px}#finT th:first-child{width:42%}
+#dFaab td,#dFaab th{padding-left:5px;padding-right:5px}#dFaab td:first-child,#dFaab th:first-child{padding-left:12px}#dFaab td:last-child,#dFaab th:last-child{padding-right:12px}#dFaab th{font-size:11.5px}
+.ft .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft th.num{white-space:normal}
+.ft td.big{font-size:17px;font-weight:850;font-stretch:80%}
+.ft tr.mine td{background:var(--pale);--mute:#4a3f12}
+.ft tr.tbd td{color:var(--mute)}.ft tr.tbd td.big,.ft tr.tbd td b{color:var(--chalk)}
 .ow{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:6px}
-.ow .h{font-size:15px;font-weight:750;display:flex;justify-content:space-between;gap:8px}
+.ow .h{font-size:15px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
 .ow .h span:last-child{font-size:12.5px;color:var(--mute);font-weight:600}
 .ow .y{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;padding-top:5px;align-items:baseline}
-.ow .y b{font-weight:800;color:var(--faint)}
-.chip{display:inline-block;margin:0 4px 4px 0;padding:2px 7px;border-radius:6px;font-size:12.5px;font-weight:700;background:rgba(0,0,0,.22)}
-.chip.plus{background:rgba(127,182,255,.18);color:#9cc7ff}
-.chip.minus{background:rgba(255,106,87,.14);color:#ffb3a8;text-decoration:line-through;text-decoration-thickness:1px}
-.ow.mine{box-shadow:0 0 0 2px var(--flag) inset}
+.ow .y b{font-weight:850;color:var(--faint)}
+.chip{display:inline-block;margin:0 4px 4px 0;padding:2px 7px;border-radius:6px;font-size:12.5px;font-weight:750;background:var(--well)}
+.chip.plus{background:#dbe8f9;color:var(--blue)}
+.chip.minus{background:#fbe0db;color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.ow.mine{box-shadow:0 0 0 3px var(--yel)}
 </style>
 <div data-tab="d" class="hidden">
 <div class="cols">
@@ -445,7 +491,7 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 </section>
 <section>
   <h2>Every team</h2>
-  <p class="sub">Each offensive starter against the best bench option for his slot. The bar shows how far below that option he projects; the white mark is the 50% line. Defensive slots aren't judged.</p>
+  <p class="sub">Each offensive starter against the best bench option for his slot. The bar shows how far below that option he projects; the black mark is the 50% line. Defensive slots aren't judged.</p>
   <div id="tTeams"></div>
 </section>
 </div>
@@ -476,17 +522,18 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 footer{padding:26px 0 calc(env(safe-area-inset-bottom) + 36px);font-size:13.5px;color:var(--mute)}
 footer p{margin:6px 0}
 footer .set{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-footer button,footer select,footer input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px}
-footer button.go{background:var(--flag);color:var(--turf);border:0;font-weight:800}
-footer label{display:grid;gap:4px;font-weight:600}
+footer button,footer select,footer input{background:var(--card);border:0;border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px}
+footer button.go{background:var(--yel);color:var(--ink);font-weight:850}
+footer label{display:grid;gap:4px;font-weight:650}
 </style>
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:#082a1f;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{background:none;border:0;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--mute);font-size:13px;font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;background:var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{background:none;border:0;border-radius:10px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;color:#d3d9d6;font-size:13px;font-weight:750}
 .tabs button svg{width:24px;height:24px}
-.tabs button[aria-selected=true]{color:var(--flag)}
-body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:560px;transform:translateX(-50%);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.35)}body{padding-bottom:100px}}
+.tabs button[aria-selected=true]{background:var(--yel);color:var(--ink)}
+.tabs button:focus-visible{outline-color:#fff}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:560px;transform:translateX(-50%);border-radius:16px;padding:6px}body{padding-bottom:100px}}
 </style>
 <nav class="tabs" role="tablist" aria-label="App sections">
   <button type="button" role="tab" data-go="k" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Kickoff</button>
@@ -497,7 +544,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 <footer class="w">
   <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.3: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.16-3 · FAAB table from the rule book as updated Dec 14, 2026: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.17-3 · FAAB table from the rule book as updated Dec 14, 2026: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -515,7 +562,11 @@ const BOOK = {
   offense:["QB","RB","WR","TE","FLEX","SUPER_FLEX","WRRB_FLEX","REC_FLEX"],
   deadlineWeek:14, lastWeek:17, tankPct:.5, lineupPct:.15,
   // C.e.iii season-end FAAB by rookie draft slot (pick 1 ... pick 14 = champion). Updated in the book Dec 14, 2026.
-  faabAlloc:[180,175,170,165,160,155,150,145,140,135,130,125,120,115]
+  faabAlloc:[180,175,170,165,160,155,150,145,140,135,130,125,120,115],
+  // Week 16 reseeding. The book's page-1 note: "I have updated sleeper to be reseeded setting. See D.2.d below, which is consistent with that intent."
+  // So D.2.d's "highest remaining seed" is the highest seed NUMBER: the 1 seed plays the lowest-ranked team left, the 2 seed the other (same for 7 and 8, D.3.a.iv).
+  // "sleeper" = that reading (the rule book's). "book" would pair the 1 seed with the best-ranked team left instead.
+  reseed:"sleeper"
 };
 const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.e.i":"Out on game day","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
 const DEFAULT_LEAGUE = "1394899688020267008", DEFAULT_MINE = 1;
@@ -724,13 +775,14 @@ async function pull(){
   const g0 = Object.values(games), started = g0.some(g => g.st !== "pre" || now >= g.k), live = g0.some(g => g.st === "in");
   const ACT = started ? await stats(week, live ? 18e4 : 9e5) : null;
   let wb = []; try{ wb = await small("wb:" + L, SL + "/league/" + L + "/winners_bracket", 6e5) || []; }catch(e){}
+  let lb = []; try{ lb = await small("lb:" + L, SL + "/league/" + L + "/losers_bracket", 6e5) || []; }catch(e){}
   let tp = []; try{ tp = await small("tp:" + L, SL + "/league/" + L + "/traded_picks", 6e5) || []; }catch(e){}
   const R = check({now, season, week, state, lg, users, rosters, mus, espn, games, P:P.v, PJ, pAt:P.at, LOG, ACT});
   if(prevTank){
     const [pj, act] = await Promise.all([proj(pw, 864e5), stats(pw, 36e5)]);
     R.tank.push(tankWeek({week:pw, mus:M[pw] || [], rosters, users, rp:lg.roster_positions || [], P:P.v, PJ:pj, avail:pid => act ? !!act.act[pid] : true, note:act ? "" : "no game data"}));
   }
-  R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, tp});
+  R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, lb, tp});
   R.draft = draftBoard({season, S:R.seed, tp, trades, rosters, users, P:P.v, budget:+(lg.settings || {}).waiver_budget || 200});
   R.code = CODE;
   return R;
@@ -805,7 +857,7 @@ function draftBoard(o){
   // Season-end FAAB (C.c, C.e.iii): up to 50$$ rolls over, plus the allotment for the team's own draft slot
   const faab = draft.map(d => { if(!d.rid) return {pick:d.pick, alloc:d.alloc, tbd:true, why:d.why};
     const st = rOf(d.rid).settings || {}, left = Math.max(0, o.budget - (+st.waiver_budget_used || 0)), roll = Math.min(50, left);
-    return {pick:d.pick, rid:d.rid, name:nm(d.rid), alloc:d.alloc, left, roll, total:roll + d.alloc}; });
+    return {pick:d.pick, rid:d.rid, name:nm(d.rid), alloc:d.alloc, left, roll, total:roll + d.alloc, why:d.why}; });
   return {next, final:!!S.final, set:draft.length > 0 && draft.every(d => d.rid), rounds, traded, own, seasons, faab};
 }
 
@@ -1009,6 +1061,11 @@ function seeding(D){
   const key = ps => ps.map(p => p.slice().sort((a, b) => a - b).join("-")).sort().join("|");
   const bookPairs = [[order[3], order[4]], [order[2], order[5]]], bookByes = [order[0], order[1]];
   const mismatch = sPairs.length > 0 && (key(sPairs) !== key(bookPairs) || sByes.slice().sort().join() !== bookByes.slice().sort().join());
+  // Same check for the consolation side: the book has byes for 7-8, 9v12 and 10v11, and no games for 13-14 (D.3.a)
+  const kPairs = (D.lb || []).filter(m => m.r === 1 && m.t1 && m.t2).map(m => [m.t1, m.t2]), kBook = order.length >= 12 ? [[order[8], order[11]], [order[9], order[10]]] : [];
+  const inK = (ps, p) => ps.some(q => key([q]) === key([p])), kExtra = kPairs.filter(p => !inK(kBook, p)), kMissing = kPairs.length ? kBook.filter(p => !inK(kPairs, p)) : [];
+  const sdn = rid => `(${order.indexOf(rid) + 1}) ${nm(rid)}`, pairN = p => p.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(sdn).join(" vs ");
+  const cons = {known:kPairs.length > 0, bad:kExtra.length + kMissing.length > 0, extra:kExtra.map(pairN), missing:kMissing.map(pairN), ok:kBook.filter(p => inK(kPairs, p)).map(pairN)};
   // The book's bracket, scored from each team's weekly points
   const pts = (w, rid) => { const m = (D.M[w] || []).find(x => x.roster_id === rid); return m && (w <= D.week) ? Math.round(num(m.points) * 100) / 100 : null; };
   const g1 = (w, a, b, label) => { const ra = order[a - 1], rb = order[b - 1], x = pts(w, ra), y = pts(w, rb), g = {w:String(w), label, a, b, ta:nm(ra), tb:nm(rb), pa:x, pb:y, fin:done(w)};
@@ -1016,15 +1073,16 @@ function seeding(D){
   const g2 = (a, b, label) => { const ra = order[a - 1], rb = order[b - 1]; let x = null, y = null; [16, 17].forEach(w => { const p = pts(w, ra), q = pts(w, rb); if(p != null){ x = (x || 0) + p; y = (y || 0) + (q || 0); } });
     const g = {w:"16+17", label, a, b, ta:nm(ra), tb:nm(rb), pa:x == null ? null : Math.round(x * 100) / 100, pb:y == null ? null : Math.round(y * 100) / 100, fin:done(17)}; if(g.fin){ g.win = x > y ? a : y > x ? b : Math.min(a, b); g.lose = g.win === a ? b : a; } return g; };
   const ph = (w, label) => ({w:String(w), label});
+  const RS = BOOK.reseed === "sleeper" ? 1 : 0, RW = RS ? ["lowest-ranked", "other"] : ["best-ranked", "other"];   // who the top seed draws in Week 16
   let bracket = null;
   if(order.length >= 12){
     const c1 = g1(15, 4, 5, "4 vs 5"), c2 = g1(15, 3, 6, "3 vs 6"), rem = c1.win && c2.win ? [c1.win, c2.win].sort((a, b) => a - b) : null;
-    const s1 = rem ? g1(16, 1, rem[0], "1 vs highest seed left (D.2.d)") : ph(16, "1 vs highest seed left (D.2.d)"), s2 = rem ? g1(16, 2, rem[1], "2 vs lowest seed left (D.2.d)") : ph(16, "2 vs lowest seed left (D.2.d)");
+    const L1 = `1 vs ${RW[0]} seed left (D.2.d)`, L2 = `2 vs ${RW[1]} seed left (D.2.d)`, s1 = rem ? g1(16, 1, rem[RS], L1) : ph(16, L1), s2 = rem ? g1(16, 2, rem[1 - RS], L2) : ph(16, L2);
     const ch = s1.win && s2.win ? g1(17, Math.min(s1.win, s2.win), Math.max(s1.win, s2.win), "Championship") : ph(17, "Championship");
     const th = s1.lose && s2.lose ? g1(17, Math.min(s1.lose, s2.lose), Math.max(s1.lose, s2.lose), "3rd place") : ph(17, "3rd place");
     const p9 = c1.lose && c2.lose ? g2(Math.min(c1.lose, c2.lose), Math.max(c1.lose, c2.lose), "Pick 9, two weeks (D.2.g)") : ph("16+17", "Pick 9: Week 15 losers, two weeks (D.2.g)");
     const k1 = g1(15, 9, 12, "12 vs 9"), k2 = g1(15, 10, 11, "11 vs 10"), krem = k1.win && k2.win ? [k1.win, k2.win].sort((a, b) => a - b) : null;
-    const ks1 = krem ? g1(16, 7, krem[0], "7 vs highest seed left") : ph(16, "7 vs highest seed left"), ks2 = krem ? g1(16, 8, krem[1], "8 vs lowest seed left") : ph(16, "8 vs lowest seed left");
+    const K1 = `7 vs ${RW[0]} seed left`, K2 = `8 vs ${RW[1]} seed left`, ks1 = krem ? g1(16, 7, krem[RS], K1) : ph(16, K1), ks2 = krem ? g1(16, 8, krem[1 - RS], K2) : ph(16, K2);
     const kb = ks1.win && ks2.win ? g1(17, Math.min(ks1.win, ks2.win), Math.max(ks1.win, ks2.win), "Consolation Bowl") : ph(17, "Consolation Bowl");
     const tb = k1.lose && k2.lose ? g2(Math.min(k1.lose, k2.lose), Math.max(k1.lose, k2.lose), "Toilet Bowl, two weeks (D.3.b)") : ph("16+17", "Toilet Bowl: Week 15 consolation losers, two weeks");
     bracket = {champ:[c1, c2, s1, s2, ch, th, p9], cons:[k1, k2, ks1, ks2, kb, tb]};
@@ -1043,19 +1101,46 @@ function seeding(D){
   draft.forEach(d => { d.alloc = ALLOC[d.pick - 1]; d.name = d.rid ? nm(d.rid) : "To be decided"; d.moved = d.rid ? [1, 2, 3, 4].filter(rd => owner(d.rid, rd) !== d.rid).map(rd => "R" + rd + " → " + nm(owner(d.rid, rd))) : []; });
   const traded = tp.filter(p => +p.owner_id !== +p.roster_id).map(p => ({rd:+p.round, from:nm(+p.roster_id), to:nm(+p.owner_id)})).sort((a, b) => a.rd - b.rd);
   const lowRid = Object.values(S).slice().sort((a, b) => a.pf - b.pf)[0].rid;
+  // Rookie picks a seed can still land on, given the results so far; each pick has its own FAAB allotment (C.e.iii)
+  const picksLeft = seed => {
+    if(seed > 6){ const i = non.indexOf(order[seed - 1]); return i < 0 || i > 7 ? [] : [i + 1]; }
+    if(!C.length) return [];
+    const on = g => g && g.a && (g.a === seed || g.b === seed), [c1, c2, s1, s2] = C;
+    if(on(ch)) return ch.win ? [ch.win === seed ? 14 : 13] : [13, 14];
+    if(on(th)) return th.win ? [th.win === seed ? 12 : 11] : [11, 12];
+    if(on(p9)) return p9.win ? [p9.win === seed ? 9 : 10] : [9, 10];
+    if([s1, s2].some(g => g.win === seed)) return [13, 14];
+    if([s1, s2].some(g => g.lose === seed)) return [11, 12];
+    if([c1, c2].some(g => g.lose === seed)) return [9, 10];
+    return seed <= 2 || [c1, c2].some(g => g.win === seed) ? [11, 12, 13, 14] : [9, 10, 11, 12, 13, 14];
+  };
+  const nth = i => ["lowest", "2nd-lowest", "3rd-lowest", "4th-lowest", "5th-lowest", "6th-lowest", "7th-lowest", "8th-lowest"][i];
+  const FIN = {9:"won the pick-9 game", 10:"lost the pick-9 game", 11:"4th place", 12:"3rd place", 13:"runner-up", 14:"champion"};
+  const faabLine = (seed, rid) => {
+    const p = picksLeft(seed); if(!p.length) return "";
+    if(seed > 6) return `FAAB: ${ALLOC[p[0] - 1]}$$ (rookie pick ${p[0]}, ${nth(p[0] - 1)} Max Points For${isFinal ? "" : " so far"})`;
+    if(p.length === 1) return `FAAB: ${ALLOC[p[0] - 1]}$$ (rookie pick ${p[0]}, ${FIN[p[0]]})`;
+    const pay = n => ALLOC[n - 1] + "$$";
+    if(p.length === 2) return "FAAB: " + (p[0] === 13 ? `${pay(14)} as champion, ${pay(13)} as runner-up` : p[0] === 11 ? `${pay(12)} for 3rd place, ${pay(11)} for 4th` : `${pay(9)} for winning the pick-9 game, ${pay(10)} for losing it`);
+    return `FAAB: ${pay(Math.max(...p))} to ${pay(Math.min(...p))}, set by the playoffs (champion ${pay(14)}${p.includes(9) ? ", pick-9 winner " + pay(9) : ", 4th place " + pay(11)})`;
+  };
   const opp = {3:6, 6:3, 4:5, 5:4, 9:12, 12:9, 10:11, 11:10};
   seeds.forEach(x => {
     const out = [], seed = x.seed, rid = x.rid, vs = opp[seed] ? `(${opp[seed]}) ${nm(order[opp[seed] - 1])}` : "";
     if(seed <= 2) out.push(["title", "Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
-    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week pick-9 game (draft picks 9 and 10; see the Draft tab).`]);
+    else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week pick-9 game (rookie picks 9 and 10).`]);
     else if(seed <= 8) out.push(["safe", "Consolation bye in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
     else if(seed <= 12) out.push(["risk", `Consolation Week 15 vs ${vs}. Lose and you're in the two-week Toilet Bowl; lose that and you plan the in-person rookie draft.`]);
     else out.push(["risk", "The book gives seeds 13 and 14 no bracket games."]);
+    const fl = faabLine(seed, rid); if(fl) out.push(["faab", fl]);
     if(seed === order.length) out.push(["shame", "Last place: the league renames your team (kept until you make the playoffs), the Last Call Cup stays on display at every league event, and you have Last Call Duty: final round or designated driver."]);
     if(rid === lowRid) out.push(["shame", "Fewest points: wear the Waiver Wire Reject novelty item to the draft and give a 2-3 minute self-roast."]);
     x.stakes = out;   // draft position and traded picks live on the Draft tab
   });
-  return {final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
+  // Finish order, champion first: the pick and the FAAB that come with it
+  const FINISH = {14:["Champion", "Week 17 title game"], 13:["Runner-up", "Week 17 title game"], 12:["3rd place", "Week 17 3rd-place game"], 11:["4th place", "Week 17 3rd-place game"], 10:["Loses pick-9 game", "Weeks 16-17 total"], 9:["Wins pick-9 game", "Weeks 16-17 total"]};
+  const byFinish = draft.slice().sort((a, b) => b.pick - a.pick).map(d => ({pick:d.pick, rid:d.rid, name:d.rid ? nm(d.rid) : "", alloc:d.alloc, fin:d.pick > 8 ? FINISH[d.pick][0] : nth(d.pick - 1).replace(/^./, c => c.toUpperCase()) + " Max PF", open:d.rid ? "" : "Open: " + FINISH[d.pick][1]}));
+  return {cons, byFinish, reseed:BOOK.reseed, final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
     book15:{byes:bookByes.map(nm), pairs:bookPairs.map(p => [seedOf[p[0]], nm(p[0]), seedOf[p[1]], nm(p[1])])},
     sleeper:sPairs.length ? {byes:sByes.map(nm), pairs:sPairs.map(p => [nm(p[0]), nm(p[1])])} : null, bracket};
 }
@@ -1063,7 +1148,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.16-3";
+const CODE = "2026.12.17-3";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -1078,6 +1163,7 @@ function render(){
   else if(open.length){ v.className = "verdict bad"; v.innerHTML = `<b>${teamsToFix} lineup${teamsToFix > 1 ? "s" : ""} to fix</b><span>${open.length} problem${open.length > 1 ? "s" : ""} before kickoff${open.some(i => i.rid === my) ? " · yours included" : ""}</span>`; }
   else { v.className = "verdict good"; v.innerHTML = `<b>All ${R.teams.length} lineups are legal</b><span>for every game still to kick off</span>`; }
   $("fixH").innerHTML = open.length ? `Fix before kickoff <em>${open.length}</em>` : "Fix before kickoff";
+  $("call").classList.toggle("good", /good/.test(v.className));   // referee: arms up when every lineup is legal
   const groups = {}; open.forEach(i => { const k = i.due || 0; (groups[k] = groups[k] || []).push(i); });
   const card = i => `<div class="card${i.rid === my ? " mine" : ""}${i.lk ? " locked" : ""}"><div class="top"><span class="tm">${esc(i.team)}</span><span class="code">${esc(i.c)} ${esc(RULE[i.c] || "")}</span></div>
     <div class="what"><b>${esc(i.slot)}</b> · ${esc(i.n)}${i.t ? ` <span style="color:var(--mute)">(${esc(i.pos || "")}, ${esc(i.t)})</span>` : ""} ${esc(i.why)}</div>
@@ -1142,12 +1228,12 @@ function renderDraft(){
     `<div class="pk${x.traded ? " trd" : ""}${x.owner === my ? " mine" : ""}"><span class="no">${esc(x.lab)}</span><span class="t">${esc(x.name)}${x.traded ? '<span class="tb">TRADED</span>' : ""}<small>${x.traded ? esc(x.origName) + "'s pick · " : ""}${esc(x.why)}</small></span>${x.traded ? x.trades.map(tradeHtml).join("") || `<div class="td">Sleeper shows this pick moved, but no trade record was found.</div>` : ""}</div>`).join("") || `<div class="empty">The order appears once the seeds are set.</div>`;
   const loose = B.traded.filter(x => x.s === B.next && x.r === rd && !x.slotSet);
   if(loose.length) $("dOrder").innerHTML += `<div class="pk tbd"><span class="no">?</span><span class="t">Traded, slot still open<small>${esc(loose.map(x => x.origName + "'s pick, owned by " + x.ownerName).join(" · "))}. It lands in 9-14 once the playoffs finish; details under Traded picks.</small></span></div>`;
-  $("dTradedH").innerHTML = B.traded.length ? `Traded picks <em style="color:#9cc7ff">${B.traded.length}</em>` : "Traded picks";
+  $("dTradedH").innerHTML = B.traded.length ? `Traded picks <em>${B.traded.length}</em>` : "Traded picks";
   $("dTraded").innerHTML = B.traded.length ? B.traded.map(x => `<div class="tcard"><div class="h"><span>${x.s} ${esc(x.lab === "R" + x.r ? "Round " + x.r : x.lab)} · ${esc(x.origName)}'s pick</span><span>TRADED</span></div>
     <div class="now">Now owned by <b>${esc(x.ownerName)}</b>${x.s === B.next && !x.slotSet ? " · slot set by the playoffs" : ""}</div>${x.trades.map(tradeHtml).join("")}</div>`).join("") : `<div class="empty">No future picks have been traded.</div>`;
   $("dFaab").innerHTML = `<thead><tr><th>Pick</th><th>Team</th><th class="num">Rolls over</th><th class="num">Allotment</th><th class="num">${B.next} start</th></tr></thead><tbody>` +
     B.faab.map(f => { const a = BOOK.faabAlloc[f.pick - 1]; return f.tbd ? `<tr class="tbd"><td>${f.pick}</td><td>${esc(f.why)}</td><td class="num"></td><td class="num">${a}$$</td><td class="num"></td></tr>` :
-      `<tr${f.rid === my ? ' class="mine"' : ""}><td>${f.pick}</td><td>${esc(f.name)}<small style="display:block;font-size:12px;color:var(--mute)">${f.left}$$ left now</small></td><td class="num">${f.roll}$$</td><td class="num">${a}$$</td><td class="num"><b>${f.roll + a}$$</b></td></tr>`; }).join("") + "</tbody>";
+      `<tr${f.rid === my ? ' class="mine"' : ""}><td>${f.pick}</td><td>${esc(f.name)}<small>${esc(f.why)} · ${f.left}$$ left now</small></td><td class="num">${f.roll}$$</td><td class="num">${a}$$</td><td class="num"><b>${f.roll + a}$$</b></td></tr>`; }).join("") + "</tbody>";
   $("dOwnSub").textContent = `Rounds 1-4 for the ${B.seasons.join(", ")} drafts. Blue: picks gained in trades. Crossed out: picks traded away.`;
   const moved = t => t.years.some(y => y.away.length || y.extra.length);
   const own = B.own.filter(t => t.rid === my || moved(t)).sort((a, b) => (b.rid === my) - (a.rid === my) || a.name.localeCompare(b.name)), still = B.own.filter(t => t.rid !== my && !moved(t));
@@ -1188,7 +1274,7 @@ function renderTank(){
     v.className = "sv good"; v.textContent = "No tanking";
     $("tWhen").innerHTML = `<b>In effect, Week ${w}</b> · every offensive starter is within 50% of his best bench option`;
   }
-  $("tFlagsH").innerHTML = T.on ? (flags.length ? `Flagged starters <em>${flags.length}</em>` : "Flagged starters") : `Would be flagged <em style="color:var(--mute)">${flags.length || ""}</em>`;
+  $("tFlagsH").innerHTML = T.on ? (flags.length ? `Flagged starters <em>${flags.length}</em>` : "Flagged starters") : `Would be flagged <em>${flags.length || ""}</em>`;
   $("tFlagsSub").textContent = T.on ? "Offensive starters projected at half or less of the best bench player who could have played the same slot. The commissioner reviews each flag before ruling (A.2.h)." : `Not in effect for Week ${w}, so none of these count. Shown so the numbers can be checked before Week 15.`;
   const fl = ([t, x]) => `<div class="tf${t.rid === my ? " mine" : ""}${T.on ? "" : " info"}"><div class="top"><span class="tm">${esc(t.name)}</span><span class="pc">${x.pct.toFixed(1)}%</span></div>
     <div class="vs"><b>${esc(SLOTN(x.s))}</b> · started <b>${esc(x.n)}</b> (${esc(x.pos)}) at ${x.j.toFixed(1)} over <b>${esc(x.a)}</b> (${esc(x.ap)}) at ${x.aj.toFixed(1)}</div>
@@ -1225,53 +1311,55 @@ function renderBracket(S, my){
   };
   const hold = text => `<div class="tm ph"><span class="sd"></span><span class="nm">${esc(text)}</span><span class="sc"></span></div>`;
   // One game box: title, status, two rows (a seed or a placeholder), optional note
-  const box = (title, w, g, a, b, pa, pb, note, cls) => {
+  const box = (title, w, g, a, b, pa, pb, note, cls, fb) => {
     const [sc, sl] = st(g && g.ta ? g : null, w), me = [a, b].some(n => n && sd(n).rid === my);
     const ra = a ? team(a, g && g.ta ? g : null, g && g.ta && g.a === a ? "a" : "b") : hold(pa), rb = b ? team(b, g && g.ta ? g : null, g && g.ta && g.a === b ? "a" : "b") : hold(pb);
-    return `<div class="bx ${sc}${me ? " me" : ""}${cls ? " " + cls : ""}"><div class="bh"><span>${esc(title)}</span><span class="st ${sc}">${esc(sl)}</span></div>${ra}${rb}${note ? `<div class="nt">${esc(note)}</div>` : ""}</div>`;
+    return `<div class="bx ${sc}${me ? " me" : ""}${cls ? " " + cls : ""}"><div class="bh"><span>${esc(title)}</span><span class="st ${sc}">${esc(sl)}</span></div>${ra}${rb}${note ? `<div class="nt">${esc(note)}</div>` : ""}${fb ? `<div class="fb">${esc(fb)}</div>` : ""}</div>`;
   };
+  const AL = BOOK.faabAlloc, pay = (w, l) => `FAAB: winner ${AL[w - 1]}$$, loser ${AL[l - 1]}$$`;
+  const RS = BOOK.reseed === "sleeper" ? 1 : 0, RW = RS ? ["lowest-ranked", "other"] : ["best-ranked", "other"], Cap = x => x[0].toUpperCase() + x.slice(1) + " seed left";
   const bothWon = (x, y) => x.win && y.win;
   // Championship (D.2): Week 15 3v6 and 4v5; Week 16: 1 vs the highest seed left, 2 vs the lowest (D.2.d as written)
   const [c1, c2, s1, s2, ch, th, p9] = S.bracket.champ;
   const champTree = (() => {
     const rem = bothWon(c1, c2) ? [c1.win, c2.win].sort((x, y) => x - y) : null;
-    const left = rem ? (c1.win === rem[0] ? c1 : c2) : c2, right = left === c1 ? c2 : c1;   // the game feeding the 1 seed sits above it
+    const left = rem ? (c1.win === rem[RS] ? c1 : c2) : (RS ? c1 : c2), right = left === c1 ? c2 : c1;   // the game feeding the 1 seed sits above it
     const q = g => box(g === c1 ? "4 vs 5" : "3 vs 6", 15, g, g.a, g.b, "", "", g.note);
-    const semi = (g, top, ph) => box(top === 1 ? "Semifinal · 1 seed" : "Semifinal · 2 seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top - 1] : null), "", ph, g.note);
+    const semi = (g, top, ph) => box(top === 1 ? "Semi · 1 seed" : "Semi · 2 seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top === 1 ? RS : 1 - RS] : null), "", ph, g.note);
     const fa = s1.win || null, fb = s2.win || null;
-    const fin = ch.ta ? box("Championship", 17, ch, ch.a, ch.b, "", "", ch.note, "ttl") : box("Championship", 17, null, fa, fb, "Winner, 1 seed's semifinal", "Winner, 2 seed's semifinal", "", "ttl");
-    const third = th.ta ? box("3rd place", 17, th, th.a, th.b, "", "", th.note) : box("3rd place", 17, null, s1.lose || null, s2.lose || null, "Loser, 1 seed's semifinal", "Loser, 2 seed's semifinal");
-    const nine = p9.ta ? box("Pick-9 game", "16+17", p9, p9.a, p9.b, "", "", "Two-week total (D.2.g)") : box("Pick-9 game", "16+17", null, c1.lose || null, c2.lose || null, "Loser, 4 vs 5", "Loser, 3 vs 6", "Two-week total (D.2.g)");
+    const fin = ch.ta ? box("Championship", 17, ch, ch.a, ch.b, "", "", ch.note, "ttl", pay(14, 13)) : box("Championship", 17, null, fa, fb, "Winner, 1 seed's semi", "Winner, 2 seed's semi", "", "ttl", pay(14, 13));
+    const third = th.ta ? box("3rd place", 17, th, th.a, th.b, "", "", th.note, "", pay(12, 11)) : box("3rd place", 17, null, s1.lose || null, s2.lose || null, "Loser, 1 seed's semi", "Loser, 2 seed's semi", "", "", pay(12, 11));
+    const nine = p9.ta ? box("Pick-9 game", "16+17", p9, p9.a, p9.b, "", "", "Two-week total (D.2.g)", "", pay(9, 10)) : box("Pick-9 game", "16+17", null, c1.lose || null, c2.lose || null, "Loser, 4 vs 5", "Loser, 3 vs 6", "Two-week total (D.2.g)", "", pay(9, 10));
     const winner = ch.fin && ch.win ? `<div class="champ">Champion: ${esc(nmOf(ch.win))}</div>` : "";
     return `<h3>Championship</h3><p class="bsub">Seeds 1-6. $800 / $400 / $200 (E.1)</p>
       <div class="rl">Week 15 · first round</div><div class="rn">Byes to Week 16: (1) ${esc(nmOf(1))} and (2) ${esc(nmOf(2))}</div>
       <div class="r2">${q(left)}${q(right)}</div>
       <div class="cn${rem ? "" : " dash"}"></div>
-      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? "Reseeded after Week 15: the 1 seed plays the highest seed left (D.2.d)" : "The 1 seed plays the highest seed left, the 2 seed the lowest (D.2.d)"}</div>
-      <div class="r2">${semi(s1, 1, "Highest seed left")}${semi(s2, 2, "Lowest seed left")}</div>
+      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? `Reseeded after Week 15: the 1 seed plays the ${RW[0]} seed left (D.2.d)` : `The 1 seed plays the ${RW[0]} seed left, the 2 seed the ${RW[1]} (D.2.d)`}</div>
+      <div class="r2">${semi(s1, 1, Cap(RW[0]))}${semi(s2, 2, Cap(RW[1]))}</div>
       <div class="mg"></div>
       <div class="rl">Week 17 · title game</div>
       <div class="r1">${fin}</div>${winner}
-      <div class="rl">Also on the line</div><div class="rn">3rd place: $200. Pick-9 game: draft picks 9 and 10 (Draft tab)</div>
+      <div class="rl">Also on the line</div><div class="rn">3rd place: $200. Pick-9 game: rookie picks 9 and 10</div>
       <div class="r2">${third}${nine}</div>`;
   })();
   // Consolation (D.3): Week 15 9v12 and 10v11; Week 16: 7 vs the highest seed left, 8 vs the lowest; Toilet Bowl for the Week 15 losers
   const [k1, k2, ks1, ks2, kb, tb] = S.bracket.cons;
   const consTree = (() => {
     const rem = bothWon(k1, k2) ? [k1.win, k2.win].sort((x, y) => x - y) : null;
-    const left = rem ? (k1.win === rem[0] ? k1 : k2) : k1, right = left === k1 ? k2 : k1;
+    const left = rem ? (k1.win === rem[RS] ? k1 : k2) : (RS ? k2 : k1), right = left === k1 ? k2 : k1;
     const q = g => box(g === k1 ? "9 vs 12" : "10 vs 11", 15, g, g.a, g.b, "", "", g.note);
-    const semi = (g, top, ph) => box("Semifinal · " + top + " seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top === 7 ? 0 : 1] : null), "", ph, g.note);
-    const fin = kb.ta ? box("Consolation Bowl", 17, kb, kb.a, kb.b, "", "", "Winner runs the last-place renaming (D.3.c.iii)", "ttl") : box("Consolation Bowl", 17, null, ks1.win || null, ks2.win || null, "Winner, 7 seed's semifinal", "Winner, 8 seed's semifinal", "Winner runs the last-place renaming (D.3.c.iii)", "ttl");
+    const semi = (g, top, ph) => box("Semi · " + top + " seed", 16, g, top, g.ta ? (g.a === top ? g.b : g.a) : (rem ? rem[top === 7 ? RS : 1 - RS] : null), "", ph, g.note);
+    const fin = kb.ta ? box("Consolation Bowl", 17, kb, kb.a, kb.b, "", "", "Winner runs the last-place renaming (D.3.c.iii)", "ttl") : box("Consolation Bowl", 17, null, ks1.win || null, ks2.win || null, "Winner, 7 seed's semi", "Winner, 8 seed's semi", "Winner runs the last-place renaming (D.3.c.iii)", "ttl");
     const toilet = tb.ta ? box("Toilet Bowl", "16+17", tb, tb.a, tb.b, "", "", "Two-week total. Loser plans the rookie draft (D.3.b)") : box("Toilet Bowl", "16+17", null, k1.lose || null, k2.lose || null, "Loser, 9 vs 12", "Loser, 10 vs 11", "Two-week total. Loser plans the rookie draft (D.3.b)");
     const none = `<div class="bx"><div class="bh"><span>No games</span><span class="st">Weeks 15-17</span></div>${team(13, null)}${team(14, null)}<div class="nt">The book gives seeds 13-14 no bracket games (D.3.a)</div></div>`;
     const winner = kb.fin && kb.win ? `<div class="champ">Consolation Bowl: ${esc(nmOf(kb.win))}</div>` : "";
-    return `<h3>Consolation</h3><p class="bsub">Seeds 7-14. Draft picks 1-8 go by Max Points For, not these games (B.2.d)</p>
+    return `<h3>Consolation</h3><p class="bsub">Seeds 7-14. Rookie picks 1-8 and their FAAB go by Max Points For, not these games (B.2.d)</p>
       <div class="rl">Week 15 · first round</div><div class="rn">Byes to Week 16: (7) ${esc(nmOf(7))} and (8) ${esc(nmOf(8))}, safe from the Toilet Bowl</div>
       <div class="r2">${q(left)}${q(right)}</div>
       <div class="cn${rem ? "" : " dash"}"></div>
-      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? "Reseeded after Week 15: the 7 seed plays the highest seed left" : "The 7 seed plays the highest seed left, the 8 seed the lowest"}</div>
-      <div class="r2">${semi(ks1, 7, "Highest seed left")}${semi(ks2, 8, "Lowest seed left")}</div>
+      <div class="rl">Week 16 · semifinals</div><div class="rn">${rem ? `Reseeded after Week 15: the 7 seed plays the ${RW[0]} seed left` : `The 7 seed plays the ${RW[0]} seed left, the 8 seed the ${RW[1]} (D.3.a.iv)`}</div>
+      <div class="r2">${semi(ks1, 7, Cap(RW[0]))}${semi(ks2, 8, Cap(RW[1]))}</div>
       <div class="mg"></div>
       <div class="rl">Week 17 · Consolation Bowl</div>
       <div class="r1">${fin}</div>${winner}
@@ -1286,21 +1374,41 @@ function renderBracket(S, my){
 document.addEventListener("click", e => { const b = e.target.closest("#bkSeg button"); if(!b) return; LS.set("bk", b.dataset.bk);
   document.querySelectorAll("#bkSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll("#brks .brk").forEach(x => x.classList.toggle("off", x.dataset.bk !== b.dataset.bk)); });
 
+// Which bracket counts, game by game: the rule book against what Sleeper is set to play
+function cmpHtml(S){
+  const K = S.cons || {}, N = n => `(${n}) ${esc((S.seeds[n - 1] || {}).name || "Seed " + n)}`, r = (t, tag, cls, html) => `<div class="cr"><b>${t}</b><span class="tag ${cls}">${tag}</span><div>${html}</div></div>`;
+  if(!S.seeds || S.seeds.length < 12) return "";
+  const li = a => esc(a.join("; ")), rows = [];
+  if(S.sleeper) rows.push(S.mismatch ? r("Championship, Week 15", "Fix Sleeper", "no", `Book: ${N(4)} vs ${N(5)}, ${N(3)} vs ${N(6)}; byes for ${N(1)} and ${N(2)}. Sleeper has ${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join("; "))}, with byes for ${esc(S.sleeper.byes.join(" and "))}.`) : r("Championship, Week 15", "Matches", "", `${N(4)} vs ${N(5)} and ${N(3)} vs ${N(6)}. Byes for ${N(1)} and ${N(2)} (D.2.b-c).`));
+  if(K.known){
+    if(K.ok.length) rows.push(r("Consolation, Week 15", "Matches", "", li(K.ok) + " (D.3.a.iii)."));
+    if(K.extra.length) rows.push(r("Sleeper's extra games", "Don't count", "no", `${li(K.extra)}. Seeds 7 and 8 have byes and seeds 13 and 14 have no games (D.3.a).`));
+    if(K.missing.length) rows.push(r("Missing from Sleeper", "Fix Sleeper", "no", li(K.missing) + " (D.3.a.iii)."));
+  }
+  rows.push(S.reseed === "sleeper" ? r("Week 16 pairings", "Same rule", "", `Reseeded the same way in both: the 1 seed plays the lowest-ranked team left (the highest seed number), the 2 seed the other; same for 7 and 8 (D.2.d, D.3.a.iv, and the book's page-1 note on reseeding). Sleeper numbers the seeds by its own tiebreaks, so check its Week 16 games against these after Week 15.`) : r("Week 16 pairings", "Needs a ruling", "ask", `Shown with the 1 seed playing the best-ranked team left. The book's page-1 note says D.2.d follows Sleeper's Re-seed, where the 1 seed plays the lowest-ranked team left.`));
+  rows.push(r("Pick-9 game and Toilet Bowl", "Two weeks", "", "Both add up Weeks 16 and 17 (D.2.g, D.3.b). Sleeper plays one-week place games instead, so use the totals here."));
+  const bad = S.mismatch || K.bad, open = document.querySelector("#bkCmp details[open]") ? " open" : "";
+  return `<p><b>${bad ? "Use this bracket, not Sleeper's." : S.sleeper ? "Sleeper's Week 15 matches the rule book." : "This bracket follows the rule book."}</b>${K.extra && K.extra.length ? ` Sleeper's extra games don't count: ${li(K.extra)}.` : ""}${bad ? " Sleeper's settings stand until corrected (A.1.g), so the correction has to be posted to the league." : ""}</p><details${open}><summary>Sleeper vs. the book, by game</summary><div class="rows">${rows.join("")}</div></details>`;
+}
 function renderSeed(){
   const S = R && R.seed; if(!S){ $("sVerdict").textContent = "Needs a refresh"; return; }
-  const my = mine(), diffs = S.seeds.filter(x => x.seed <= 8 && x.sl !== x.seed).length;
+  const my = mine(), diffs = S.sleeper && !S.mismatch ? 0 : S.seeds.filter(x => x.seed <= 8 && x.sl !== x.seed).length, K = S.cons || {};
   const v = $("sVerdict");
-  if(S.mismatch){ v.className = "sv bad"; v.textContent = "Sleeper's bracket is wrong"; }
+  if(!S.mismatch && K.bad){ v.className = "sv bad"; v.textContent = "Sleeper's consolation is wrong"; }
+  else if(S.mismatch){ v.className = "sv bad"; v.textContent = "Sleeper's bracket is wrong"; }
   else if(diffs){ v.className = "sv bad"; v.textContent = diffs + " seed" + (diffs > 1 ? "s" : "") + " differ from Sleeper"; }
   else { v.className = "sv good"; v.textContent = "Sleeper matches the book"; }
   $("sWhen").innerHTML = S.final ? `<b>Final seeds</b> · Week 14 scores become official the Wednesday after (D.1.c)` : S.live ? `<b>If the season ended now</b> · counting Week ${S.live} live scores` : `<b>Through Week ${S.weeks}</b> of 14`;
+  $("bkCmp").innerHTML = cmpHtml(S);
+  $("finT").innerHTML = `<thead><tr><th>Finish</th><th>Team</th><th class="num">FAAB</th></tr></thead><tbody>` + (S.byFinish || []).map(f => `<tr class="${f.rid ? "" : "tbd"}${f.rid && f.rid === my ? "mine" : ""}"><td><b>${esc(f.fin)}</b><small>Rookie pick ${f.pick}</small></td><td>${f.rid ? esc(f.name) : `<small>${esc(f.open)}</small>`}</td><td class="num big">${f.alloc}$$</td></tr>`).join("") + "</tbody>";
+  $("finSub").textContent = `What each finish adds for ${S.next}, by rookie draft position (C.e.iii). Up to 50$$ of unspent FAAB rolls over on top; team totals are on the Draft tab.${S.final ? "" : " Max Points For spots can still move until Week 14 is final."}`;
   const row = x => `<div class="seed${x.sl !== x.seed && x.seed <= 8 ? " diff" : ""}${x.rid === my ? " me" : ""}"><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.seed <= 2 ? '<span class="bye">BYE</span>' : ""}${x.rid === my ? " · yours" : ""}<small>${esc(x.why || "No tie")}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts${x.sl !== x.seed ? `<br><span class="sl">Sleeper: ${x.sl}</span>` : ""}</span>${(x.stakes || []).length ? `<div class="stk">${x.stakes.map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div>` : ""}</div>`;
   $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6).map(row).join("") +
     `<p class="sub" style="margin-top:8px">Seeds 7-12 play the consolation bracket (D.3.a); the book gives seeds 13 and 14 no games.</p>`;
   const B = S.book15;
   $("s15").innerHTML = `<div class="gm"><div class="lb">Byes</div><div class="ln"><span>(1) ${esc(B.byes[0])}</span></div><div class="ln"><span>(2) ${esc(B.byes[1])}</span></div></div>` +
     B.pairs.map(p => `<div class="gm"><div class="lb">Week 15</div><div class="ln"><span>(${p[0]}) ${esc(p[1])}</span></div><div class="ln"><span>(${p[2]}) ${esc(p[3])}</span></div></div>`).join("") +
-    (S.sleeper ? (S.mismatch ? `<div class="warn"><b>Sleeper's bracket doesn't match.</b> Sleeper has byes for ${esc(S.sleeper.byes.join(" and "))} and plays ${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join(", "))}. Sleeper breaks ties on points scored; the book (H.3) goes head-to-head first, and the book supersedes Sleeper.${S.final ? "" : " This can still change with Week 14's results."}</div>` : `<div class="warn" style="border-color:var(--line);background:rgba(0,0,0,.14)">Sleeper's Week 15 bracket matches the book.</div>`) : "");
+    (S.sleeper ? (S.mismatch ? `<div class="warn"><b>Sleeper's bracket doesn't match.</b> Sleeper has byes for ${esc(S.sleeper.byes.join(" and "))} and plays ${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join(", "))}. Sleeper breaks ties on points scored; the book (H.3) goes head-to-head first.${S.final ? "" : " This can still change with Week 14's results."}</div>` : `<div class="warn fine">Sleeper's Week 15 championship games match the book.</div>`) : "");
   $("sTies").innerHTML = S.ties.length ? S.ties.map(t => `<div class="tie"><b>${esc(t.rec)} tie</b><ol>${t.lines.map(l => `<li>Seed ${l.seed}: <b>${esc(S.seeds[l.seed - 1].name)}</b>, ${esc(l.why)}</li>`).join("")}</ol></div>`).join("") : `<div class="tie">No ties to break.</div>`;
   renderBracket(S, my);
 }
@@ -1442,7 +1550,7 @@ document.addEventListener("click", async e => {
 /* ---------------- install on the phone (GitHub version) ---------------- */
 let installEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showAct("Install app", async () => { installEvt.prompt(); await installEvt.userChoice; $("act").classList.add("hidden"); }); });
-function drawIcon(){ const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); g.fillStyle = "#0c3a2b"; g.beginPath(); g.roundRect(0, 0, 256, 256, 52); g.fill(); g.strokeStyle = "rgba(244,241,232,.25)"; g.lineWidth = 6; [70, 128, 186].forEach(y => { g.beginPath(); g.moveTo(28, y); g.lineTo(228, y); g.stroke(); }); g.fillStyle = "#f4f1e8"; g.fillRect(88, 40, 12, 178); g.fillStyle = "#ffd03a"; g.beginPath(); g.moveTo(100, 46); g.quadraticCurveTo(150, 30, 196, 60); g.lineTo(186, 120); g.quadraticCurveTo(146, 96, 100, 116); g.closePath(); g.fill(); return c.toDataURL("image/png"); }
+function drawIcon(){ return "data:image/png;base64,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"; }
 
 // How to install where the browser gives no button: iPhone/iPad Safari and Mac Safari
 { const ua = navigator.userAgent, standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
