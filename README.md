@@ -23,7 +23,10 @@ https://cpohlmango.github.io/kickoff-check/ (GitHub Pages, repo cpohlmango/kicko
 ## Update it
 On github.com (Chrome, Desktop site on): github.com/cpohlmango/kickoff-check/upload → choose the new file(s) → Commit changes. The app picks it up on its next open.
 
-Upload all of these together so the icon, colors and app match: index.html, manifest.webmanifest, sw.js, README.md, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, favicon-48.png.
+Upload all of these together so the icon and app match: index.html, manifest.webmanifest, sw.js, README.md, favicon.ico, favicon-48.png, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png.
+
+## The icon
+`apple-touch-icon.png` is for iPhone, iPad and Safari on a Mac. `icon-maskable-512.png` is for Galaxy and other Android home screens. `icon-192.png` and `icon-512.png` are for Windows and Chrome on a Mac. `favicon.ico` is for browser tabs and Windows shortcuts. The bottom of every tab shows how to save the app on the device you're using. An app that was already saved can keep its old icon until it's removed and added again.
 
 ## Week 16 reseeding
 Championship: D.2.d (v1.2.4) has the 1 seed play the lowest remaining seed and the 2 seed the highest, where lower means a worse rank. That is `reseed:"sleeper"` in index.html.
@@ -37,4 +40,4 @@ Both live in `BOOK` in index.html.
 - `finals`: once a week is final, its scores can be locked here so a late Sleeper correction can't change a result, for example `finals:{15:{8:129.06, 2:128.72}}`. It can also settle a Week 17 tie.
 
 ## Look
-Flat badge: penalty-flag yellow, bar green, ink and white, taken from the app icon (referee with arms out, player at the bar). Version 2026.12.21-5.
+Flat badge: penalty-flag yellow, bar green, ink and white, taken from the app icon (referee with arms out, player at the bar). Version 2026.12.21-6.
