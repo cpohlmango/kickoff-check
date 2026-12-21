@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd03a">
 <title>Kickoff Check</title>
-<meta name="kc-version" content="2026.12.21-6">
+<meta name="kc-version" content="2026.12.21-7">
 <meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Flat badge look: penalty-flag yellow, bar green and referee stripes, with a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=5" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
@@ -362,23 +362,41 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 .full .L1,.full .R1{gap:9px}
 .full .two .g2{font-size:15px;grid-template-columns:27px minmax(0,1fr) 58px 62px 74px}.full .two .g2>*{min-height:32px}.full .two .g2 .h{min-height:22px}
 .full .two .sl{padding:5px 8px;font-size:14px}
-/* Waivers on the same three weeks */
+/* Waivers: a bar that fills until the lock */
 .wv{margin-top:14px}
 .wv h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wv h3 .tag{margin-left:auto}
 .wt{position:relative;margin:12px 0 0}
-.wt .hd{display:grid;grid-template-columns:7fr 7fr 7.5fr}
+.wt .hd{display:grid;grid-template-columns:1fr 1fr 1fr}
 .wt .hd div{font-size:14px;font-weight:800;font-stretch:84%;color:#fff;padding:0 6px 6px;border-left:2px solid var(--line)}
 .wt .hd small{display:block;font-size:12.5px;font-weight:550;color:var(--mute)}
-.wt .rows{position:relative;display:grid;gap:6px;padding:2px 0;background:linear-gradient(var(--line),var(--line)) 32.56% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 65.2% 0/2px 100% no-repeat}
-.wt .rw{position:relative;z-index:1;height:40px}
-.wt .rw i{position:absolute;left:0;top:0;bottom:0;background:#fff;color:var(--ink);border-radius:7px;font-style:normal;font-size:13.5px;font-stretch:84%;font-weight:800;line-height:1.18;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px}
-.wt .rw i b{font-weight:600;text-align:right}
-.wt .nw{position:absolute;z-index:0;top:-4px;bottom:-10px;width:3px;margin-left:-1.5px;background:var(--yel)}
-.wt .nw b{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--yel);color:var(--ink);border-radius:6px;font-size:12.5px;font-weight:800;line-height:1;padding:4px 7px}
-.wt.on{margin-bottom:38px}
+.wbar{position:relative;min-height:64px;border-radius:10px;background:#fff;overflow:hidden;color:var(--ink);display:flex}
+.wbar .wf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--yel);box-shadow:inset -3px 0 0 var(--ink)}
+.wbar .wd{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#c9d8d0}
+.wbar .wr{position:absolute;bottom:0;width:3px;height:10px;margin-left:-1.5px;background:var(--bar)}
+.wbar .wr.gone{background:#b8c4be}
+.wbar .wtx{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 12px 12px;line-height:1.2}
+.wbar .wtx b{font-size:clamp(17px,4.8vw,22px);font-weight:900;font-stretch:84%;font-variant-numeric:tabular-nums}
+.wbar .wtx small{font-size:13.5px;font-weight:650}
+.wbar.shut{background:var(--coral);color:#fff}.wbar.shut .wf{background:var(--coral);box-shadow:none}.wbar.shut .wd{background:#e8826f}.wbar.shut .wr{display:none}
+.wends{display:flex;justify-content:space-between;font-size:12.5px;font-weight:650;color:var(--mute);margin:5px 2px 0}
 .wv p{font-size:14.5px;margin:12px 4px 0;color:#fff}
 .wv p b{font-weight:800}
+.wv p.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wv p.chips .nb{background:#fff;color:var(--ink);border-radius:7px;padding:4px 9px;font-weight:750;font-size:14px}
+/* The 8-bit game in the header's empty space */
+.tbw{position:absolute;z-index:1;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;background:#14181a;box-shadow:0 0 0 3px var(--ink);cursor:pointer;color:#fff;font:inherit;text-align:left}
+.tbw[hidden]{display:none}
+.tbw canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.tbw .sb{position:absolute;left:0;right:0;top:0;height:calc(var(--s) * 16px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;padding:0 8px;line-height:1.05}
+.tbw .sa{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:5px;align-items:center}
+.tbw .sa i{grid-row:1/3;width:9px;height:calc(var(--s) * 11px);border-radius:2px}
+.tbw .sa b{font-size:max(10px,calc(var(--s) * 5.2px));font-weight:700;font-stretch:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbw .sa em{font-style:normal;font-size:max(11.5px,calc(var(--s) * 6.4px));font-weight:900;font-stretch:84%;color:var(--yel);font-variant-numeric:tabular-nums}
+.tbw .sa.ball em::after{content:"";display:inline-block;width:7px;height:5px;border-radius:50%;background:#b0612a;margin-left:5px;vertical-align:middle}
+.tbw .sz{grid-template-columns:minmax(0,1fr) auto;text-align:right}.tbw .sz i{grid-column:2;grid-row:1/3}.tbw .sz b,.tbw .sz em{grid-column:1;grid-row:auto}
+.tbw .sm{font-size:max(9.5px,calc(var(--s) * 4.6px));font-weight:700;font-stretch:80%;color:#c7d0cc;text-align:center;max-width:calc(var(--s) * 48px)}
+.tbw .sm .lv{color:#ff9d8d}
 /* Text to paste in the league chat */
 .post{background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px 14px}
 .post pre{margin:0 0 12px;font:500 14.5px/1.5 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
@@ -688,7 +706,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   <p><b>Kickoff Check is an unofficial optimized reference tool.</b> The commissioner makes every ruling.</p>
   <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.21-6 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.21-7 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -1248,8 +1266,10 @@ function check(D){
     let starters = 0; teams.forEach(T => T.rows.forEach(x => { if(teamsIn.has(x.t)) starters++; }));
     return {k, n:gs.length, st:gs.every(g => g.st === "post") ? "post" : gs.some(g => g.st === "in") ? "in" : "pre", starters, fixes:issues.filter(i => !i.lk && i.due === k).length, games:gs.map(g => g.a + " @ " + g.h)};
   });
-  const tank = [TW];
-  return {v:2, at:now, pAt:D.pAt, league:{id:D.lg.league_id, name:D.lg.name}, season:D.season, week:D.week, type:D.state.season_type, post:tankOn, byes, windows:W, teams, issues, passes, tank,
+  const tank = [TW], byMu = {}, nmR = rid => { const r = ros[rid], u = (r && users[r.owner_id]) || {}; return (u.metadata && u.metadata.team_name) || u.display_name || "Team " + rid; };
+  (D.mus || []).forEach(m => { if(m.matchup_id != null) (byMu[m.matchup_id] = byMu[m.matchup_id] || []).push(m); });
+  const mu = Object.values(byMu).filter(x => x.length === 2).map(([p, q]) => ({a:{rid:p.roster_id, n:nmR(p.roster_id), p:+p.points || 0}, b:{rid:q.roster_id, n:nmR(q.roster_id), p:+q.points || 0}}));
+  return {v:2, at:now, mu, pAt:D.pAt, league:{id:D.lg.league_id, name:D.lg.name}, season:D.season, week:D.week, type:D.state.season_type, post:tankOn, byes, windows:W, teams, issues, passes, tank,
     deadline:D.week === BOOK.deadlineWeek ? {closed:W.length > 0 && W.every(w => w.st === "post"), last:W.length ? W[W.length - 1].k : null} : null};
 }
 
@@ -1446,7 +1466,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.21-6";
+const CODE = "2026.12.21-7";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -1485,6 +1505,7 @@ function render(){
   renderSeed();
   renderDraft();
   renderTank();
+  TB.update();
   const sel = $("mySel"); sel.innerHTML = R.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(T => `<option value="${T.rid}"${T.rid === my ? " selected" : ""}>${esc(T.name)}</option>`).join("");
   tick();
 }
@@ -1736,21 +1757,258 @@ document.addEventListener("click", e => { const b = e.target.closest("#bkSeg but
 document.addEventListener("click", e => { const a = e.target.closest("[data-rule]"); if(!a) return; e.preventDefault(); const t = $("rule-" + a.dataset.rule); if(!t) return;
   document.querySelectorAll(".ds.hit").forEach(x => x.classList.remove("hit")); t.classList.add("hit"); closeFull(() => t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"})); });
 
-/* ---------------- waivers on the same three weeks. v1.2.4: F.1.i, F.2.b and B.3.h all lock on the Tuesday after Week 17 ---------------- */
+/* ---------------- waivers: a bar that fills until they lock. v1.2.4: B.3.h, F.1.i and F.2.b all lock on the Tuesday after Week 17 ---------------- */
+// "Tuesday after Week 17" is read as the start of that Tuesday, 12:00 AM ET, the earliest it could mean.
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+function spanLeft(ms){
+  if(ms <= 0) return "Locked";
+  const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mi = m % 60;
+  if(!m) return "Less than a minute";
+  return d ? `${plural(d, "day")}, ${plural(h, "hour")}, ${plural(mi, "minute")}` : h ? `${plural(h, "hour")}, ${plural(mi, "minute")}` : plural(mi, "minute");
+}
 function renderWaivers(S){
-  const T = 21.5, sun = S.sun, day = 864e5, ny = o => new Intl.DateTimeFormat("en-US", Object.assign({timeZone:"America/New_York"}, o));
+  const sun = S.sun, day = 864e5, ny = o => new Intl.DateTimeFormat("en-US", Object.assign({timeZone:"America/New_York"}, o));
   const wd = k => ny({weekday:"short", month:"short", day:"numeric"}).format(new Date(k)), t = Date.now();
   let noon = 0; if(sun){ const p = ny({hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(new Date(sun[0])), n = k => +p.find(x => x.type === k).value; noon = sun[0] - (n("hour") - 12) * 36e5 - n("minute") * 6e4; }
-  const lock = noon + 16 * day, shut = !!sun && t >= lock - 12 * 36e5;   // Tuesday after Week 17
-  const runs = sun ? [0, 7, 14].flatMap(w => [noon + (w - 3) * day, noon + (w - 2) * day]) : [], left = runs.filter(k => k > t);
-  const now = sun ? (t - noon) / day + 5.5 : -1, nowOn = now >= 0 && now <= T, x = d => (d / T * 100).toFixed(2) + "%";
-  $("wvBox").innerHTML = `<h3>Waivers<span class="tag${shut ? " no" : " ok"}">${shut ? "Locked" : "Open through Week 17"}</span></h3>
-    <p class="bsub">Every rule now gives the same lock: the Tuesday after Week 17 (B.3.h, F.1.i, F.2.b).</p>
-    <div class="wt${nowOn ? " on" : ""}"><div class="hd">${[15, 16, 17].map((w, i) => `<div>Week ${w}${sun ? `<small>Sun, ${esc(MD(sun[i]))}</small>` : ""}</div>`).join("")}</div>
-    <div class="rows"><div class="rw"><i style="width:100%"><span>${shut ? "Were open" : "Open"}</span><b>${sun ? "locks " + esc(wd(lock)) : "locks the Tuesday after Week 17"}</b></i></div>${nowOn ? `<div class="nw" style="left:${x(Math.min(20.4, Math.max(1.1, now)))}"><b>Now</b></div>` : ""}</div></div>
-    <p>${shut ? "<b>Free agency and waivers are locked</b> until the rookie draft is finished (F.2.b)." : left.length ? `<b>Waiver runs left:</b> ${left.map(k => `<span class="nb">${esc(wd(k))}</span>`).join(" · ")}, all at noon ET (B.3.d).` : sun ? "<b>No waiver runs left.</b> Free agency stays open until the lock." : "Waivers run Thursday and Friday at noon ET (B.3.d)."}</p>
-    ${!shut && S.sl && S.sl.locked ? `<p><b>Sleeper has free agent moves locked right now.</b> The book keeps them open, so turn the lock off in Sleeper.</p>` : ""}`;
+  if(!sun){ $("wvBox").innerHTML = `<h3>Waivers</h3><p class="bsub">Waivers and free agency lock on the Tuesday after Week 17 and stay locked until the rookie draft is done (B.3.h, F.1.i, F.2.b). Waivers run Thursday and Friday at noon ET (B.3.d).</p>`; return; }
+  const start = noon - 5.5 * day, lock = noon + 15.5 * day, shut = t >= lock;   // Tuesday 12:00 AM ET before Week 15, and after Week 17
+  const runs = [0, 7, 14].flatMap(w => [noon + (w - 3) * day, noon + (w - 2) * day]), left = runs.filter(k => k > t), at = k => ((k - start) / (lock - start) * 100).toFixed(2) + "%";
+  const chips = a => a.map(k => `<span class="nb">${esc(wd(k))}</span>`).join("");
+  $("wvBox").innerHTML = `<h3>Waivers<span class="tag${shut ? " no" : " ok"}">${shut ? "Locked" : "Open"}</span></h3>
+    <p class="bsub">Waivers and free agency lock at 12:00 AM ET on ${esc(wd(lock))}, the Tuesday after Week 17. They stay locked until the rookie draft is done (B.3.h, F.1.i, F.2.b).</p>
+    <div class="wt"><div class="hd">${[15, 16, 17].map((w, i) => `<div>Week ${w}<small>Sun, ${esc(MD(sun[i]))}</small></div>`).join("")}</div>
+    <div class="wbar${shut ? " shut" : ""}" id="wvBar" data-start="${start}" data-lock="${lock}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Time until waivers lock">
+      <i class="wf"></i><i class="wd" style="left:33.33%"></i><i class="wd" style="left:66.67%"></i>${runs.map(k => `<i class="wr${k <= t ? " gone" : ""}" style="left:${at(k)}"></i>`).join("")}
+      <span class="wtx"><b id="wvLeft"></b><small>${shut ? "Free agency and waivers are closed until the rookie draft is done (F.2.b)." : `until waivers lock · ${esc(wd(lock))}, 12:00 AM ET`}</small></span>
+    </div><div class="wends"><span>${esc(wd(start))}</span><span>${esc(wd(lock))}</span></div></div>
+    <p>${shut ? "" : left.length > 1 ? `<b>Waiver runs left</b>, each at noon ET (B.3.d). The ticks on the bar mark them.</p><p class="chips">${chips(left)}` : left.length ? `<b>Last waiver run:</b> ${esc(wd(left[0]))} at noon ET (B.3.d). Free agency stays open after it, until the lock.` : "<b>No waiver runs left.</b> Free agency stays open until the lock."}</p>
+    ${!shut && S.sl && S.sl.locked ? `<p><b>Sleeper has free-agent moves locked right now,</b> but the rule book keeps them open until ${esc(wd(lock))}. Turn the lock off in Sleeper.</p>` : ""}`;
+  waiverTick(t);
 }
+// Every second: fill the bar and count down. Re-draws the section the moment it locks.
+function waiverTick(now){
+  const b = $("wvBar"); if(!b) return;
+  const s = +b.dataset.start, l = +b.dataset.lock, p = Math.max(0, Math.min(100, (now - s) / (l - s) * 100)), txt = spanLeft(l - now);
+  if(now >= l && !b.classList.contains("shut")){ if(R && R.seed) renderWaivers(R.seed); return; }
+  b.querySelector(".wf").style.width = p.toFixed(3) + "%";
+  b.setAttribute("aria-valuenow", Math.round(p)); b.setAttribute("aria-valuetext", now >= l ? "Locked" : txt + " left");
+  const e = $("wvLeft"); if(e.textContent !== (now >= l ? "Locked" : txt + " left")) e.textContent = now >= l ? "Locked" : txt + " left";
+}
+
+/* ---------------- an 8-bit football game of a real league matchup, drawn in the header's empty space ----------------
+   Shown only where more than half of the yellow header is empty and a 240px-wide screen fits (tablets, laptops, desktops).
+   Original pixel art. The team with more fantasy points scores more often. Tap it for the next game. */
+const TB = (() => {
+  const VW = 160, VH = 90, SB = 16, FH = VH - SB, XS = 3, YS = FH / 53.3, VIEW = VW / XS, MID = 26.65;
+  const PAL = ["#d23a26", "#2457d6", "#7b2fbe", "#f47b20", "#0e98a6", "#8c1d40", "#2b2b31", "#c99700", "#14306e", "#c2185b", "#6d4c41", "#56708a"];
+  const F5 = {A:"14,17,17,31,17,17,17",B:"30,17,17,30,17,17,30",C:"14,17,16,16,16,17,14",D:"30,17,17,17,17,17,30",E:"31,16,16,30,16,16,31",F:"31,16,16,30,16,16,16",G:"14,17,16,23,17,17,15",H:"17,17,17,31,17,17,17",I:"14,4,4,4,4,4,14",J:"7,2,2,2,2,18,12",K:"17,18,20,24,20,18,17",L:"16,16,16,16,16,16,31",M:"17,27,21,21,17,17,17",N:"17,25,21,19,17,17,17",O:"14,17,17,17,17,17,14",P:"30,17,17,30,16,16,16",Q:"14,17,17,17,21,18,13",R:"30,17,17,30,20,18,17",S:"15,16,16,14,1,1,30",T:"31,4,4,4,4,4,4",U:"17,17,17,17,17,17,14",V:"17,17,17,17,17,10,4",W:"17,17,17,21,21,21,10",X:"17,17,10,4,10,17,17",Y:"17,17,10,4,4,4,4",Z:"31,1,2,4,8,16,31",
+    "0":"14,17,19,21,25,17,14","1":"4,12,4,4,4,4,14","2":"14,17,1,2,4,8,31","3":"31,2,4,2,1,17,14","4":"2,6,10,18,31,2,2","5":"31,16,30,1,1,17,14","6":"6,8,16,30,17,17,14","7":"31,1,2,4,8,8,8","8":"14,17,17,14,17,17,14","9":"14,17,17,15,1,2,12","!":"4,4,4,4,4,0,4"," ":"0,0,0,0,0,0,0"};
+  const F3 = ["7,5,5,5,7", "2,6,2,2,7", "7,1,7,4,7", "7,1,7,1,7", "5,5,7,1,1", "7,4,7,1,7"];
+  // 7x10 player, facing right. H helmet, m face mask, J jersey, w number, P pants, s socks, k shoes
+  const RUN = [["..HHH..", ".HHHHH.", ".HHHHmm", "..JJJ..", ".JJJJJ.", "JJwJJJJ", ".JJJJJ.", ".PPPPP.", ".s...s.", "kk...kk"],
+               ["..HHH..", ".HHHHH.", ".HHHHmm", "..JJJ..", ".JJJJJ.", "JJwJJJJ", ".JJJJJ.", ".PPPPP.", "..s.s..", "..kk.kk"]];
+  const DOWN = [".....HHH..", "PPJJJHHHHm", "PPJJwJJHHm", "ks..JJJ...", "k........."];
+  const hash = s => { let h = 7; for(const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  let el, cv, x, sbA, sbB, sbM, list = [], gi = 0, gKey = "", G = null, st = null, raf = 0, last = 0, shown = false, seen = true, seed = 7, queued = 0;
+  const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- the league's games this week ---- */
+  function games(){
+    if(!R) return [];
+    const S = R.seed, wk = R.week, my = mine(), out = [], over = (R.windows || []).length > 0 && R.windows.every(w => w.st === "post");
+    if(S && S.bracket && S.seeds && wk >= 15 && wk <= 17){
+      const C = S.bracket.champ, K = S.bracket.cons, rid = n => (S.seeds[n - 1] || {}).rid;
+      const NM = new Map([[C[0], "First round"], [C[1], "First round"], [C[2], "Semifinal"], [C[3], "Semifinal"], [C[4], "Championship"], [C[5], "3rd place"], [C[6], "1.09 game, two weeks"],
+        [K[0], "Consolation"], [K[1], "Consolation"], [K[2], "Consolation semifinal"], [K[3], "Consolation semifinal"], [K[4], "Consolation Bowl"], [K[5], "Toilet Bowl, two weeks"]]);
+      C.concat(K).forEach(g => {
+        if(!g || !g.ta || !g.tb || !(g.w === String(wk) || (g.w === "16+17" && wk >= 16))) return;
+        out.push({a:{n:g.ta, s:g.a, p:g.pa || 0, rid:rid(g.a)}, b:{n:g.tb, s:g.b, p:g.pb || 0, rid:rid(g.b)}, t:NM.get(g) || "Playoffs", st:g.fin ? "Final" : begun(g) ? "Live" : "Pregame"});
+      });
+    } else (R.mu || []).forEach(m => out.push({a:m.a, b:m.b, t:"Week " + wk, st:over ? "Final" : m.a.p + m.b.p > 0 ? "Live" : "Pregame"}));
+    const me = g => g.a.rid === my || g.b.rid === my;
+    return out.sort((p, q) => me(q) - me(p) || (q.st === "Live") - (p.st === "Live") || Math.abs(p.a.p - p.b.p) - Math.abs(q.a.p - q.b.p));
+  }
+  const keyOf = g => g.a.n + "|" + g.b.n;
+
+  /* ---- the screen ---- */
+  function mount(){
+    if(el) return;
+    el = document.createElement("button"); el.type = "button"; el.className = "tbw"; el.hidden = true;
+    el.innerHTML = `<canvas width="${VW}" height="${VH}"></canvas><span class="sb"><span class="sa"><i></i><b></b><em></em></span><span class="sm"></span><span class="sa sz"><i></i><b></b><em></em></span></span>`;
+    cv = el.querySelector("canvas"); x = cv.getContext("2d"); [sbA, sbB] = el.querySelectorAll(".sa"); sbM = el.querySelector(".sm");
+    el.addEventListener("click", () => { if(list.length > 1){ gi = (gi + 1) % list.length; gKey = keyOf(list[gi]); start(); } });
+    document.querySelector(".hero > .w").append(el);
+    if("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(el);
+    document.addEventListener("visibilitychange", run);
+    if("ResizeObserver" in window) new ResizeObserver(() => place()).observe(document.querySelector(".hero"));
+    if(document.fonts) document.fonts.ready.then(() => place());
+  }
+  function update(){
+    mount(); list = games();
+    if(!list.length){ G = null; place(); return; }
+    let i = list.findIndex(g => keyOf(g) === gKey); if(i < 0){ i = 0; gKey = keyOf(list[0]); }
+    gi = i; const fresh = !G || keyOf(G) !== gKey; G = list[i];
+    if(fresh) start(); else board();
+    place();
+  }
+  function board(){
+    if(!G) return;
+    const side = (e, t, has) => { e.querySelector("i").style.background = t.c; e.querySelector("b").textContent = (t.s ? t.s + " " : "") + t.n; e.querySelector("em").textContent = t.p.toFixed(2); e.classList.toggle("ball", has); };
+    side(sbA, G.a, !!st && st.pos === 0); side(sbB, G.b, !!st && st.pos === 1);
+    sbM.innerHTML = `${esc(G.t)}<br><span class="${G.st === "Live" ? "lv" : ""}">${esc(G.st)}</span>`;
+    el.setAttribute("aria-label", `Pixel football game: ${G.a.n} ${G.a.p.toFixed(2)}, ${G.b.n} ${G.b.p.toFixed(2)}, ${G.t}, ${G.st}.${list.length > 1 ? " Tap for the next game." : ""}`);
+    el.title = list.length > 1 ? "Tap for the next game" : "";
+  }
+
+  /* ---- where it fits: the biggest empty spot in the header ---- */
+  function place(){
+    if(!el) return;
+    cancelAnimationFrame(queued); queued = requestAnimationFrame(() => {
+      const hero = document.querySelector(".hero"), w = hero.firstElementChild, H = hero.getBoundingClientRect(), W = w.getBoundingClientRect(), cs = getComputedStyle(hero), ws = getComputedStyle(w);
+      const x0 = W.left + parseFloat(ws.paddingLeft), x1 = W.right - parseFloat(ws.paddingRight), y0 = H.top + parseFloat(cs.paddingTop), y1 = H.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom);
+      const R2 = [], add = r => { if(r.width > 0 && r.height > 0) R2.push(r); }, vis = e => e && e !== el && e.getClientRects().length && !e.closest(".hidden");
+      hero.querySelectorAll(".bar .id,.pill,.wheel,.ref,.sv,#note,.verdict b").forEach(e => { if(vis(e)) add(e.getBoundingClientRect()); });
+      hero.querySelectorAll(".lab,.count,.when,.verdict span").forEach(e => { if(!vis(e)) return; const g = document.createRange(); g.selectNodeContents(e); [...g.getClientRects()].forEach(add); });
+      const c = 4, nx = Math.floor((x1 - x0) / c), ny = Math.floor((y1 - y0) / c);
+      let best = {s:0};
+      if(G && nx > 0 && ny > 0){
+        const occ = new Uint8Array(nx * ny), p = 14;
+        R2.forEach(r => { for(let j = Math.max(0, Math.floor((r.top - p - y0) / c)); j < Math.min(ny, Math.ceil((r.bottom + p - y0) / c)); j++) for(let i = Math.max(0, Math.floor((r.left - p - x0) / c)); i < Math.min(nx, Math.ceil((r.right + p - x0) / c)); i++) occ[j * nx + i] = 1; });
+        let free = 0; occ.forEach(v => free += !v);
+        if(free / (nx * ny) > .5){   // more than half of the header is empty
+          const h = new Array(nx).fill(0);
+          for(let j = 0; j < ny; j++){
+            for(let i = 0; i < nx; i++) h[i] = occ[j * nx + i] ? 0 : h[i] + 1;
+            for(let i = 0; i < nx; i++){ if(!h[i]) continue; let l = i, r = i; while(l > 0 && h[l - 1] >= h[i]) l--; while(r < nx - 1 && h[r + 1] >= h[i]) r++;
+              const bw = (r - l + 1) * c, bh = h[i] * c, s = Math.min(bw / VW, bh / VH); if(s > best.s) best = {s, x:x0 + l * c, y:y0 + (j - h[i] + 1) * c, w:bw, h:bh}; }
+          }
+        }
+      }
+      const dpr = window.devicePixelRatio || 1, s = Math.min(2.5, Math.floor(best.s * dpr) / dpr);   // whole device pixels per game pixel, so it stays crisp
+      const ok = s * VW >= 240;
+      if(ok){
+        const ww = VW * s, hh = VH * s;
+        el.style.cssText = `left:${Math.round(best.x - W.left + (best.w - ww) / 2)}px;top:${Math.round(best.y - W.top + (best.h - hh) / 2)}px;width:${ww}px;height:${hh}px;--s:${s}`;
+      }
+      if(ok !== shown){ shown = ok; el.hidden = !ok; }
+      run();
+    });
+  }
+  function run(){
+    const go = shown && seen && G && document.visibilityState === "visible" && !still();
+    if(go && !raf){ last = 0; raf = requestAnimationFrame(loop); }
+    if(!go && raf){ cancelAnimationFrame(raf); raf = 0; }
+    if(shown && G && still()) draw();
+  }
+  function loop(ts){ raf = requestAnimationFrame(loop); if(ts - last < 66) return; last = ts; step(); draw(); }
+
+  /* ---- the game ---- */
+  function start(){
+    G = list[gi]; seed = hash(keyOf(G)) || 7;
+    const a = hash(G.a.n) % PAL.length; let b = hash(G.b.n) % PAL.length; if(b === a) b = (a + 5) % PAL.length;
+    G.a.c = PAL[a]; G.b.c = PAL[b];
+    const ah = G.a.p >= G.b.p ? 0 : 1;
+    st = {pos:ah, ball:ah ? 75 : 25, tries:0, cam:0, ban:null};
+    lineup(); st.cam = clampCam(st.ball - VIEW / 2); board(); draw();
+  }
+  const share = pos => { const s = G.a.p + G.b.p; return s > 0 ? (pos ? G.b.p : G.a.p) / s : .5; };
+  const clampCam = v => Math.max(-10, Math.min(110 - VIEW, v));
+  function lineup(){
+    const dir = st.pos ? -1 : 1, L = st.ball, oc = st.pos ? G.b.c : G.a.c, dc = st.pos ? G.a.c : G.b.c;
+    const O = (dx, y, r) => ({x:L - dir * dx, y, r, c:oc, o:1, f:0, dn:0, fx:dir}), D = (dx, y, r) => ({x:L + dir * dx, y, r, c:dc, o:0, f:0, dn:0, fx:-dir});
+    st.p = [O(.8, MID, "C"), O(4.5, MID, "QB"), O(7, MID + 2.5, "RB"), O(1, 9, "WR"), O(1, 44.3, "WR"), D(1.2, MID - 2.4, "DL"), D(1.2, MID + 2.4, "DL"), D(5.5, MID, "LB"), D(6.5, 11, "CB"), D(6.5, 42.3, "CB")];
+    const toGo = dir > 0 ? 100 - L : L, sh = share(st.pos), td = rnd() < Math.min(.42, Math.max(.06, .15 + (sh - .5) * .7)) || (toGo < 12 && rnd() < .4);
+    st.plan = {pass:rnd() < .55, wr:rnd() < .5 ? 3 : 4, td, gain:td ? 0 : Math.max(0, Math.min(toGo - 1, Math.round(rnd() * (5 + 15 * sh))))};
+    st.ph = "set"; st.t = 0; st.car = st.p[1]; st.air = null; st.tk = null;
+  }
+  function mv(a, tx, ty, sp){ const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy); if(d < .01) return; const k = Math.min(1, sp / d); a.x += dx * k; a.y += dy * k; if(Math.abs(dx) > .05) a.fx = Math.sign(dx); a.f++; }
+  function step(){
+    if(!st) return;
+    const P = st.p, dir = st.pos ? -1 : 1, pl = st.plan, t = ++st.t, L = st.ball, jig = () => (rnd() - .5) * .25;
+    if(st.ban && --st.ban.n <= 0) st.ban = null;
+    const line = () => { mv(P[0], L - dir * .6 + jig(), MID + jig(), .2); mv(P[5], L + dir * .9 + jig(), MID - 2.2, .2); mv(P[6], L + dir * .9 + jig(), MID + 2.2, .2); };
+    if(st.ph === "set"){ if(t > 14){ st.ph = "snap"; st.t = 0; } }
+    else if(st.ph === "snap"){
+      line();
+      if(pl.pass){
+        if(t < 14) mv(P[1], L - dir * 8, MID, .3);
+        mv(P[2], P[1].x + dir * 1.2, MID + 1.6, .3);
+        [3, 4].forEach(i => { const w = P[i], cut = i === pl.wr && t > 10; mv(w, w.x + dir * .55, cut ? w.y + Math.sign(MID - w.y) * .3 : w.y, .55); mv(P[i + 5], w.x + dir * 1.6, w.y, .47); });
+        mv(P[7], L + dir * 8, MID, .25);
+        if(t >= 22){ const w = P[pl.wr], n = 12, tx = w.x + dir * .55 * n, ty = w.y + (MID - w.y) * .15; st.air = {x0:P[1].x, y0:P[1].y, x1:tx, y1:ty, n, t:0}; st.car = null; st.ph = "air"; st.t = 0; }
+      } else {
+        mv(P[1], L - dir * 4, MID + 1, .25); mv(P[2], P[1].x, P[1].y + .6, .4);
+        [3, 4].forEach(i => { mv(P[i], P[i].x + dir * .3, P[i].y, .3); mv(P[i + 5], P[i].x + dir * 1.5, P[i].y, .3); });
+        mv(P[7], L + dir * 3, MID, .2);
+        if(t >= 12){ st.car = P[2]; st.ph = "run"; st.t = 0; }
+      }
+    } else if(st.ph === "air"){
+      const A = st.air, w = P[pl.wr]; A.t++; line(); mv(w, A.x1, A.y1, Math.max(.35, Math.hypot(A.x1 - w.x, A.y1 - w.y) / Math.max(1, A.n - A.t + 1)));
+      [8, 9].forEach(i => mv(P[i], P[i - 5].x + dir * 1.4, P[i - 5].y + .6, .48)); mv(P[7], w.x + dir * 4, w.y, .35); mv(P[1], P[1].x, P[1].y, 0);
+      if(A.t >= A.n){ st.car = w; st.air = null; st.ph = "run"; st.t = 0; }
+    } else if(st.ph === "run"){
+      const c = st.car, D = P.filter(p => !p.o);
+      let nd = null, dd = 99; D.forEach(d => { const k = Math.hypot(d.x - c.x, d.y - c.y); if(k < dd){ dd = k; nd = d; } });
+      const juke = nd && dd < 5 ? Math.sign(c.y - nd.y || 1) * .28 : 0;
+      c.y = Math.max(2, Math.min(51.3, c.y + juke + Math.sin(t * .35) * .12)); c.x += dir * .55; c.fx = dir; c.f++;
+      D.forEach(d => { const tx = c.x + dir * .6, ty = c.y, k = Math.hypot(tx - d.x, ty - d.y); if(k > 1.6) mv(d, tx, ty, pl.td ? .44 : .5); });
+      P.filter(p => p.o && p !== c).forEach(p => mv(p, p.x + dir * .3, p.y + (c.y - p.y) * .02, .3));
+      const gained = (c.x - L) * dir;
+      if(pl.td && (dir > 0 ? c.x > 102 : c.x < -2)){ st.ph = "td"; st.t = 0; st.ban = {txt:"TOUCHDOWN!", c:st.pos ? G.b.c : G.a.c, n:44, big:1, blink:1}; }
+      else if(!pl.td && gained >= pl.gain){ st.tk = nd; st.ph = "tackle"; st.t = 0; }
+    } else if(st.ph === "tackle"){
+      const c = st.car, d = st.tk; if(d) mv(d, c.x, c.y + .3, .9);
+      if(t >= 4){ c.dn = 1; if(d) d.dn = 1; const g = Math.round((c.x - L) * dir);
+        st.ban = {txt:g >= 10 ? "FIRST DOWN" : g > 0 ? "GAIN OF " + g : "NO GAIN", c:"#ffffff", n:26}; st.newBall = Math.max(1, Math.min(99, Math.round(c.x))); st.first = g >= 10; st.ph = "done"; st.t = 0; }
+    } else if(st.ph === "td"){
+      const c = st.car; if(t < 8){ c.x += dir * .3; c.f++; } else c.f = 0;
+      if(t > 46){ st.pos = 1 - st.pos; st.ball = st.pos ? 75 : 25; st.tries = 0; lineup(); board(); }
+    } else if(st.ph === "done"){
+      if(t > 28){
+        st.ball = st.newBall; st.tries = st.first ? 0 : st.tries + 1;
+        if(st.tries >= 3){ st.ban = {txt:"PUNT", c:"#ffffff", n:20}; st.pos = 1 - st.pos; st.ball = st.pos ? 80 : 20; st.tries = 0; board(); }
+        lineup();
+      }
+    }
+    const focus = st.car || (st.air ? {x:st.air.x0 + (st.air.x1 - st.air.x0) * st.air.t / st.air.n} : st.p[1]);
+    st.cam += (clampCam(focus.x - VIEW / 2 + dir * 5) - st.cam) * .18;
+  }
+
+  /* ---- drawing ---- */
+  function txt(s, cx, y, sc, col){
+    const w = s.length * 6 * sc - sc, x0 = Math.round(cx - w / 2);
+    const put = (ox, oy, c) => { x.fillStyle = c; [...s].forEach((ch, i) => { const g = (F5[ch] || F5[" "]).split(",").map(Number); g.forEach((row, r) => { for(let b = 0; b < 5; b++) if(row >> (4 - b) & 1) x.fillRect(x0 + ox + (i * 6 + b) * sc, y + oy + r * sc, sc, sc); }); }); };
+    [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(([a, b]) => put(a, b, "#14181a")); put(0, 0, col);
+  }
+  function spr(p, sx, sy){
+    const map = p.dn ? DOWN : RUN[(p.f >> 2) & 1], flip = p.fx < 0, w = map[0].length;
+    const col = {H:p.c, m:"#cfd3d6", J:p.c, w:"#ffffff", P:"#ecebe6", s:p.c, k:"#14181a"};
+    map.forEach((row, r) => { for(let i = 0; i < w; i++){ const ch = row[i]; if(ch === ".") continue; x.fillStyle = col[ch]; x.fillRect(sx + (flip ? w - 1 - i : i), sy + r, 1, 1); } });
+  }
+  function draw(){
+    if(!x || !st || !G) return;
+    const cam = st.cam, sxOf = v => Math.round((v - cam) * XS), syOf = v => Math.round(SB + v * YS);
+    x.fillStyle = "#14181a"; x.fillRect(0, 0, VW, SB);
+    for(let yd = Math.floor(cam / 5) * 5 - 5; yd < cam + VIEW + 5; yd += 5){
+      const sx = sxOf(yd); x.fillStyle = yd < 0 ? G.a.c : yd >= 100 ? G.b.c : ((yd / 5) & 1 ? "#1f8a4a" : "#239752"); x.fillRect(sx, SB, 5 * XS, FH);
+    }
+    x.fillStyle = "#f3f3ee";
+    for(let yd = 0; yd <= 100; yd += 5){ const sx = sxOf(yd); if(sx > -2 && sx < VW + 2) x.fillRect(sx, SB + 1, yd % 50 === 0 ? 2 : 1, FH - 2); }
+    x.fillRect(0, SB, VW, 1); x.fillRect(0, VH - 1, VW, 1);
+    for(let yd = 10; yd <= 90; yd += 10){ const n = yd <= 50 ? yd / 10 : (100 - yd) / 10, sx = sxOf(yd); if(sx < -8 || sx > VW + 8) continue;
+      [[n, sx - 5], [0, sx + 2]].forEach(([d, xx]) => F3[d].split(",").map(Number).forEach((row, r) => { for(let b = 0; b < 3; b++) if(row >> (2 - b) & 1){ x.fillRect(xx + b, SB + 4 + r, 1, 1); x.fillRect(xx + b, VH - 9 + r, 1, 1); } })); }
+    const P = st.p.slice().sort((a, b) => a.y - b.y);
+    x.fillStyle = "#156c39"; P.forEach(p => x.fillRect(sxOf(p.x) - 3, syOf(p.y), 7, 1));
+    P.forEach(p => { const sx = sxOf(p.x) - (p.dn ? 5 : 3), sy = syOf(p.y) - (p.dn ? 4 : 9) - (st.ph === "td" && p === st.car && st.t > 8 ? (st.t >> 2) & 1 : 0); if(sx > -12 && sx < VW + 2) spr(p, sx, sy); });
+    const ball = (bx, by) => { x.fillStyle = "#8a4b1f"; x.fillRect(bx, by, 3, 2); x.fillStyle = "#ffffff"; x.fillRect(bx + 1, by, 1, 1); };
+    if(st.air){ const A = st.air, k = A.t / A.n, bx = A.x0 + (A.x1 - A.x0) * k, by = A.y0 + (A.y1 - A.y0) * k, h = Math.sin(Math.PI * k) * 12;
+      x.fillStyle = "#156c39"; x.fillRect(sxOf(bx), syOf(by), 3, 1); ball(sxOf(bx), syOf(by) - 6 - Math.round(h)); }
+    else if(st.car && !st.car.dn){ const c = st.car; ball(sxOf(c.x) + (c.fx < 0 ? -3 : 2), syOf(c.y) - 5); }
+    if(st.ban && (!st.ban.blink || (st.ban.n >> 2) & 1)){ const sc = st.ban.big || st.ban.txt.length <= 12 ? 2 : 1; txt(st.ban.txt, VW / 2, SB + FH / 2 - 7, sc, st.ban.c); }
+  }
+  return {update, place};
+})();
 
 /* ---------------- the list behind the flags ---------------- */
 function renderRules(S){
@@ -1833,6 +2091,7 @@ function renderSeed(){
 function tick(){
   if(!R) return;
   const now = Date.now(), nk = nextKick(R, now), live = R.windows.some(w => w.st === "in");
+  waiverTick(now);
   $("count").textContent = nk ? fmtLeft(nk - now) : live ? "Live" : "Done";
   document.querySelectorAll("[data-left]").forEach(x => { const k = +x.dataset.left; if(k) x.textContent = k > now ? "in " + fmtLeft(k - now) : "kicked off"; });
   $("nextLab").textContent = nk ? "Next kickoff" : live ? "Games in progress" : "Week " + R.week;
@@ -1881,6 +2140,7 @@ function tab(t){
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === t));
   LS.set("tab", t); try{ history.replaceState(null, "", HASH[t]); }catch(e){}
   window.scrollTo(0, 0);
+  if(typeof TB !== "undefined") TB.place();
 }
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => tab(b.dataset.go)));
 tab(Object.keys(HASH).find(k => HASH[k] === location.hash) || LS.get("tab", "k"));
