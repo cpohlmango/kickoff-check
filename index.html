@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd03a">
 <title>Kickoff Check</title>
-<meta name="kc-version" content="2026.12.21-7">
+<meta name="kc-version" content="2026.12.21-8">
 <meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Flat badge look: penalty-flag yellow, bar green and referee stripes, with a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=5" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
@@ -385,7 +385,7 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 .wv p.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .wv p.chips .nb{background:#fff;color:var(--ink);border-radius:7px;padding:4px 9px;font-weight:750;font-size:14px}
 /* The 8-bit game in the header's empty space */
-.tbw{position:absolute;z-index:1;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;background:#14181a;box-shadow:0 0 0 3px var(--ink);cursor:pointer;color:#fff;font:inherit;text-align:left}
+.tbw{position:absolute;z-index:1;top:0;display:block;padding:0;border:0;border-radius:8px;overflow:hidden;background:#14181a;box-shadow:0 0 0 3px var(--ink);cursor:pointer;color:#fff;font:inherit;text-align:left}
 .tbw[hidden]{display:none}
 .tbw canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .tbw .sb{position:absolute;left:0;right:0;top:0;height:calc(var(--s) * 16px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;padding:0 8px;line-height:1.05}
@@ -397,6 +397,13 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 .tbw .sz{grid-template-columns:minmax(0,1fr) auto;text-align:right}.tbw .sz i{grid-column:2;grid-row:1/3}.tbw .sz b,.tbw .sz em{grid-column:1;grid-row:auto}
 .tbw .sm{font-size:max(9.5px,calc(var(--s) * 4.6px));font-weight:700;font-stretch:80%;color:#c7d0cc;text-align:center;max-width:calc(var(--s) * 48px)}
 .tbw .sm .lv{color:#ff9d8d}
+/* With the game on: three columns in the header, text | game | wheel and referee, so the text wraps short of the game */
+.hero.tbon>.w{min-height:var(--tbh)}
+.hero.tbon .grid,.hero.tbon .call{grid-template-columns:minmax(0,1fr) calc(var(--tbw) + var(--tbg)) var(--tbc);gap:8px}
+.hero.tbon .grid>.wheel{grid-column:3}
+.hero.tbon .call .ref{grid-column:3;width:var(--tbc);justify-self:end}
+.hero.tbon .bar .id{max-width:calc(100% - var(--tbw) - var(--tbg) - var(--tbc) - 24px)}
+.hero.tbon .count{font-size:clamp(48px,6.6vw,84px)}
 /* Text to paste in the league chat */
 .post{background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px 14px}
 .post pre{margin:0 0 12px;font:500 14.5px/1.5 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
@@ -706,7 +713,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   <p><b>Kickoff Check is an unofficial optimized reference tool.</b> The commissioner makes every ruling.</p>
   <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.21-7 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.21-8 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -1466,7 +1473,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.21-7";
+const CODE = "2026.12.21-8";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -1796,11 +1803,13 @@ function waiverTick(now){
 }
 
 /* ---------------- an 8-bit football game of a real league matchup, drawn in the header's empty space ----------------
-   Shown only where more than half of the yellow header is empty and a 240px-wide screen fits (tablets, laptops, desktops).
-   Original pixel art. The team with more fantasy points scores more often. Tap it for the next game. */
+   It has a fixed slot on the right of the header, the same size and place on every tab, and the header text wraps short of it.
+   Shown where that slot is at least 240px wide next to readable text (tablets, laptops, desktops). Original pixel art.
+   A new matchup every 2 minutes, or on a tap. Every team has its own color. The team with more fantasy points scores more often. */
 const TB = (() => {
   const VW = 160, VH = 90, SB = 16, FH = VH - SB, XS = 3, YS = FH / 53.3, VIEW = VW / XS, MID = 26.65;
-  const PAL = ["#d23a26", "#2457d6", "#7b2fbe", "#f47b20", "#0e98a6", "#8c1d40", "#2b2b31", "#c99700", "#14306e", "#c2185b", "#6d4c41", "#56708a"];
+  const PAL = ["#d23a26", "#2457d6", "#7b2fbe", "#f47b20", "#0e98a6", "#8c1d40", "#2b2b31", "#e0b000", "#14306e", "#e05aa0", "#7a4a2e", "#56708a", "#c3c8cd", "#5fb3ea"];
+  const COL = 150, GAP = 20, TEXT = 260, EVERY = 12e4;   // right column (wheel, referee), space around the game, narrowest text column, 2 minutes
   const F5 = {A:"14,17,17,31,17,17,17",B:"30,17,17,30,17,17,30",C:"14,17,16,16,16,17,14",D:"30,17,17,17,17,17,30",E:"31,16,16,30,16,16,31",F:"31,16,16,30,16,16,16",G:"14,17,16,23,17,17,15",H:"17,17,17,31,17,17,17",I:"14,4,4,4,4,4,14",J:"7,2,2,2,2,18,12",K:"17,18,20,24,20,18,17",L:"16,16,16,16,16,16,31",M:"17,27,21,21,17,17,17",N:"17,25,21,19,17,17,17",O:"14,17,17,17,17,17,14",P:"30,17,17,30,16,16,16",Q:"14,17,17,17,21,18,13",R:"30,17,17,30,20,18,17",S:"15,16,16,14,1,1,30",T:"31,4,4,4,4,4,4",U:"17,17,17,17,17,17,14",V:"17,17,17,17,17,10,4",W:"17,17,17,21,21,21,10",X:"17,17,10,4,10,17,17",Y:"17,17,10,4,4,4,4",Z:"31,1,2,4,8,16,31",
     "0":"14,17,19,21,25,17,14","1":"4,12,4,4,4,4,14","2":"14,17,1,2,4,8,31","3":"31,2,4,2,1,17,14","4":"2,6,10,18,31,2,2","5":"31,16,30,1,1,17,14","6":"6,8,16,30,17,17,14","7":"31,1,2,4,8,8,8","8":"14,17,17,14,17,17,14","9":"14,17,17,15,1,2,12","!":"4,4,4,4,4,0,4"," ":"0,0,0,0,0,0,0"};
   const F3 = ["7,5,5,5,7", "2,6,2,2,7", "7,1,7,4,7", "7,1,7,1,7", "5,5,7,1,1", "7,4,7,1,7"];
@@ -1809,7 +1818,7 @@ const TB = (() => {
                ["..HHH..", ".HHHHH.", ".HHHHmm", "..JJJ..", ".JJJJJ.", "JJwJJJJ", ".JJJJJ.", ".PPPPP.", "..s.s..", "..kk.kk"]];
   const DOWN = [".....HHH..", "PPJJJHHHHm", "PPJJwJJHHm", "ks..JJJ...", "k........."];
   const hash = s => { let h = 7; for(const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
-  let el, cv, x, sbA, sbB, sbM, list = [], gi = 0, gKey = "", G = null, st = null, raf = 0, last = 0, shown = false, seen = true, seed = 7, queued = 0;
+  let el, cv, x, sbA, sbB, sbM, list = [], gi = 0, gKey = "", G = null, st = null, raf = 0, last = 0, shown = false, seen = true, seed = 7, queued = 0, rot = 0;
   const rnd = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
   const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1837,12 +1846,20 @@ const TB = (() => {
     el = document.createElement("button"); el.type = "button"; el.className = "tbw"; el.hidden = true;
     el.innerHTML = `<canvas width="${VW}" height="${VH}"></canvas><span class="sb"><span class="sa"><i></i><b></b><em></em></span><span class="sm"></span><span class="sa sz"><i></i><b></b><em></em></span></span>`;
     cv = el.querySelector("canvas"); x = cv.getContext("2d"); [sbA, sbB] = el.querySelectorAll(".sa"); sbM = el.querySelector(".sm");
-    el.addEventListener("click", () => { if(list.length > 1){ gi = (gi + 1) % list.length; gKey = keyOf(list[gi]); start(); } });
+    el.addEventListener("click", () => { next(); rotate(); });
     document.querySelector(".hero > .w").append(el);
     if("IntersectionObserver" in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(el);
     document.addEventListener("visibilitychange", run);
-    if("ResizeObserver" in window) new ResizeObserver(() => place()).observe(document.querySelector(".hero"));
-    if(document.fonts) document.fonts.ready.then(() => place());
+    addEventListener("resize", place);
+    rotate();
+  }
+  // A new matchup every 2 minutes; a tap moves on at once and restarts the 2 minutes
+  function next(){ if(list.length > 1){ gi = (gi + 1) % list.length; gKey = keyOf(list[gi]); start(); } }
+  function rotate(){ clearInterval(rot); rot = setInterval(next, EVERY); }
+  // Each team keeps one color everywhere: the league's teams in name order, one color each
+  function colorOf(n, not){
+    const all = [...new Set(((R && R.seed && R.seed.seeds) || []).map(t => t.name).concat((R && R.teams || []).map(t => t.name)))].sort((p, q) => p.localeCompare(q));
+    let i = all.indexOf(n); if(i < 0) i = hash(n); let c = PAL[i % PAL.length]; if(c === not) c = PAL[(i + 7) % PAL.length]; return c;
   }
   function update(){
     mount(); list = games();
@@ -1861,36 +1878,20 @@ const TB = (() => {
     el.title = list.length > 1 ? "Tap for the next game" : "";
   }
 
-  /* ---- where it fits: the biggest empty spot in the header ---- */
+  /* ---- its slot: right of the header text, left of the refresh wheel, same on every tab ---- */
   function place(){
     if(!el) return;
     cancelAnimationFrame(queued); queued = requestAnimationFrame(() => {
-      const hero = document.querySelector(".hero"), w = hero.firstElementChild, H = hero.getBoundingClientRect(), W = w.getBoundingClientRect(), cs = getComputedStyle(hero), ws = getComputedStyle(w);
-      const x0 = W.left + parseFloat(ws.paddingLeft), x1 = W.right - parseFloat(ws.paddingRight), y0 = H.top + parseFloat(cs.paddingTop), y1 = H.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom);
-      const R2 = [], add = r => { if(r.width > 0 && r.height > 0) R2.push(r); }, vis = e => e && e !== el && e.getClientRects().length && !e.closest(".hidden");
-      hero.querySelectorAll(".bar .id,.pill,.wheel,.ref,.sv,#note,.verdict b").forEach(e => { if(vis(e)) add(e.getBoundingClientRect()); });
-      hero.querySelectorAll(".lab,.count,.when,.verdict span").forEach(e => { if(!vis(e)) return; const g = document.createRange(); g.selectNodeContents(e); [...g.getClientRects()].forEach(add); });
-      const c = 4, nx = Math.floor((x1 - x0) / c), ny = Math.floor((y1 - y0) / c);
-      let best = {s:0};
-      if(G && nx > 0 && ny > 0){
-        const occ = new Uint8Array(nx * ny), p = 14;
-        R2.forEach(r => { for(let j = Math.max(0, Math.floor((r.top - p - y0) / c)); j < Math.min(ny, Math.ceil((r.bottom + p - y0) / c)); j++) for(let i = Math.max(0, Math.floor((r.left - p - x0) / c)); i < Math.min(nx, Math.ceil((r.right + p - x0) / c)); i++) occ[j * nx + i] = 1; });
-        let free = 0; occ.forEach(v => free += !v);
-        if(free / (nx * ny) > .5){   // more than half of the header is empty
-          const h = new Array(nx).fill(0);
-          for(let j = 0; j < ny; j++){
-            for(let i = 0; i < nx; i++) h[i] = occ[j * nx + i] ? 0 : h[i] + 1;
-            for(let i = 0; i < nx; i++){ if(!h[i]) continue; let l = i, r = i; while(l > 0 && h[l - 1] >= h[i]) l--; while(r < nx - 1 && h[r + 1] >= h[i]) r++;
-              const bw = (r - l + 1) * c, bh = h[i] * c, s = Math.min(bw / VW, bh / VH); if(s > best.s) best = {s, x:x0 + l * c, y:y0 + (j - h[i] + 1) * c, w:bw, h:bh}; }
-          }
-        }
-      }
-      const dpr = window.devicePixelRatio || 1, s = Math.min(2.5, Math.floor(best.s * dpr) / dpr);   // whole device pixels per game pixel, so it stays crisp
-      const ok = s * VW >= 240;
+      const hero = document.querySelector(".hero"), w = hero.firstElementChild, ws = getComputedStyle(w), pr = parseFloat(ws.paddingRight);
+      const inner = w.clientWidth - parseFloat(ws.paddingLeft) - pr;
+      const s = Math.min(3, Math.floor(Math.min(inner * .45, inner - COL - GAP - 16 - TEXT) / 80) / 2);   // as big as fits, in half steps so the pixels stay even
+      const ok = !!G && s >= 1.5;
+      hero.classList.toggle("tbon", ok);
       if(ok){
         const ww = VW * s, hh = VH * s;
-        el.style.cssText = `left:${Math.round(best.x - W.left + (best.w - ww) / 2)}px;top:${Math.round(best.y - W.top + (best.h - hh) / 2)}px;width:${ww}px;height:${hh}px;--s:${s}`;
-      }
+        [["--tbw", ww], ["--tbh", hh], ["--tbc", COL], ["--tbg", GAP]].forEach(([k, v]) => hero.style.setProperty(k, v + "px"));
+        el.style.cssText = `right:${pr + COL + 8 + GAP / 2}px;top:0;width:${ww}px;height:${hh}px;--s:${s}`;
+      } else ["--tbw", "--tbh", "--tbc", "--tbg"].forEach(k => hero.style.removeProperty(k));
       if(ok !== shown){ shown = ok; el.hidden = !ok; }
       run();
     });
@@ -1906,8 +1907,10 @@ const TB = (() => {
   /* ---- the game ---- */
   function start(){
     G = list[gi]; seed = hash(keyOf(G)) || 7;
-    const a = hash(G.a.n) % PAL.length; let b = hash(G.b.n) % PAL.length; if(b === a) b = (a + 5) % PAL.length;
-    G.a.c = PAL[a]; G.b.c = PAL[b];
+    G.a.c = colorOf(G.a.n); G.b.c = colorOf(G.b.n, G.a.c);
+    // When the two colors are close, the second team wears away whites (or blacks), with its own color on helmets and socks
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (p, q) => { const [a, b] = [rgb(p), rgb(q)]; return Math.sqrt(2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2); };
+    G.a.j = G.a.c; G.b.j = far(G.a.c, G.b.c) >= 150 ? G.b.c : far(G.a.c, "#f4f4f2") >= far(G.a.c, "#1d1f22") ? "#f4f4f2" : "#1d1f22";
     const ah = G.a.p >= G.b.p ? 0 : 1;
     st = {pos:ah, ball:ah ? 75 : 25, tries:0, cam:0, ban:null};
     lineup(); st.cam = clampCam(st.ball - VIEW / 2); board(); draw();
@@ -1915,8 +1918,8 @@ const TB = (() => {
   const share = pos => { const s = G.a.p + G.b.p; return s > 0 ? (pos ? G.b.p : G.a.p) / s : .5; };
   const clampCam = v => Math.max(-10, Math.min(110 - VIEW, v));
   function lineup(){
-    const dir = st.pos ? -1 : 1, L = st.ball, oc = st.pos ? G.b.c : G.a.c, dc = st.pos ? G.a.c : G.b.c;
-    const O = (dx, y, r) => ({x:L - dir * dx, y, r, c:oc, o:1, f:0, dn:0, fx:dir}), D = (dx, y, r) => ({x:L + dir * dx, y, r, c:dc, o:0, f:0, dn:0, fx:-dir});
+    const dir = st.pos ? -1 : 1, L = st.ball, ot = st.pos ? G.b : G.a, dt2 = st.pos ? G.a : G.b;
+    const O = (dx, y, r) => ({x:L - dir * dx, y, r, c:ot.c, j:ot.j, o:1, f:0, dn:0, fx:dir}), D = (dx, y, r) => ({x:L + dir * dx, y, r, c:dt2.c, j:dt2.j, o:0, f:0, dn:0, fx:-dir});
     st.p = [O(.8, MID, "C"), O(4.5, MID, "QB"), O(7, MID + 2.5, "RB"), O(1, 9, "WR"), O(1, 44.3, "WR"), D(1.2, MID - 2.4, "DL"), D(1.2, MID + 2.4, "DL"), D(5.5, MID, "LB"), D(6.5, 11, "CB"), D(6.5, 42.3, "CB")];
     const toGo = dir > 0 ? 100 - L : L, sh = share(st.pos), td = rnd() < Math.min(.42, Math.max(.06, .15 + (sh - .5) * .7)) || (toGo < 12 && rnd() < .4);
     st.plan = {pass:rnd() < .55, wr:rnd() < .5 ? 3 : 4, td, gain:td ? 0 : Math.max(0, Math.min(toGo - 1, Math.round(rnd() * (5 + 15 * sh))))};
@@ -1983,7 +1986,7 @@ const TB = (() => {
   }
   function spr(p, sx, sy){
     const map = p.dn ? DOWN : RUN[(p.f >> 2) & 1], flip = p.fx < 0, w = map[0].length;
-    const col = {H:p.c, m:"#cfd3d6", J:p.c, w:"#ffffff", P:"#ecebe6", s:p.c, k:"#14181a"};
+    const col = {H:p.c, m:"#cfd3d6", J:p.j, w:p.j === "#f4f4f2" ? p.c : "#ffffff", P:"#ecebe6", s:p.c, k:"#14181a"};
     map.forEach((row, r) => { for(let i = 0; i < w; i++){ const ch = row[i]; if(ch === ".") continue; x.fillStyle = col[ch]; x.fillRect(sx + (flip ? w - 1 - i : i), sy + r, 1, 1); } });
   }
   function draw(){

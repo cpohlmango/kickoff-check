@@ -1,6 +1,6 @@
 /* Kickoff Check service worker: keeps the app itself available offline and picks up new versions.
    Live data (Sleeper, ESPN) is never cached here; the app keeps its own last check. */
-const CACHE = "kickoff-check-v12";
+const CACHE = "kickoff-check-v13";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png?v=5", "icon-512.png?v=5", "icon-maskable-512.png?v=5", "apple-touch-icon.png?v=5", "favicon.ico?v=5"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

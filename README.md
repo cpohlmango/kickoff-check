@@ -26,7 +26,7 @@ On github.com (Chrome, Desktop site on): github.com/cpohlmango/kickoff-check/upl
 Upload all of these together so the icon and app match: index.html, manifest.webmanifest, sw.js, README.md, favicon.ico, favicon-48.png, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png.
 
 ## The header game
-Where more than half of the yellow header is empty (iPads, laptops and desktops; not phones), a small 8-bit football game plays a real matchup from this week: your team's game first, then the live and closest games. The team with more fantasy points scores more often. Tap it for the next game. It's original pixel art drawn live, so there's no image file to upload, and it stops when the page is hidden or the device asks for less motion.
+On screens wide enough for it (iPads, laptops and desktops; not phones), an 8-bit football game plays a real matchup from this week in a fixed spot on the right of the header, the same size on every tab. The header text wraps short of it. It starts with your team's game and moves to the next matchup every 2 minutes, or on a tap; each team keeps its own jersey color. The team with more fantasy points scores more often. It's original pixel art drawn live, so there's no image file to upload, and it stops when the page is hidden or the device asks for less motion.
 
 ## The icon
 `apple-touch-icon.png` is for iPhone, iPad and Safari on a Mac. `icon-maskable-512.png` is for Galaxy and other Android home screens. `icon-192.png` and `icon-512.png` are for Windows and Chrome on a Mac. `favicon.ico` is for browser tabs and Windows shortcuts. The bottom of every tab shows how to save the app on the device you're using. An app that was already saved can keep its old icon until it's removed and added again.
@@ -43,4 +43,4 @@ Both live in `BOOK` in index.html.
 - `finals`: once a week is final, its scores can be locked here so a late Sleeper correction can't change a result, for example `finals:{15:{8:129.06, 2:128.72}}`. It can also settle a Week 17 tie.
 
 ## Look
-Flat badge: penalty-flag yellow, bar green, ink and white, taken from the app icon (referee with arms out, player at the bar). Version 2026.12.21-7.
+Flat badge: penalty-flag yellow, bar green, ink and white, taken from the app icon (referee with arms out, player at the bar). Version 2026.12.21-8.
