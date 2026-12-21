@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd03a">
 <title>Kickoff Check</title>
-<meta name="kc-version" content="2026.12.21-1">
+<meta name="kc-version" content="2026.12.21-3">
 <meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Flat badge look: penalty-flag yellow, bar green and referee stripes, with a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=4">
@@ -101,7 +101,7 @@ button{cursor:pointer}
     <div data-tab="k"><div class="call" id="call"><div class="verdict" id="verdict"><b>Checking lineups…</b></div><svg class="ref" viewBox="40 62 944 642" aria-hidden="true"><defs><clipPath id="refT"><path d="M318 440Q330 396 408 384L512 372L616 384Q694 396 706 440L716 710H308z"/></clipPath></defs><g class="up"><g transform="rotate(82 336 452)"><g transform="translate(300 464) scale(-1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g><g transform="rotate(-82 688 452)"><g transform="translate(724 464) scale(1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><g transform="translate(1024 0) scale(-1 1)"><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g></g></g><rect x="452" y="300" width="120" height="110" fill="#c97f4e"/><path d="M398 210H626V262Q620 350 512 352Q404 350 398 262z" fill="#e79a66"/><path d="M388 220Q384 84 512 80Q640 84 636 220Q512 182 388 220z" fill="#14181a"/><path d="M512 84V190M446 100Q426 140 424 196M578 100Q598 140 600 196" stroke="#ffffff" stroke-width="11" fill="none"/><path d="M372 226Q512 170 652 226Q512 282 372 226z" fill="#14181a"/><path d="M400 226Q512 188 624 226" stroke="#4a5458" stroke-width="9" fill="none"/><path d="M418 306Q452 258 512 284Q572 258 606 306Q560 330 512 304Q464 330 418 306z" fill="#14181a"/><path d="M318 440Q330 396 408 384L512 372L616 384Q694 396 706 440L716 710H308z" fill="#ffffff"/><g clip-path="url(#refT)"><rect x="305" y="360" width="46" height="360" fill="#14181a"/><rect x="397" y="360" width="46" height="360" fill="#14181a"/><rect x="489" y="360" width="46" height="360" fill="#14181a"/><rect x="581" y="360" width="46" height="360" fill="#14181a"/><rect x="673" y="360" width="46" height="360" fill="#14181a"/></g><path d="M512 410L432 366V454zM512 410L592 366V454z" fill="#ee5340"/><g class="out"><g transform="translate(300 464) scale(-1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/><g transform="translate(724 464) scale(1 1)"><path d="M0-46H56Q68-96 110-88Q128-72 110-46H150Q190-42 190 0Q190 44 148 46H0z" fill="#e79a66" stroke="#14181a" stroke-width="18" stroke-linejoin="round"/><path d="M128 -14H176M128 14H176" stroke="#14181a" stroke-width="10" stroke-linecap="round"/></g><g transform="translate(1024 0) scale(-1 1)"><path d="M372 388Q280 380 206 398L198 528Q280 540 344 566Q320 470 372 388z" fill="#14181a"/><path d="M300 384L286 544L330 558Q322 470 344 386zM230 394L222 532L256 536L264 390z" fill="#ffffff"/></g></g></svg></div></div>
     <div class="grid hidden" data-tab="s">
       <div>
-        <div class="lab">Playoff seeds by the rule book</div>
+        <div class="lab">The Last Call playoffs, by the rule book</div>
         <div class="sv" id="sVerdict">Seeding…</div>
         <div class="when" id="sWhen">Ties broken by H.3, not Sleeper's points-for default.</div>
       </div>
@@ -258,68 +258,110 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .tag{align-self:start;font-size:12.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap;background:var(--bar);color:#fff}
 .nb{white-space:nowrap}
 .tag.no{background:var(--coral)}.tag.ask{background:var(--yel);color:var(--ink)}.wv .tag.ok{background:#fff;color:var(--bar)}
-/* The bracket: three week columns, left to right. Lines are measured and drawn by wires(). */
+/* The bracket, drawn like a tournament sheet: seed, name, score on each line and right-angle lines to the next round.
+   Phones: one round fills the screen and the next one peeks in; swipe or tap a week. Computers and the full-screen view: two sides meeting in the middle. */
 .brkS{margin-bottom:6px}
-.brks{display:block}
-.brk{background:var(--edge);border-radius:14px;padding:12px 8px 14px;margin:0 -8px;--faint:#c9e2d6}
+.brks{display:grid;gap:16px}
+.brk{background:var(--edge);border-radius:14px;padding:12px 10px 14px;margin:0 -8px;--faint:#c9e2d6}
 .brk.off{display:none}
-.brk h3{font-size:19px;font-weight:850;font-stretch:90%;margin:0 4px}
-.brk .bsub{font-size:13.5px;color:var(--mute);margin:2px 4px 0}
-.bt{--g:18px;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);margin-top:12px}
+.brk h3{font-size:22px;font-weight:850;font-stretch:90%;line-height:1.1;margin:0}
+.brk .bsub{font-size:14.5px;color:var(--mute);margin:3px 2px 0}
+.bkh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px}
+.fullB{display:inline-flex;align-items:center;gap:7px;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#fff;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap}
+.fullB svg{width:17px;height:17px;flex:none}
+/* Week tabs */
+.rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.rt button{border:0;border-radius:10px;min-height:52px;padding:6px 4px;background:var(--bar);color:#fff;font-size:16.5px;font-weight:850;line-height:1.15}
+.rt button small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.rt button[aria-pressed=true]{background:var(--yel);color:var(--ink)}.rt button[aria-pressed=true] small{color:#4a3f12}
+.sc-x{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:12px;margin:0 -10px;padding:16px 12px 8px;scrollbar-width:none}
+.sc-x::-webkit-scrollbar{display:none}
+.bt{--g:36px;--cw:min(286px,71vw);position:relative;display:grid;width:max-content;grid-template-columns:repeat(3,var(--cw));grid-template-rows:1fr 1fr;column-gap:var(--g);row-gap:20px}
 .bt>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.bt .wk{position:relative;text-align:center;font-size:14px;font-weight:800;font-stretch:84%;line-height:1.2;color:#fff;padding:5px 2px 6px;border-radius:8px;background:var(--bar);margin-bottom:12px}
-.bt .wk small{display:block;font-size:12.5px;font-weight:550;color:var(--mute)}
+.L1,.R1{position:relative;display:grid;gap:14px;align-content:center;scroll-snap-align:start}
+.L1{grid-area:1/1}.R1{grid-area:2/1}
+.S1,.S2{position:relative;align-self:center;scroll-snap-align:center}
+.S1{grid-area:1/2}.S2{grid-area:2/2}
+.M1{position:relative;grid-area:1/3/3/4;display:grid;gap:14px;align-content:center;scroll-snap-align:end}
+@media(min-width:700px){.bt:not(.wide){--cw:204px;--g:28px}}
+/* Two-sided sheet */
+.bt.wide{--g:30px;width:auto;grid-template-columns:1.2fr 1fr 1.05fr 1fr 1.2fr;grid-template-rows:auto auto;row-gap:12px}
+.bt .wk{text-align:center;font-size:15px;font-weight:800;line-height:1.2;color:#fff;padding:5px 2px 6px;border-radius:8px;background:var(--bar)}
+.bt .wk small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
 .bt .wk.now{background:var(--yel);color:var(--ink)}.bt .wk.now small{color:#4a3f12}
-.c1,.c2,.c3{position:relative;display:flex;flex-direction:column;gap:10px}
-.c1{grid-column:1;justify-content:space-between}.c2{grid-column:2;justify-content:space-around}.c3{grid-column:3;justify-content:center}
-.c3.has3{display:grid;justify-content:stretch;grid-template-rows:1fr auto 1fr;gap:12px}.c3.has3>:first-child{grid-row:2}.c3.has3>:last-child{grid-row:3;align-self:end}
-.dn{font-size:13.5px;font-stretch:88%;line-height:1.35;color:var(--mute);padding:4px 0 0 4px}
-.bt .x23{grid-column:2/4;margin-top:16px}.bt .x1{grid-column:1;margin-top:16px;display:grid;gap:8px;align-content:start}
-.bx{position:relative;background:var(--card);border-radius:9px;padding:6px 7px 7px}
+.brk .bt.wide{margin-top:12px}.bt.wide.eq{--g:24px;grid-template-columns:1.08fr 1fr 1fr 1fr 1.08fr}
+.wide .L1{grid-area:2/1}.wide .S1{grid-area:2/2}.wide .M1{grid-area:2/3}.wide .S2{grid-area:2/4}.wide .R1{grid-area:2/5}
+/* A matchup */
+.bx{position:relative;background:var(--card);border-radius:7px;overflow:hidden}
 .bx.live{box-shadow:0 0 0 3px var(--coral)}
 .bx.me{box-shadow:0 0 0 3px var(--yel)}
-.bx.ttl{background:var(--yel);--mute:#4a3f12;--faint:#5c4e14;--line:#d9a91a;--ok:#0a4a33}
-.bh{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:12.5px;font-stretch:84%;font-weight:750;color:var(--mute);min-height:20px;line-height:1.15}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:750;color:var(--mute);min-height:30px;padding:3px 10px;line-height:1.15}
 .bh>span:first-child{flex:1}
-.bh .st{flex:none}.bh .st.live{color:var(--red)}.bh .st.fin{color:var(--ok)}
-.bx .tm{display:grid;grid-template-columns:15px minmax(0,1fr);gap:0 4px;padding:4px 0;font-size:13.5px;font-stretch:78%;font-weight:600;line-height:1.16;align-items:baseline}
-.bx .tm+.tm{border-top:1px solid var(--line)}
-.bx .sd{font-size:13px;font-weight:850;color:var(--mute);text-align:center}
-.bx .nm{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.bx .sc{grid-column:2;font-variant-numeric:tabular-nums;font-weight:750;font-size:13.5px;font-stretch:88%}
-.bx .tm.w{font-weight:850}.bx .tm.w .sc{color:var(--ok)}
-.bx .tm.l{color:var(--faint)}
-.bx .tm.ph .nm{color:var(--mute);font-style:italic;font-weight:500}
-.bx .tm.mine .sd{background:var(--yel);color:var(--ink);border-radius:4px}
-.bx.ttl .tm.mine .sd{background:var(--ink);color:var(--yel)}
-.bx .fb{font-size:12.5px;font-stretch:80%;line-height:1.3;font-weight:700;color:var(--mute);margin-top:3px;padding-top:4px;border-top:1px solid var(--line)}
-.bx.by{background:var(--bar);color:#fff;--mute:#d5e9df;--line:#3f8f6f;padding:5px 7px}
-.bx.by .tm.mine .sd{color:var(--ink)}
-.bx .gh{display:flex;gap:5px;align-items:flex-start;font-size:12.5px;font-stretch:78%;line-height:1.25;border-top:1px dashed #ff9d8d;margin-top:3px;padding-top:5px;color:#ffd9d2}
-.bx .gh s{text-decoration-thickness:2px}
+.bh .st{flex:none}.bh .st.live{color:var(--red)}.bh .st.fin{color:var(--ok)}.bh .st.un{color:#8a5a00}
+.bx .tm{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;min-height:46px;border-top:1px solid var(--line)}
+.bx .sd{align-self:stretch;display:grid;place-items:center;background:var(--well);color:var(--mute);font-size:16px;font-weight:850}
+.bx .nm{padding:6px 0 6px 10px;margin-right:8px;font-size:17px;font-weight:700;font-stretch:94%;line-height:1.14;overflow-wrap:anywhere}
+.bx .sc{padding-right:11px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.bx .tm.won .nm{font-weight:850}.bx .tm.won .sc{color:var(--ok)}.bx .tm.won .sd{background:var(--bar);color:#fff}
+.bx .tm.l .nm,.bx .tm.l .sc{color:var(--faint);font-weight:600}
+.bx .tm.ph .nm{color:var(--mute);font-weight:500;font-size:16px}
+.bx .tm.mine .sd{background:var(--yel);color:var(--ink)}
+.bx .fb{font-size:14px;line-height:1.35;font-weight:600;color:var(--mute);padding:7px 10px 8px;border-top:1px solid var(--line)}
+.bx .fb.nt{color:#8a5a00;font-weight:700}
+.bx.ttl{background:var(--yel);--mute:#4a3f12;--faint:#5c4e14;--line:#d9a91a;--ok:#0a4a33;--well:#f2bd1f}
+.bx.ttl .st.un,.bx.ttl .fb.nt{color:var(--ink)}.bx.ttl .tm.mine .sd{background:var(--ink);color:var(--yel)}
+.bx.by{background:var(--bar);color:#fff;--mute:#d5e9df;--line:#3f8f6f;--well:#0b5a3e}
+.bx.by .tm:first-child{border-top:0}
+.bx.by .sd{color:#fff}.bx.by .tm.mine .sd{color:var(--ink)}.bx.by .sc{font-weight:650;font-size:15px;color:var(--mute)}
+.bx .gh{display:flex;gap:9px;align-items:center;font-size:14px;line-height:1.3;border-top:1px dashed #ff9d8d;padding:7px 10px;color:#ffe3dd}
+.cw{display:flex;align-items:center;gap:11px;color:var(--yel);padding:0 4px}
+.cw svg{width:38px;height:38px;flex:none}
+.cw span{font-size:14px;font-weight:700;line-height:1.2;color:var(--mute)}
+.cw b{display:block;font-size:20px;font-weight:900;font-stretch:88%;line-height:1.1;color:var(--yel)}
+.bnote{font-size:14px;line-height:1.4;color:var(--mute);margin:4px 2px 0}
 /* A numbered flag marks each spot where the rules disagree; the same number is explained below the bracket */
-.fl{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--coral);color:#fff;font-size:12.5px;font-weight:850;font-stretch:100%;font-style:normal;line-height:1;text-decoration:none}
+.fl{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:#fff;font-size:14px;font-weight:850;font-stretch:100%;font-style:normal;line-height:1;text-decoration:none}
 .fl.ask{background:var(--ink);color:var(--yel)}
-a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-12px}
-.bx.ttl .fl.ask{background:var(--ink)}
-/* Two-week games span both week columns, so the length is the picture */
-.two .g2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48px 42px 48px;font-size:13.5px;font-stretch:80%;margin-top:3px}
-.two .g2>:nth-child(4n+2){padding-right:7px}
-.two .g2>*{padding:5px 0;border-top:1px solid var(--line);line-height:1.2}
-.two .g2 .h{border-top:0;padding-top:0;padding-bottom:4px;font-size:12.5px;font-weight:700;color:var(--mute);text-align:right;align-self:end}
-.two .g2 .h:first-child{text-align:left}
-.two .g2 .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
-.two .g2 .v.t{font-weight:850}
-.two .g2 .n{font-weight:700;display:flex;gap:5px;align-items:center}
-.two .g2 .n .sd{flex:none;min-width:15px}.two .g2 .n.ph{font-weight:500;font-style:italic;color:var(--mute)}
-.two .g2 .n.mine .sd{background:var(--yel);color:var(--ink);border-radius:4px}
-.two .g2 .lo{color:var(--faint)}
-.two .g2 .stop{position:absolute;top:0;bottom:0;right:92px;width:0;padding:0;border:0;border-left:2px dashed var(--coral)}
-.two .sl{display:flex;gap:6px;align-items:center;font-size:12.5px;font-stretch:84%;font-weight:700;color:var(--red);line-height:1.25;border-top:1px solid var(--line);padding-top:5px}
-.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 4px 0;font-size:13px;color:var(--mute)}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.key svg{width:26px;height:8px;flex:none}
-.champ{margin:12px 4px 0;text-align:center;font-size:17px;font-weight:850;color:var(--yel)}
+a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
+/* Below the tree: the two-week game, full width so both weeks and the total read at a glance */
+.lowr{display:grid;gap:14px;margin-top:14px}
+.two .g2{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 58px 62px 74px;font-size:16px}
+.two .g2>*{min-height:44px;border-top:1px solid var(--line);display:flex;align-items:center}
+.two .g2 .h{min-height:26px;padding-right:4px;border-top:0;font-size:13.5px;font-weight:700;color:var(--mute);justify-content:flex-end}
+.two .g2 .h:first-child{grid-column:1/3;justify-content:flex-start;padding-left:10px}
+.two .g2 .v{justify-content:flex-end;padding-right:4px;font-variant-numeric:tabular-nums;font-weight:600}
+.two .g2 .t{font-weight:850;font-size:17px;padding-right:10px}.two .g2 .h.t{font-size:13.5px}
+.two .g2 .sd{justify-content:center}
+.two .g2 .n{font-weight:700;font-stretch:90%;padding:5px 6px 5px 10px;line-height:1.14}.two .g2 .n.ph{font-weight:500;color:var(--mute)}
+.two .g2 .sd.mine{background:var(--yel);color:var(--ink)}.two .g2 .sd.won{background:var(--bar);color:#fff}
+.two .g2 .lo{color:var(--faint);font-weight:600}
+.two .stop{position:absolute;top:0;bottom:0;right:134px;width:0;min-height:0!important;border:0!important;border-left:2px dashed var(--coral)!important}
+.two .sl{display:flex;gap:9px;align-items:center;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35;border-top:1px solid var(--line);padding:9px 10px}
+/* Full-screen sheet: on an upright phone it's drawn sideways */
+.full{position:fixed;inset:0;z-index:60;background:var(--edge);color:#fff;overflow:hidden}
+.full[hidden]{display:none}
+.fbox{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.fpg{position:absolute;top:0;left:0;transform-origin:0 0;display:flex;flex-direction:column;padding:8px 14px 10px}
+.fh{display:flex;align-items:center;gap:8px;flex:none}
+.fh button{border:0;border-radius:9px;min-height:44px;padding:0 15px;background:var(--bar);color:#fff;font-weight:800;font-size:15px}
+.fh button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.fh .fx{margin-left:auto;background:#fff;color:var(--ink)}
+.fs{flex:1;position:relative;min-height:0;margin-top:8px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}.fs::-webkit-scrollbar{display:none}
+.fz{position:absolute;top:0;left:0;transform-origin:0 0;padding:4px}
+.fz .lowr{margin-top:12px}
+.lowr.row{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start}
+.lowr.row .xs{display:grid;gap:12px}
+.full .bh{font-size:13.5px;min-height:24px;padding:2px 8px}
+.full .bx .tm{grid-template-columns:27px minmax(0,1fr) auto;min-height:38px}
+.full .bx .nm{font-size:15.5px;font-stretch:84%;padding:4px 0 4px 7px;margin-right:6px;line-height:1.08}.full .bx .tm.ph .nm{font-size:14.5px}
+.full .bx .sc{font-size:15px;font-stretch:88%;padding-right:8px}.full .bx .sd{font-size:14.5px}
+.full .bx .fb:not(.nt),.full .bsub,.full .cw{display:none}
+.full .bx .fb.nt{padding:4px 8px;font-size:13.5px}
+.full .bx .gh{padding:4px 8px;font-size:13.5px;gap:7px}.full .fl{width:21px;height:21px;font-size:13px}
+.full .bt.wide{--g:22px;row-gap:9px;grid-template-columns:1.32fr 1fr 1fr 1fr 1.32fr}.full .bt.wide.eq{grid-template-columns:1.1fr 1fr 1fr 1fr 1.1fr}
+.full .L1,.full .R1{gap:9px}
+.full .two .g2{font-size:15px;grid-template-columns:27px minmax(0,1fr) 58px 62px 74px}.full .two .g2>*{min-height:32px}.full .two .g2 .h{min-height:22px}
+.full .two .sl{padding:5px 8px;font-size:14px}
 /* Waivers on the same three weeks */
 .wv{margin-top:14px}
 .wv h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -337,6 +379,12 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-12px}
 .wt.on{margin-bottom:38px}
 .wv p{font-size:14.5px;margin:12px 4px 0;color:#fff}
 .wv p b{font-weight:800}
+/* Text to paste in the league chat */
+.post{background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px 14px}
+.post pre{margin:0 0 12px;font:500 14.5px/1.5 inherit;font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+.post button{min-height:46px;width:100%;border:0;border-radius:10px;background:var(--bar);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.post button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(min-width:1000px){.post{max-width:760px}.post button{width:auto;padding:0 22px}}
 /* The list behind the numbers */
 .dis{display:grid;gap:8px}
 .ds{background:#fff;color:var(--ink);--mute:#4b565a;--line:#dde2e0;border-radius:12px;padding:11px 14px;scroll-margin-top:16px}
@@ -362,31 +410,36 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-12px}
 .sr .r .sl{color:var(--red);font-weight:750}
 .sr .stk{margin:0 14px;padding:10px 0 12px}
 .grp{font-size:14px;font-weight:800;color:var(--mute);margin:14px 0 6px}
-@media(min-width:1000px){.brks{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.brk{margin:0;padding:14px 14px 16px}.brk.wv{margin-top:16px}.brk.off{display:block}.bkseg{display:none!important}.dis{grid-template-columns:1fr 1fr}.bt{--g:26px}.bx .tm{font-size:15px;font-stretch:88%}.two .g2{grid-template-columns:minmax(0,1fr) 66px 58px 66px;font-size:15px;font-stretch:88%}.two .g2 .stop{right:126px}}
+@media(min-width:1000px){.brk{margin:0;padding:16px 18px 18px}.brk.wv{margin-top:16px}.brk.off{display:block}.bkseg{display:none!important}.dis{grid-template-columns:1fr 1fr}}
 </style>
 <div data-tab="s" class="hidden">
 <section class="brkS">
-  <h2>Playoff bracket</h2>
-  <p class="sub" id="bkSub">Drawn by the rule book (D.2, D.3). A numbered flag marks each spot where Sleeper or another rule disagrees; tap it for the details. A lower seed is a worse rank: 6 is lower than 5 (D.2.d).</p>
+  <h2>Official playoff bracket</h2>
+  <p class="sub" id="bkSub">Replaces Sleeper's bracket, which can't run two-week games (D.2.g). On a phone, swipe between weeks, or tap Full bracket to see it all at once. Tap a numbered flag for details.</p>
   <div class="seg bkseg" id="bkSeg" role="group" aria-label="Bracket"><button type="button" data-bk="c" aria-pressed="true">Championship</button><button type="button" data-bk="k" aria-pressed="false">Consolation</button></div>
   <div class="brks" id="brks"></div>
   <div class="brk wv" id="wvBox"></div>
 </section>
+<section id="postS">
+  <h2>Post it to the league</h2>
+  <p class="sub">Sleeper can't show this bracket, so paste this in the league chat. It updates with the scores.</p>
+  <div class="post"><pre id="postT"></pre><button type="button" id="postB">Copy for the league chat</button></div>
+</section>
 <section>
-  <h2>Where the rules disagree</h2>
+  <h2>Where this replaces Sleeper</h2>
   <p class="lead" id="disLead"></p>
   <div class="dis" id="dis"></div>
 </section>
 <section>
-  <h2>FAAB by finish</h2>
+  <h2>Official finish, picks and FAAB</h2>
   <p class="sub" id="finSub">What each finish adds for next season, by rookie draft position (C.e.iii).</p>
   <table class="ft" id="finT"></table>
 </section>
 <div class="cols">
 <div>
 <section>
-  <h2>Seeds 1 to 14</h2>
-  <p class="sub" id="sSub">Order by the rule book's tiebreakers (H.3). Tap a team for its tiebreak and what its finish is worth. Red means Sleeper's points-for tiebreak ranks that team differently.</p>
+  <h2>Official seeds, 1 to 14</h2>
+  <p class="sub" id="sSub">Ranked by the rule book's tiebreakers (H.3), which Sleeper's standings page doesn't use. Tap a team for its tiebreak and what its finish is worth.</p>
   <div id="sField"></div>
 </section>
 </div>
@@ -601,7 +654,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 <footer class="w">
   <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.21-1 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.21-3 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -625,7 +678,12 @@ const BOOK = {
   reseed:"sleeper",
   // Consolation side: D.3.a.iv still says "7th vs. highest remaining | 8th vs. lowest remaining", the wording D.2.d had before v1.2.4.
   // It's paired like D.2.d until the commissioner rules. To follow D.3.a.iv as written, set this to "book". Set consRuled to true once it's settled.
-  reseedCons:"sleeper", consRuled:false
+  reseedCons:"sleeper", consRuled:false,
+  // This app's bracket, seeds and results replace Sleeper's wherever they differ (commissioner, Dec 21, 2026; A.1.g). Sleeper only supplies each week's points.
+  // Max Points For at the end of the 14-week regular season, by roster id: rookie picks 1-8 (B.2.d). Locked so playoff weeks can't move the order.
+  maxPF:{"1394899688020267008:2026":{3:2301.0, 11:2611.9, 2:2753.4, 9:2812.1, 8:2817.4, 12:2817.8, 7:2908.0, 6:2909.1}},
+  // Optional: lock a week's official scores by roster id once they're final, so a late Sleeper correction can't change a result. Example: {15:{8:129.06, 2:128.72}}
+  finals:{}
 };
 const RULE = {"A.2.b.a":"Not on the roster","A.2.b.b":"Suspended","A.2.b.c":"On injured reserve","A.2.b.d":"Missing starter","A.2.b.e":"Ruled Out","A.2.b.e.i":"Out on game day","A.2.b.f":"Lineup 15%+ below best","A.2.h":"Tanking"};
 const DEFAULT_LEAGUE = "1394899688020267008", DEFAULT_MINE = 1;
@@ -826,9 +884,11 @@ async function pull(){
     }catch(e){ return c ? c.v : {}; }
   };
   const stats = async (w, ttl) => {
-    const key = "st:" + season + ":" + w, c = await kv.get(key);
+    const key = "st2:" + season + ":" + w, c = await kv.get(key);
     if(c && now - c.at < ttl) return c.v;
-    try{ const v = activeFrom(await json(`https://api.sleeper.app/stats/nfl/${season}/${w}?season_type=regular&${STAT_POS}`), ids); kv.set(key, {at:now, v}); return v; }catch(e){ return c ? c.v : null; }
+    try{ const rows = await json(`https://api.sleeper.app/stats/nfl/${season}/${w}?season_type=regular&${STAT_POS}`), v = activeFrom(rows, ids);
+      v.p = {}; (rows || []).forEach(x => { if(x && x.stats && ids.has(x.player_id)) v.p[x.player_id] = pts(x.stats, (x.player && x.player.position) || (P.v[x.player_id] || {}).p); });
+      kv.set(key, {at:now, v}); return v; }catch(e){ return c ? c.v : null; }
   };
   const PJ = await proj(week, near ? 12e5 : 72e5);
   const g0 = Object.values(games), started = g0.some(g => g.st !== "pre" || now >= g.k), live = g0.some(g => g.st === "in");
@@ -837,11 +897,19 @@ async function pull(){
   let lb = []; try{ lb = await small("lb:" + L, SL + "/league/" + L + "/losers_bracket", 6e5) || []; }catch(e){}
   let tp = []; try{ tp = await small("tp:" + L, SL + "/league/" + L + "/traded_picks", 6e5) || []; }catch(e){}
   const R = check({now, season, week, state, lg, users, rosters, mus, espn, games, P:P.v, PJ, pAt:P.at, LOG, ACT});
+  let ACTP = null;
   if(prevTank){
-    const [pj, act] = await Promise.all([proj(pw, 864e5), stats(pw, 36e5)]);
+    const [pj, act] = await Promise.all([proj(pw, 864e5), stats(pw, 36e5)]); ACTP = act;
     R.tank.push(tankWeek({week:pw, mus:M[pw] || [], rosters, users, rp:lg.roster_positions || [], P:P.v, PJ:pj, avail:pid => act ? !!act.act[pid] : true, note:act ? "" : "no game data"}));
   }
-  R.seed = seeding({now, week, season, state, lg, users, rosters, M, espn, wb, lb, tp});
+  // Teams in a two-week game have no Sleeper game in Week 17. If Sleeper ever leaves a team's total blank, add it up from its starters.
+  const FB = {};
+  for(const w of [15, 16, 17].filter(w => w <= week)){
+    const k = "fb:" + L + ":" + season + ":" + w, f = (await kv.get(k)) || {}, sv = w === week ? ACT : w === pw ? ACTP : null; let hit = false;
+    (M[w] || []).forEach(m => { if(+m.points > 0) return; const st = m.starters || [], a = (m.starters_points || []).reduce((t, x) => t + (+x || 0), 0), b = sv && sv.p ? st.reduce((t, p) => t + (sv.p[p] || 0), 0) : 0, t = Math.round((a || b) * 100) / 100; if(t > 0){ f[m.roster_id] = t; hit = true; } });
+    if(hit) kv.set(k, f); FB[w] = f;
+  }
+  R.seed = seeding({now, week, season, state, lg, users, rosters, M, FB, espn, wb, lb, tp, L});
   R.draft = draftBoard({season, S:R.seed, tp, trades, rosters, users, P:P.v, budget:+(lg.settings || {}).waiver_budget || 200});
   R.code = CODE;
   return R;
@@ -1053,7 +1121,7 @@ function seeding(D){
   const S = {};
   D.rosters.forEach(r => { const s = r.settings || {}, u = users[r.owner_id] || {};
     S[r.roster_id] = {rid:r.roster_id, name:(u.metadata && u.metadata.team_name) || u.display_name || "Team " + r.roster_id,
-      w:0, l:0, t:0, pf:num(s.fpts) + num(s.fpts_decimal) / 100, pa:num(s.fpts_against) + num(s.fpts_against_decimal) / 100, aw:0, al:0, at:0, h:{}}; });
+      w:0, l:0, t:0, pf:num(s.fpts) + num(s.fpts_decimal) / 100, pa:num(s.fpts_against) + num(s.fpts_against_decimal) / 100, aw:0, al:0, at:0, h:{}, wf:0, wa:0}; });
   const counted = [];
   for(let w = 1; w <= REG; w++){
     const ms = D.M[w]; if(!ms || !ms.some(m => num(m.points) > 0)) continue;
@@ -1061,11 +1129,14 @@ function seeding(D){
     const by = {}; ms.forEach(m => { if(m.matchup_id != null) (by[m.matchup_id] = by[m.matchup_id] || []).push(m); });
     Object.values(by).forEach(g => { if(g.length !== 2) return; const [a, b] = g, A = S[a.roster_id], B = S[b.roster_id]; if(!A || !B) return;
       const x = num(a.points), y = num(b.points);
+      A.wf += x; A.wa += y; B.wf += y; B.wa += x;
       if(w > lastScored){ A.pf += x; A.pa += y; B.pf += y; B.pa += x; }   // Sleeper's season totals already hold scored weeks
       const ha = A.h[B.rid] = A.h[B.rid] || {w:0, l:0, t:0}, hb = B.h[A.rid] = B.h[A.rid] || {w:0, l:0, t:0};
       if(x > y){ A.w++; B.l++; ha.w++; hb.l++; } else if(y > x){ B.w++; A.l++; hb.w++; ha.l++; } else { A.t++; B.t++; ha.t++; hb.t++; } });
     ms.forEach(m => { const A = S[m.roster_id]; if(!A) return; ms.forEach(o => { if(o === m) return; const x = num(m.points), y = num(o.points); x > y ? A.aw++ : x < y ? A.al++ : A.at++; }); });
   }
+  // Regular-season points only: if Sleeper's season total ever starts including playoff weeks, use the 14 weekly scores instead
+  if(counted.length >= REG) Object.values(S).forEach(x => { if(Math.abs(x.pf - x.wf) > 20) x.pf = x.wf; if(Math.abs(x.pa - x.wa) > 20) x.pa = x.wa; });
   const pct = (w, l, t) => (w + l + t) ? (w + t / 2) / (w + l + t) : 0;
   Object.values(S).forEach(x => { x.pct = pct(x.w, x.l, x.t); x.ap = pct(x.aw, x.al, x.at); x.pf = Math.round(x.pf * 100) / 100; x.pa = Math.round(x.pa * 100) / 100; });
   const live = counted.includes(D.week) && D.week <= REG && !weekOver;
@@ -1126,12 +1197,21 @@ function seeding(D){
   const sdn = rid => `(${order.indexOf(rid) + 1}) ${nm(rid)}`, pairN = p => p.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(sdn).join(" vs ");
   const cons = {known:kPairs.length > 0, bad:kExtra.length + kMissing.length > 0, extra:kExtra.map(pairN), missing:kMissing.map(pairN), ok:kBook.filter(p => inK(kPairs, p)).map(pairN)};
   // The book's bracket, scored from each team's weekly points
-  const pts = (w, rid) => { const m = (D.M[w] || []).find(x => x.roster_id === rid); return m && (w <= D.week) ? Math.round(num(m.points) * 100) / 100 : null; };
-  const g1 = (w, a, b, label) => { const ra = order[a - 1], rb = order[b - 1], x = pts(w, ra), y = pts(w, rb), g = {w:String(w), label, a, b, ta:nm(ra), tb:nm(rb), pa:x, pb:y, fin:done(w)};
-    if(g.fin && x != null && y != null){ g.win = x > y ? a : y > x ? b : Math.min(a, b); g.lose = g.win === a ? b : a; if(x === y) g.note = "tie: higher seed advances (H.4)"; } return g; };
+  const LK = BOOK.finals || {}, FB = D.FB || {}, bad = v => v == null || v === 0;
+  const pts = (w, rid) => { if(LK[w] && LK[w][rid] != null) return +LK[w][rid]; const m = (D.M[w] || []).find(x => x.roster_id === rid); return m && w <= D.week ? Math.round((num(m.points) || num((FB[w] || {})[rid])) * 100) / 100 : null; };
+  // Sundays of Weeks 15-17, worked out from this week's NFL schedule. A week is official on the Wednesday after it (D.1.c).
+  const sunG = evs.map(e => Date.parse(e.date)).filter(k => ET.d.format(new Date(k)) === "Sun").sort((x, y) => x - y)[0], sun = sunG ? [15, 16, 17].map(w => sunG + (w - D.week) * 6048e5) : null;
+  const wed = w => sun ? sun[w - 15] + 3 * 864e5 : null, off = w => done(w) && (!!LK[w] || w < D.week - 1 || (sun ? ET.day.format(new Date(D.now || Date.now())) >= ET.day.format(new Date(wed(w))) : w < D.week));
+  const crown = (g, x, y, w) => { if(x === y && w > 16){ g.hold = `Tied at ${x.toFixed(2)}. H.4 only covers Weeks 15-16, so the commissioner decides`; return; }
+    if(x === y){ g.tie = true; g.note = "Tie: higher seed advances (H.4)"; }
+    g.win = x > y ? g.a : y > x ? g.b : Math.min(g.a, g.b); g.lose = g.win === g.a ? g.b : g.a; g.by = Math.round(Math.abs(x - y) * 100) / 100; if(!g.off && !g.tie && g.by < 3) g.note = `${g.by.toFixed(2)} apart: a stat correction could flip it`; };
+  const g1 = (w, a, b, label) => { const ra = order[a - 1], rb = order[b - 1], x = pts(w, ra), y = pts(w, rb), g = {w:String(w), label, a, b, ta:nm(ra), tb:nm(rb), pa:x, pb:y, fin:done(w), off:off(w)};
+    if(g.fin && (bad(x) || bad(y))) g.hold = `No Week ${w} score for ${[bad(x) && g.ta, bad(y) && g.tb].filter(Boolean).join(" or ")}`; else if(g.fin) crown(g, x, y, w); return g; };
+  // Two-week game (D.2.g, D.3.b.i): both weeks' points added together. Sleeper can't run one, so this total is the official result.
   const g2 = (a, b, label) => { const ra = order[a - 1], rb = order[b - 1], wk = [16, 17].map(w => [pts(w, ra), pts(w, rb)]), add = i => wk.every(x => x[i] == null) ? null : Math.round((num(wk[0][i]) + num(wk[1][i])) * 100) / 100, x = add(0), y = add(1);
-    const g = {w:"16+17", label, a, b, ta:nm(ra), tb:nm(rb), pa:x, pb:y, wk, half:done(16), fin:done(17)};
-    if(g.fin && x != null){ g.win = x > y ? a : y > x ? b : Math.min(a, b); g.lose = g.win === a ? b : a; } return g; };
+    const g = {w:"16+17", label, a, b, ta:nm(ra), tb:nm(rb), pa:x, pb:y, wk, half:done(16), fin:done(17), off:off(17)};
+    const miss = [0, 1].flatMap(k => (k ? g.fin : g.half) ? [0, 1].filter(i => bad(wk[k][i])).map(i => `Week ${16 + k} score for ${i ? g.tb : g.ta}`) : []);
+    if(miss.length) g.hold = "No " + miss.join(" or "); else if(g.fin) crown(g, x, y, 17); return g; };
   const ph = (w, label) => ({w:String(w), label});
   const RS = BOOK.reseed === "sleeper" ? 1 : 0, RW = RS ? ["lowest", "highest"] : ["highest", "lowest"], RSK = BOOK.reseedCons === "sleeper" ? 1 : 0, RWK = RSK ? ["lowest", "highest"] : ["highest", "lowest"];   // who the top seed draws in Week 16
   let bracket = null;
@@ -1151,6 +1231,7 @@ function seeding(D){
   const isFinal = !live && counted.length >= REG;
   const next = (+D.season || new Date().getFullYear()) + 1, ALLOC = BOOK.faabAlloc;
   const ppts = {}; D.rosters.forEach(r => { const s = r.settings || {}; ppts[r.roster_id] = num(s.ppts) + num(s.ppts_decimal) / 100; });
+  const lockPF = counted.length >= REG ? (BOOK.maxPF || {})[(D.L || "") + ":" + D.season] : null; if(lockPF) Object.keys(lockPF).forEach(k => { if(k in ppts) ppts[k] = lockPF[k]; });
   const tp = (D.tp || []).filter(p => +p.season === next);
   const owner = (orig, rd) => { const t = tp.find(p => +p.round === rd && +p.roster_id === +orig); return t ? +t.owner_id : +orig; };
   const non = order.slice(6).slice().sort((a, b) => ppts[a] - ppts[b]);
@@ -1158,7 +1239,8 @@ function seeding(D){
   const draft = non.map((rid, i) => ({pick:i + 1, rid, why:"Max PF " + ppts[rid].toFixed(1) + (isFinal ? "" : " so far")}));
   [[9, p9.win, "Wins the 1.09 game"], [10, p9.lose, "Loses the 1.09 game"], [11, th.lose, "4th place"], [12, th.win, "3rd place"], [13, ch.lose, "Runner-up"], [14, ch.win, "Champion"]]
     .forEach(([pick, seed, why]) => draft.push({pick, rid:seed ? order[seed - 1] : null, why}));
-  draft.forEach(d => { d.alloc = ALLOC[d.pick - 1]; d.name = d.rid ? nm(d.rid) : "To be decided"; d.moved = d.rid ? [1, 2, 3, 4].filter(rd => owner(d.rid, rd) !== d.rid).map(rd => "R" + rd + " → " + nm(owner(d.rid, rd))) : []; });
+  const offG = p => (p === 9 || p === 10 ? p9 : p === 11 || p === 12 ? th : ch).off !== false;
+  draft.forEach(d => { d.un = d.pick > 8 && !!d.rid && !offG(d.pick); d.alloc = ALLOC[d.pick - 1]; d.name = d.rid ? nm(d.rid) : "To be decided"; d.moved = d.rid ? [1, 2, 3, 4].filter(rd => owner(d.rid, rd) !== d.rid).map(rd => "R" + rd + " → " + nm(owner(d.rid, rd))) : []; });
   const traded = tp.filter(p => +p.owner_id !== +p.roster_id).map(p => ({rd:+p.round, from:nm(+p.roster_id), to:nm(+p.owner_id)})).sort((a, b) => a.rd - b.rd);
   const lowRid = Object.values(S).slice().sort((a, b) => a.pf - b.pf)[0].rid;
   // Rookie picks a seed can still land on, given the results so far; each pick has its own FAAB allotment (C.e.iii)
@@ -1188,12 +1270,12 @@ function seeding(D){
   seeds.forEach(x => {
     const out = [], seed = x.seed, rid = x.rid, vs = opp[seed] ? `(${opp[seed]}) ${nm(order[opp[seed] - 1])}` : "";
     if(seed <= 2) out.push(["title", "Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
-    else if(seed <= 6 && C[0] && (C[0].win === seed || C[1].win === seed)) out.push(["title", "Won in Week 15. Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
-    else if(seed <= 6 && C[0] && (C[0].lose === seed || C[1].lose === seed)) out.push(["title", "Lost in Week 15, so it plays the two-week 1.09 game: winner gets rookie pick 1.09, loser 1.10."]);
+    else if(seed <= 6 && C[0] && (C[0].win === seed || C[1].win === seed)) out.push(["title", (C[0].off ? "Won in Week 15." : "Ahead in Week 15, unofficial until Wednesday.") + " Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
+    else if(seed <= 6 && C[0] && (C[0].lose === seed || C[1].lose === seed)) out.push(["title", (C[0].off ? "Lost in Week 15, so it plays" : "Behind in Week 15, unofficial until Wednesday. If that holds, it plays") + " the two-week 1.09 game: winner gets rookie pick 1.09, loser 1.10."]);
     else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week 1.09 game (rookie picks 9 and 10).`]);
     else if(seed <= 8) out.push(["safe", "Consolation bye in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
-    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.win === seed)) out.push(["safe", "Won in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
-    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.lose === seed)) out.push(["risk", "Lost in Week 15, so it plays the two-week Toilet Bowl. Lose that and you plan the in-person rookie draft."]);
+    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.win === seed)) out.push(["safe", (bracket.cons[0].off ? "Won in Week 15, so no Toilet Bowl." : "Ahead in Week 15, unofficial until Wednesday. If that holds, no Toilet Bowl.") + " Win the Consolation Bowl and you run the last-place renaming."]);
+    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.lose === seed)) out.push(["risk", (bracket.cons[0].off ? "Lost in Week 15, so it plays the two-week Toilet Bowl." : "Behind in Week 15, unofficial until Wednesday. If that holds, it plays the two-week Toilet Bowl.") + " Lose that and you plan the in-person rookie draft."]);
     else if(seed <= 12) out.push(["risk", `Consolation Week 15 vs ${vs}. Lose and you're in the two-week Toilet Bowl; lose that and you plan the in-person rookie draft.`]);
     else out.push(["risk", "The book gives seeds 13 and 14 no bracket games."]);
     const fl = faabLine(seed, rid); if(fl) out.push(["faab", fl]);
@@ -1203,7 +1285,8 @@ function seeding(D){
   });
   // Finish order, champion first: the pick and the FAAB that come with it
   const FINISH = {14:["Champion", "Week 17 title game"], 13:["Runner-up", "Week 17 title game"], 12:["3rd place", "Week 17 3rd-place game"], 11:["4th place", "Week 17 3rd-place game"], 10:["Loses 1.09 game", "Weeks 16-17 total"], 9:["Wins 1.09 game", "Weeks 16-17 total"]};
-  const byFinish = draft.slice().sort((a, b) => b.pick - a.pick).map(d => ({pick:d.pick, rid:d.rid, name:d.rid ? nm(d.rid) : "", alloc:d.alloc, fin:d.pick > 8 ? FINISH[d.pick][0] : nth(d.pick - 1).replace(/^./, c => c.toUpperCase()) + " Max PF", open:d.rid ? "" : "Open: " + FINISH[d.pick][1]}));
+  const who = p => { const g = p === 9 || p === 10 ? p9 : p === 11 || p === 12 ? th : ch, c = bracket && bracket.champ; return g.ta ? `${g.ta} or ${g.tb}` : p <= 10 && c ? `Loser of ${c[0].a} v ${c[0].b} or ${c[1].a} v ${c[1].b}` : FINISH[p][1]; };
+  const byFinish = draft.slice().sort((a, b) => b.pick - a.pick).map(d => ({pick:d.pick, rid:d.rid, name:d.rid ? nm(d.rid) : "", un:d.un, alloc:d.alloc, fin:d.pick > 8 ? FINISH[d.pick][0] : nth(d.pick - 1).replace(/^./, c => c.toUpperCase()) + " Max PF", open:d.rid ? "" : who(d.pick)}));
   // Sleeper's side of each disagreement. Rounds count from the playoff start week; a place game ("p") sits in one round, so it lasts one week.
   const PS = num(st.playoff_week_start) || 15, five = wb.find(m => +m.p === 5), sdSet = p => p.map(r => order.indexOf(r) + 1).sort((x, y) => x - y).join("-");
   const r2 = (src, tops) => (src || []).filter(m => m.r === 2 && m.t1 && m.t2 && [m.t1, m.t2].some(r => tops.includes(order.indexOf(r) + 1))).map(m => sdSet([m.t1, m.t2])).sort();
@@ -1212,9 +1295,7 @@ function seeding(D){
   const sl = {fiveWk:five ? PS + num(five.r) - 1 : null, champ16:bracket && done(15) ? cmp16(bk16(bracket.champ[2], bracket.champ[3]), r2(wb, [1, 2])) : null, cons16:bracket && done(15) ? cmp16(bk16(bracket.cons[2], bracket.cons[3]), r2(D.lb, [7, 8])) : null,
     ghost:{}, locked:st.disable_adds == null ? null : !!num(st.disable_adds)};
   kExtra.forEach(p => { const [a, b] = p.map(r => order.indexOf(r) + 1).sort((x, y) => x - y); sl.ghost[a] = b; });
-  // Sundays of Weeks 15-17, worked out from this week's NFL schedule
-  const sunG = evs.map(e => Date.parse(e.date)).filter(k => ET.d.format(new Date(k)) === "Sun").sort((x, y) => x - y)[0], sun = sunG ? [15, 16, 17].map(w => sunG + (w - D.week) * 6048e5) : null;
-  return {sl, sun, week:D.week, cons, byFinish, reseed:BOOK.reseed, final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
+  return {sl, sun, wkOff:D.week >= 15 ? off(Math.min(17, D.week)) : null, wed:D.week >= 15 && sun ? wed(Math.min(17, D.week)) : null, prevOff:D.week === 16 || D.week === 17 ? off(D.week - 1) : true, prevWed:(D.week === 16 || D.week === 17) && sun ? wed(D.week - 1) : null, pfLock:!!lockPF, week:D.week, cons, byFinish, reseed:BOOK.reseed, final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
     book15:{byes:bookByes.map(nm), pairs:bookPairs.map(p => [seedOf[p[0]], nm(p[0]), seedOf[p[1]], nm(p[1])])},
     sleeper:sPairs.length ? {byes:sByes.map(nm), pairs:sPairs.map(p => [nm(p[0]), nm(p[1])])} : null, bracket};
 }
@@ -1222,7 +1303,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.21-1";
+const CODE = "2026.12.21-3";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -1292,7 +1373,7 @@ function renderDraft(){
   const myOwn = (B.own.find(t => t.rid === my) || {years:[]}).years[0], myPicks = myOwn ? myOwn.labs : [];
   const open = myPicks.filter(l => /R\d/.test(l)).length;
   const myTraded = B.traded.filter(x => x.o === my || x.owner === my).length;
-  $("dWhen").innerHTML = (B.set ? "Official the Tuesday after Week 18 (B.3.i)" : B.final ? "Picks 9-14 come from the playoffs, set after Week 17" : "Picks 1-8 follow Max Points For through Week 14") +
+  $("dWhen").innerHTML = (B.set ? "From the official results on the Seeding tab. Final the Tuesday after Week 18 (B.3.i)" : B.final ? "Picks 9-14 come from the playoffs, set after Week 17" : "Picks 1-8 follow Max Points For through Week 14") +
     (myPicks.length ? ` · <b>Yours: ${esc(myPicks.join(", "))}</b>${open ? " (slot set by the playoffs)" : ""}` : my && myOwn ? ` · <b>You have no ${B.next} picks</b>` : "") + (myTraded ? ` · ${myTraded} of your picks moved in trades` : "");
   let rd = +LS.get("dr", 1); if(!(rd >= 1 && rd <= B.rounds.length)) rd = 1;
   $("dRounds").innerHTML = B.rounds.map((x, i) => `<button type="button" data-dr="${i + 1}" aria-pressed="${i + 1 === rd}">Round ${i + 1}${B.traded.some(y => y.s === B.next && y.r === i + 1) ? " · " + B.traded.filter(y => y.s === B.next && y.r === i + 1).length + " traded" : ""}</button>`).join("");
@@ -1380,82 +1461,126 @@ const sName = (S, n) => (S.seeds[n - 1] || {}).name || "Seed " + n;
 const begun = g => !!g && (g.fin || (g.pa || 0) + (g.pb || 0) > 0);   // Sleeper shows 0.00 until the week's first kickoff
 const LEFT = (rs, top) => (rs ? top : !top) ? "Lowest seed left" : "Highest seed left";   // D.2.d: lower = worse rank
 
-function renderBracket(S, my){
-  const el = $("brks"); if(!S.bracket || !S.seeds || S.seeds.length < 12){ el.innerHTML = `<div class="empty">The bracket appears once the seeds are set.</div>`; return; }
-  const sl = S.sl || {ghost:{}}, isMe = n => !!n && (S.seeds[n - 1] || {}).rid === my, nmOf = n => sName(S, n), AL = BOOK.faabAlloc;
-  const line = (n, ph, score, res) => n ? `<div class="tm ${res || ""}${isMe(n) ? " mine" : ""}"><span class="sd">${n}</span><span class="nm">${esc(nmOf(n))}</span>${score == null ? "" : `<span class="sc">${score.toFixed(2)}</span>`}</div>` : `<div class="tm ph"><span class="sd"></span><span class="nm">${esc(ph)}</span></div>`;
-  const stat = g => g && g.fin ? `<span class="st fin">Final</span>` : begun(g) ? `<span class="st live">Live</span>` : "";
+const dayOf = k => new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", month:"short", day:"numeric"}).format(new Date(k));
+// Where a two-week game stands right now
+function twoLine(S, G){
+  if(!G) return "Weeks 16 and 17 add up. Sleeper can't run a two-week game, so this total decides it.";
+  if(G.hold) return G.hold + (/^Tied/.test(G.hold) ? "." : ", so there's no result yet.");
+  const nmS = n => n === G.a ? G.ta : G.tb, d = Math.abs((G.pa || 0) - (G.pb || 0)).toFixed(2), top = (G.pa || 0) >= (G.pb || 0) ? G.a : G.b;
+  if(G.tie) return "The two-week totals are tied.";
+  if(G.win) return G.off ? `${nmS(G.win)} won the two-week total by ${d}.` : `${nmS(G.win)} finished ahead by ${d}. Official ${S.sun ? dayOf(S.sun[2] + 3 * 864e5) : "Wednesday"}.`;
+  if(!begun(G)) return "Weeks 16 and 17 add up. Sleeper can't run a two-week game, so this total decides it.";
+  const w17 = G.wk && ((G.wk[1][0] || 0) + (G.wk[1][1] || 0)) > 0;
+  if(+d === 0) return "Level on points" + (w17 ? "." : " so far. Week 17 still counts.");
+  return w17 ? `${nmS(top)} leads the running total by ${d}.` : G.half ? `${nmS(top)} takes a ${d}-point lead into Week 17. Sleeper's game is over; this one isn't.` : `${nmS(top)} leads by ${d}. Week 17 still counts.`;
+}
+const WIDE = matchMedia("(min-width:1000px)"), SCR = {c:null, k:null};   // SCR: where each bracket is scrolled to, kept across refreshes
+const EXP = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg>`;
+const CUP = `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6h16v10a8 8 0 0 1-16 0z" fill="currentColor"/><path d="M12 9H5v2a7 7 0 0 0 7 7M28 9h7v2a7 7 0 0 1-7 7M20 24v6M13 34h14l-2-4H15z"/></svg>`;
+// One bracket. kind: "c" championship, "k" consolation. wide: two sides meeting in the middle; otherwise three rounds left to right.
+function bracketHtml(S, my, kind, wide){
+  const sl = S.sl || {ghost:{}}, isMe = n => !!n && (S.seeds[n - 1] || {}).rid === my, nmOf = n => sName(S, n), AL = BOOK.faabAlloc, K = kind === "k";
+  const line = (n, ph, end, res) => n ? `<div class="tm ${res || ""}${isMe(n) ? " mine" : ""}"><span class="sd">${n}</span><span class="nm">${esc(nmOf(n))}</span><span class="sc">${end == null ? "" : typeof end === "number" ? end.toFixed(2) : esc(end)}</span></div>` : `<div class="tm ph"><span class="sd"></span><span class="nm">${esc(ph)}</span><span></span></div>`;
+  const stat = g => g && g.hold ? `<span class="st un">On hold</span>` : g && g.fin ? (g.off ? `<span class="st fin">Final</span>` : `<span class="st un">Unofficial</span>`) : begun(g) ? `<span class="st live">Live</span>` : "";
   // One-week game. a and b are seeds (or empty, with a placeholder); g holds the score when both teams are known.
   const box = (id, title, g, a, b, pa, pb, o = {}) => {
-    const G = g && g.ta ? g : null, sc = n => G && begun(G) ? (G.a === n ? G.pa : G.pb) : null, rs = n => G && G.win ? (G.win === n ? "w" : "l") : "";
-    return `<div class="bx${G && !G.fin && begun(G) ? " live" : ""}${isMe(a) || isMe(b) ? " me" : ""}${o.cls ? " " + o.cls : ""}" data-n="${id}"><div class="bh"><span>${esc(title)}</span>${stat(G)}${o.flag || ""}</div>${line(a, pa, a && sc(a), a && rs(a))}${line(b, pb, b && sc(b), b && rs(b))}${G && G.note ? `<div class="fb">${esc(G.note)}</div>` : ""}${o.fb ? `<div class="fb">${o.fb}</div>` : ""}</div>`;
+    const G = g && g.ta ? g : null, sc = n => G && begun(G) ? (G.a === n ? G.pa : G.pb) : null, rs = n => G && G.win ? (G.win === n ? "won" : "l") : "";
+    return `<div class="bx${G && !G.fin && begun(G) ? " live" : ""}${isMe(a) || isMe(b) ? " me" : ""}${o.cls ? " " + o.cls : ""}" data-n="${id}"><div class="bh"><span>${esc(title)}</span>${stat(G)}${o.flag || ""}</div>${line(a, pa, a && sc(a), a && rs(a))}${line(b, pb, b && sc(b), b && rs(b))}${G && (G.hold || G.note) ? `<div class="fb nt">${esc(G.hold || G.note)}</div>` : ""}${o.fb ? `<div class="fb">${o.fb}</div>` : ""}</div>`;
   };
-  const bye = (id, n) => { const x = sl.ghost[n]; return `<div class="bx by${isMe(n) ? " me" : ""}" data-n="${id}"><div class="bh"><span>Bye</span></div>${line(n)}${x ? `<div class="gh">${flag(3)}<span><s>vs ${esc(nmOf(x))}</s><br>Sleeper only</span></div>` : ""}</div>`; };
-  // Two-week game, drawn across the Week 16 and Week 17 columns. The red line is where Sleeper's one-week game stops.
-  const two = (id, title, g, a, b, pa, pb, n, fb) => {
-    const G = g && g.ta ? g : null, v = (i, k) => { const p = G && G.wk && G.wk[k][i]; return p == null || (!p && !(k === 0 ? G.half : G.fin)) ? "" : p.toFixed(1); };
-    const row = (s, ph, i) => { const lo = G && G.win && G.win !== s ? " lo" : "", t = G && begun(G) ? (i ? G.pb : G.pa) : null; return `<span class="n${s ? isMe(s) ? " mine" : "" : " ph"}${lo}">${s ? `<span class="sd">${s}</span>` : ""}<span>${esc(s ? nmOf(s) : ph)}</span></span><span class="v${lo}">${v(i, 0)}</span><span class="v${lo}">${v(i, 1)}</span><span class="v t${lo}">${t == null ? "" : t.toFixed(1)}</span>`; };
-    const [x, y, i, j] = G ? [G.a, G.b, 0, 1] : [a, b, 0, 1];
-    const fw = sl.fiveWk, says = n === 2 ? "Sleeper has one-week place games here. The book adds up both weeks." : fw === 16 ? "Red line: Sleeper stops after Week 16. The book plays both weeks." : fw ? `Sleeper counts Week ${fw} only. The book counts both weeks.` : "Sleeper counts one week. The book counts both.";
-    return `<div class="bx two x23${isMe(x) || isMe(y) ? " me" : ""}${G && !G.fin && begun(G) ? " live" : ""}" data-n="${id}"><div class="bh"><span>${esc(title)}</span>${stat(G)}</div><div class="g2"><span class="h">Two-week total</span><span class="h">Wk 16</span><span class="h">Wk 17</span><span class="h">Total</span>${row(x, pa, i)}${row(y, pb, j)}${n === 1 && fw === 16 ? `<span class="stop"></span>` : ""}</div><div class="sl">${flag(n)}<span>${says}</span></div>${fb ? `<div class="fb">${fb}</div>` : ""}</div>`;
+  const bye = (id, n) => { const x = sl.ghost[n]; return `<div class="bx by${isMe(n) ? " me" : ""}" data-n="${id}">${line(n, "", "Bye")}${x ? `<div class="gh">${flag(3)}<span>${wide ? `Ignore Sleeper: ${esc(nmOf(x))}` : `Sleeper's game vs ${esc(nmOf(x))} doesn't count`}</span></div>` : ""}</div>`; };
+  // Two-week game. The red line is where Sleeper's one-week game stops; the total here is the official one.
+  const two = (title, g, a, b, pa, pb, n, fb) => {
+    const G = g && g.ta ? g : null, v = (i, k) => { const p = G && G.wk && G.wk[k][i]; return p == null || (!p && !(k === 0 ? G.half : G.fin)) ? "" : p.toFixed(2); };
+    const row = (s, ph, i) => { const lo = G && G.win && G.win !== s ? " lo" : "", t = G && begun(G) ? (i ? G.pb : G.pa) : null; return `<span class="sd${isMe(s) ? " mine" : ""}${G && G.win === s ? " won" : ""}">${s || ""}</span><span class="n${s ? "" : " ph"}${lo}">${esc(s ? nmOf(s) : ph)}</span><span class="v${lo}">${v(i, 0)}</span><span class="v${lo}">${v(i, 1)}</span><span class="v t${lo}">${t == null ? "" : t.toFixed(2)}</span>`; };
+    const x = G ? G.a : a, y = G ? G.b : b, gap = G && G.half && !G.fin && !((G.wk[1][0] || 0) + (G.wk[1][1] || 0));   // gap: between Week 16 and Week 17
+    return `<div class="bx two${isMe(x) || isMe(y) ? " me" : ""}${G && !G.fin && !gap && begun(G) ? " live" : ""}"><div class="bh"><span>${esc(title)}</span>${gap && !G.hold ? `<span class="st">Halfway</span>` : stat(G)}</div><div class="g2"><span class="h">Official total</span><span class="h">Wk 16</span><span class="h">Wk 17</span><span class="h t">Total</span>${row(x, pa, 0)}${row(y, pb, 1)}${n === 1 && sl.fiveWk === 16 ? `<span class="stop"></span>` : ""}</div><div class="sl">${flag(n)}<span>${esc(twoLine(S, G))}</span></div>${G && G.note && !G.hold ? `<div class="fb nt">${esc(G.note)}</div>` : ""}<div class="fb">${fb}</div></div>`;
   };
-  const heads = [15, 16, 17].map((w, i) => `<div class="wk${S.week === w ? " now" : ""}" style="grid-column:${i + 1}">Week ${w}${S.sun ? `<small>Sun, ${esc(MD(S.sun[i]))}</small>` : ""}</div>`).join("");
-  const RSC = BOOK.reseed === "sleeper" ? 1 : 0, RSK = BOOK.reseedCons === "sleeper" ? 1 : 0, both = (x, y) => x.win && y.win;
-  const fC = sl.champ16 === "diff" ? flag(6) : "", fK = sl.cons16 === "diff" ? flag(4) : BOOK.consRuled ? "" : flag(4, true);
-  // The Week 15 game whose winner meets the top seed is drawn next to it, so the lines don't cross once both games are final.
-  const sideUp = (g1, g2, first, RS) => { const rem = both(g1, g2) ? [g1.win, g2.win].sort((x, y) => x - y) : null; const top = rem ? (g1.win === rem[RS] ? g1 : g2) : first; return {rem, top, low:top === g1 ? g2 : g1}; };
-  const tree = (g1, g2, s1, s2, t1, t2, RS, fl) => {
-    const {rem, top, low} = sideUp(g1, g2, RS ? g2 : g1, RS), q = (id, g) => box(id, `${g.a} v ${g.b}`, g, g.a, g.b);
-    const semi = (id, g, seed, k) => box(id, "Semi", g, seed, g.ta ? (g.a === seed ? g.b : g.a) : rem ? rem[k ? 1 - RS : RS] : null, "", LEFT(RS, !k), {flag:k ? "" : fl});
-    return {rem, html:`<div class="c1" style="grid-row:2">${bye("b1", t1)}${q("q1", top)}${q("q2", low)}${bye("b2", t2)}</div><div class="c2" style="grid-row:2">${semi("s1", s1, t1, 0)}${semi("s2", s2, t2, 1)}</div>`};
-  };
-  const key = `<div class="key"><span><svg viewBox="0 0 26 8"><path d="M0 4H26" stroke="#ffd03a" stroke-width="3"/></svg>Winner</span><span><svg viewBox="0 0 26 8"><path d="M0 4H26" stroke="#ffd03a" stroke-width="3" stroke-dasharray="5 4"/></svg>Winner, spot set by reseeding</span><span><svg viewBox="0 0 26 8"><path d="M0 4H26" stroke="#b9d8ca" stroke-width="2" stroke-dasharray="2 4"/></svg>Loser</span></div>`;
-
-  const [c1, c2, s1, s2, ch, th, p9] = S.bracket.champ, C = tree(c1, c2, s1, s2, 1, 2, RSC, fC);
-  const f6 = S.mismatch ? `<div class="bx by"><div class="gh" style="border:0;margin:0;padding:0">${flag(5)}<span>Sleeper pairs Week 15 differently</span></div></div>` : "";
-  const champTree = `<h3>Championship</h3><p class="bsub">Seeds 1-6. $800, $400 and $200 for the top three (E.1)</p>
-    <div class="bt" data-wire="c">${heads}${C.html}
-      <div class="c3 has3" style="grid-row:2">${box("f", "Title game", ch, ch.ta ? ch.a : s1.win, ch.ta ? ch.b : s2.win, "Semifinal winner", "Semifinal winner", {cls:"ttl", fb:`Champion ${AL[13]}$$<br>2nd ${AL[12]}$$`})}${box("t", "3rd place", th, th.ta ? th.a : s1.lose, th.ta ? th.b : s2.lose, "Semifinal loser", "Semifinal loser", {fb:`3rd ${AL[11]}$$<br>4th ${AL[10]}$$`})}</div>
-      <div class="x1" style="grid-row:3">${f6}<div class="dn">Week 15 losers play on for two weeks</div></div>
-      ${two("p", "Rookie pick 1.09 game", p9, c1.lose, c2.lose, `Loser of ${c1.a}\u00a0v\u00a0${c1.b}`, `Loser of ${c2.a}\u00a0v\u00a0${c2.b}`, 1, `Winner picks 1.09 and gets ${AL[8]}$$. Loser picks 1.10 and gets ${AL[9]}$$.`)}
-    </div>${ch.win ? `<div class="champ">Champion: ${esc(nmOf(ch.win))}</div>` : ""}${key}`;
-
-  const [k1, k2, ks1, ks2, kb, tb] = S.bracket.cons, K = tree(k1, k2, ks1, ks2, 7, 8, RSK, fK);
-  const none = S.seeds.length > 12 ? `<div class="bx by"><div class="bh"><span>No games</span>${Object.keys(sl.ghost).length ? "" : flag(3)}</div>${S.seeds.slice(12).map(x => line(x.seed)).join("")}</div>` : "";
-  const consTree = `<h3>Consolation</h3><p class="bsub">Seeds 7-14. These games don't move draft picks; Max Points For does (B.2.d)</p>
-    <div class="bt" data-wire="k">${heads}${K.html}
-      <div class="c3" style="grid-row:2">${box("f", "Consolation Bowl", kb, kb.ta ? kb.a : ks1.win, kb.ta ? kb.b : ks2.win, "Semifinal winner", "Semifinal winner", {cls:"ttl", fb:"Winner runs the last-place renaming"})}</div>
-      <div class="x1" style="grid-row:3">${none}</div>
-      ${two("p", "Toilet Bowl", tb, k1.lose, k2.lose, `Loser of ${k1.a}\u00a0v\u00a0${k1.b}`, `Loser of ${k2.a}\u00a0v\u00a0${k2.b}`, 2, "Loser plans the in-person rookie draft (D.3.b.ii).")}
-    </div>${kb.win ? `<div class="champ">Consolation Bowl: ${esc(nmOf(kb.win))}</div>` : ""}${key}`;
+  const RS = (K ? BOOK.reseedCons : BOOK.reseed) === "sleeper" ? 1 : 0, B = K ? S.bracket.cons : S.bracket.champ;
+  const g1 = B[0], g2 = B[1], s1 = B[2], s2 = B[3], fin = B[4], th = K ? null : B[5], tw = K ? B[5] : B[6], t1 = K ? 7 : 1, t2 = K ? 8 : 2;
+  const fl = K ? (!BOOK.consRuled ? flag(4, true) : sl.cons16 === "diff" ? flag(4) : "") : sl.champ16 === "diff" ? flag(6) : "";
+  // The Week 15 game whose winner meets the top seed is drawn next to it, so the lines don't cross once both games are over
+  const rem = g1.win && g2.win ? [g1.win, g2.win].sort((x, y) => x - y) : null, first = RS ? g2 : g1, top = rem ? (g1.win === rem[RS] ? g1 : g2) : first, low = top === g1 ? g2 : g1;
+  const q = (id, g) => box(id, `${g.a} v ${g.b}`, g, g.a, g.b);
+  const semi = (id, g, seed, k) => box(id, "Semifinal", g, seed, g.ta ? (g.a === seed ? g.b : g.a) : null, "", LEFT(RS, !k), {flag:k ? "" : fl});
+  const SW = wide ? "Winner" : "Semifinal winner";
+  const final = K ? box("f", "Consolation Bowl", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", fb:"Winner runs the last-place renaming"})
+    : box("f", "Championship", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", fb:`Champion\u00a0${AL[13]}$$ · Runner\u2011up\u00a0${AL[12]}$$`});
+  const third = K ? "" : box("t", "3rd place", th, th.ta ? th.a : s1.lose, th.ta ? th.b : s2.lose, "Semifinal loser", "Semifinal loser", {fb:`3rd ${AL[11]}$$ · 4th ${AL[10]}$$`});
+  const cup = `<div class="cw">${CUP}<span>${K ? "Consolation winner" : "Champion"}${fin.win && !fin.off ? ", if it holds" : ""}<b>${fin.win ? esc(nmOf(fin.win)) : S.sun ? "Decided " + esc(MD(S.sun[2])) : "Decided in Week 17"}</b></span></div>`;
+  const twoCard = K ? two("Toilet Bowl", tw, g1.lose, g2.lose, `Loser of ${g1.a}\u00a0v\u00a0${g1.b}`, `Loser of ${g2.a}\u00a0v\u00a0${g2.b}`, 2, "Loser plans the in-person rookie draft (D.3.b.ii).")
+    : two("Rookie pick 1.09 game", tw, g1.lose, g2.lose, `Loser of ${g1.a}\u00a0v\u00a0${g1.b}`, `Loser of ${g2.a}\u00a0v\u00a0${g2.b}`, 1, `Winner picks 1.09 and gets ${AL[8]}$$. Loser picks 1.10 and gets ${AL[9]}$$.`);
+  const none = K && S.seeds.length > 12 ? `<div class="bx by">${S.seeds.slice(12).map(x => line(x.seed, "", "No game")).join("")}${Object.keys(sl.ghost).length ? "" : `<div class="gh">${flag(3)}<span>The book has no games for 13 and 14</span></div>`}</div>` : "";
+  const odd = !K && S.mismatch ? `<div class="bx by"><div class="gh" style="border:0">${flag(5)}<span>Sleeper pairs Week 15 differently</span></div></div>` : "";
+  // Line styles: y = settled, d = unofficial until Wednesday, p = still to be played
+  const ln = g => g.win ? (g.off ? "y" : "d") : "p", ql = rem ? (g1.off && g2.off ? "y" : "d") : "p";
+  const w = `data-w="b1.s1.y b2.s2.y q1.s1.${ql} q2.s2.${ql} s1.f.${ln(s1)} s2.f.${ln(s2)}"`, dash = [ql, ln(s1), ln(s2)].includes("d");
+  const hd = (k, c) => `<div class="wk${S.week === k ? " now" : ""}" style="grid-area:1/${c}">Week ${k}${S.sun ? `<small>${esc(MD(S.sun[k - 15]))}</small>` : ""}</div>`;
+  const sides = `<div class="L1">${bye("b1", t1)}${q("q1", top)}</div><div class="S1">${semi("s1", s1, t1, 0)}</div><div class="M1">${wide ? "" : cup}${final}${wide ? "" : third}</div><div class="S2">${semi("s2", s2, t2, 1)}</div><div class="R1">${wide ? bye("b2", t2) + q("q2", low) : q("q2", low) + bye("b2", t2)}</div>`;
+  const note = `<p class="bnote">${K && !BOOK.consRuled ? `Who seed 7 plays in Week 16 still needs a ruling (flag 4). This shows Sleeper's way: the lowest seed left. ` : rem ? "" : `The lowest seed left plays seed ${t1}, so these two games can switch sides after Week 15. `}${dash ? "Dashed lines are unofficial until Wednesday." : ""}</p>`;
+  if(wide) return `<div class="bt wide${begun(s1) || begun(s2) ? " eq" : ""}" ${w}>${hd(15, 1)}${hd(16, 2)}${hd(17, 3)}${hd(16, 4)}${hd(15, 5)}${sides}</div><div class="lowr row"><div class="xs">${K ? none : third + odd}</div>${twoCard}</div>`;
+  return `<div class="rt" role="group" aria-label="Round">${[[15, "First round"], [16, "Semifinals"], [17, K ? "Final" : "Championship"]].map(([k, t], i) => `<button type="button" data-rd="${i}" aria-pressed="false">Week ${k}<small>${t}</small></button>`).join("")}</div>
+    <div class="sc-x" tabindex="0" role="region" aria-label="${K ? "Consolation" : "Championship"} bracket, swipe between weeks"><div class="bt" ${w}>${sides}</div></div>${note}<div class="lowr">${odd}${twoCard}${none}</div>`;
+}
+function renderBracket(S, my){
+  const el = $("brks"); if(!S.bracket || !S.seeds || S.seeds.length < 12){ el.innerHTML = `<div class="empty">The bracket appears once the seeds are set.</div>`; return; }
   const ms = (S.seeds.find(x => x.rid === my) || {}).seed;
   let bk = LS.get("bk", null); if(bk !== "c" && bk !== "k") bk = ms && ms >= 7 ? "k" : "c";
   document.querySelectorAll("#bkSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.bk === bk));
-  el.innerHTML = `<div class="brk${bk === "c" ? "" : " off"}" data-bk="c">${champTree}</div><div class="brk${bk === "k" ? "" : " off"}" data-bk="k">${consTree}</div>`;
+  const one = (k, t, sub) => `<div class="brk${bk === k ? "" : " off"}" data-bk="${k}"><div class="bkh"><h3>${t}</h3><button type="button" class="fullB" data-full="${k}">${EXP}Full bracket</button></div><p class="bsub">${sub}</p>${bracketHtml(S, my, k, WIDE.matches)}</div>`;
+  el.innerHTML = one("c", "Championship", "Seeds 1-6. $800, $400 and $200 for the top three (E.1)") + one("k", "Consolation", "Seeds 7-14. These games don't move draft picks (B.2.d)");
   wireObs.disconnect();
-  el.querySelectorAll(".bt").forEach(t => { t._set = !!(t.dataset.wire === "c" ? C : K).rem; wireObs.observe(t); wires(t); });
+  el.querySelectorAll(".bt").forEach(t => { wireObs.observe(t); wires(t); });
+  el.querySelectorAll(".sc-x").forEach(x => { const k = x.closest(".brk").dataset.bk; x.addEventListener("scroll", () => { if(!x.clientWidth) return; SCR[k] = x.scrollLeft; markRound(x); }, {passive:true}); placeRound(x, k, S); });
+  if(FULL) drawFull();
 }
-// Bracket lines, measured from the boxes so they fit any name length and screen width
+WIDE.addEventListener("change", () => { if(R && R.seed) renderBracket(R.seed, mine()); });
+// Swiping between rounds
+const stops = x => { const m = x.scrollWidth - x.clientWidth, c = x.querySelector(".S1"); return [0, Math.max(0, Math.min(m, c.offsetLeft + x.querySelector(".bt").offsetLeft - x.offsetLeft + c.offsetWidth / 2 - x.clientWidth / 2)), m]; };
+function markRound(x){ const s = stops(x), i = s[2] < 5 ? Math.min(2, Math.max(0, R.seed.week - 15)) : s.reduce((b, v, j) => Math.abs(v - x.scrollLeft) < Math.abs(s[b] - x.scrollLeft) ? j : b, 0); x.closest(".brk").querySelectorAll("[data-rd]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.rd === i)); }
+function placeRound(x, k, S){ if(!x.clientWidth) return; const at = SCR[k] == null ? stops(x)[Math.min(2, Math.max(0, S.week - 15))] : SCR[k]; x.style.scrollSnapType = "none"; x.scrollLeft = at; x.style.scrollSnapType = ""; markRound(x); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-rd]"); if(!b) return; const x = b.closest(".brk").querySelector(".sc-x"); x.scrollTo({left:stops(x)[+b.dataset.rd], behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+// Bracket lines, measured from the boxes so they fit any name length and screen width. Offsets, not screen positions, so they also work on the sideways sheet.
 const wireObs = new ResizeObserver(es => es.forEach(e => wires(e.target)));
 function wires(t){
-  const B = t.getBoundingClientRect(); if(!B.width) return;
-  const at = id => { const n = t.querySelector(`[data-n="${id}"]`); if(!n) return null; const r = n.getBoundingClientRect(); return {l:r.left - B.left, r:r.right - B.left, m:(r.top + r.bottom) / 2 - B.top, b:r.bottom - B.top, t:r.top - B.top}; };
+  if(!t.offsetWidth) return;
+  const at = id => { let n = t.querySelector(`[data-n="${id}"]`); if(!n) return null; if(n.classList.contains("by")) n = n.firstElementChild; let l = 0, y = 0, e = n; while(e && e !== t){ l += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return {l, r:l + n.offsetWidth, m:y + n.offsetHeight / 2}; };
   // A long single word (Fumblebrewski) shrinks to fit its box instead of breaking
-  t.querySelectorAll(".nm").forEach(n => { n.style.fontSize = ""; n.style.overflowWrap = "normal"; const k = n.clientWidth / n.scrollWidth; if(k < 1){ const fs = parseFloat(getComputedStyle(n).fontSize) * k * .985; n.style.fontSize = Math.max(10.5, fs).toFixed(2) + "px"; if(fs < 10.5) n.style.overflowWrap = "anywhere"; } });
-  const g = parseFloat(getComputedStyle(t).columnGap) || 18, out = [];
-  const go = (a, b, kind) => { const A = at(a), Z = at(b); if(!A || !Z) return;
-    const lose = kind === "l", y0 = lose ? A.b - 12 : A.m, y1 = lose ? Z.t + 14 : Z.m, x = A.r + g * (lose ? .28 : .6);
-    out.push(`<path d="M${A.r.toFixed(1)} ${y0.toFixed(1)}H${x.toFixed(1)}V${y1.toFixed(1)}H${Z.l.toFixed(1)}" fill="none" stroke="${lose ? "#b9d8ca" : "#ffd03a"}" stroke-width="${lose ? 2 : 3}"${lose ? ' stroke-dasharray="2 4"' : kind === "d" ? ' stroke-dasharray="5 4"' : ""} stroke-linejoin="round"/>`); };
-  const w = t._set ? "w" : "d";
-  [["q1", "p", "l"], ["q2", "p", "l"], ["s1", "t", "l"], ["s2", "t", "l"], ["b1", "s1", "w"], ["b2", "s2", "w"], ["q1", "s1", w], ["q2", "s2", w], ["s1", "f", "w"], ["s2", "f", "w"]].forEach(x => go(...x));
+  t.querySelectorAll(".nm").forEach(n => { n.style.fontSize = ""; n.style.overflowWrap = "normal"; const cs = getComputedStyle(n), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), k = (n.clientWidth - pad) / Math.max(1, n.scrollWidth - pad); if(n.scrollWidth > n.clientWidth && k < 1){ const fs = parseFloat(cs.fontSize) * k * .98; n.style.fontSize = Math.max(12, fs).toFixed(2) + "px"; if(fs < 12) n.style.overflowWrap = "anywhere"; } });
+  const g = parseFloat(getComputedStyle(t).columnGap) || 30, st = {y:'stroke="#ffd03a" stroke-width="4"', d:'stroke="#ffd03a" stroke-width="3" stroke-dasharray="7 5"', p:'stroke="#7fb79d" stroke-width="3"'}, rank = {p:0, d:1, y:2};
+  const out = (t.dataset.w || "").split(" ").map(x => x.split(".")).sort((a, b) => rank[a[2]] - rank[b[2]]).map(([a, b, k]) => { const A = at(a), Z = at(b); if(!A || !Z) return ""; if(Math.abs(A.m - Z.m) < 7) A.m = Z.m; const rev = A.l > Z.l, x0 = rev ? A.l : A.r, x1 = rev ? Z.r : Z.l, x = x0 + (rev ? -g : g) / 2; return `<path d="M${x0} ${A.m}H${x}V${Z.m}H${x1}" fill="none" ${st[k]} stroke-linejoin="miter"/>`; });
   let v = t.querySelector(":scope>svg"); if(!v){ v = document.createElementNS("http://www.w3.org/2000/svg", "svg"); v.setAttribute("aria-hidden", "true"); t.prepend(v); }
   v.innerHTML = out.join("");
 }
+/* ---------------- the whole bracket on one screen ---------------- */
+let FULL = null, fullFrom = null, fullHist = false;
+const fullEl = (() => { const d = document.createElement("div"); d.className = "full"; d.id = "full"; d.hidden = true; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Full bracket");
+  d.innerHTML = `<div class="fbox"><div class="fpg"><div class="fh"><button type="button" data-fk="c">Championship</button><button type="button" data-fk="k">Consolation</button><button type="button" class="fx" id="fullX">Close</button></div><div class="fs"><div class="fz"></div></div></div></div>`; document.body.append(d); return d; })();
+function drawFull(){
+  const S = R && R.seed; if(!S || !FULL) return;
+  fullEl.querySelectorAll("[data-fk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fk === FULL));
+  const z = fullEl.querySelector(".fz"), f = fullEl.querySelector(".fpg"), bx = fullEl.firstElementChild, s = fullEl.querySelector(".fs");
+  z.innerHTML = bracketHtml(S, mine(), FULL, true);
+  const w = bx.clientWidth, h = bx.clientHeight, up = h > w, W = up ? h : w, H = up ? w : h;   // an upright phone gets the sheet turned sideways
+  f.style.width = W + "px"; f.style.height = H + "px"; f.style.transform = up ? `translateX(${w}px) rotate(90deg)` : "";
+  // Scale the sheet to fill the screen, but stop shrinking while the text is still easy to read; past that the sheet scrolls
+  const aw = s.clientWidth, ah = s.clientHeight; let k = 1.35;
+  for(;;){ z.style.width = aw / k + "px"; if(z.offsetHeight * k <= ah || k <= .85) break; k = Math.max(.85, k * .965); }
+  z.style.transform = `translateY(${Math.max(0, (ah - z.offsetHeight * k) / 2)}px) scale(${k})`; z.dataset.k = k.toFixed(3);
+  z.querySelectorAll(".bt").forEach(wires);
+}
+function openFull(k, from){ FULL = k; fullFrom = from; fullEl.hidden = false; document.documentElement.style.overflow = "hidden"; try{ history.pushState({kcFull:1}, ""); fullHist = true; }catch(e){ fullHist = false; } drawFull(); $("fullX").focus({preventScroll:true}); }
+function shutFull(){ if(!FULL) return; FULL = null; fullEl.hidden = true; document.documentElement.style.overflow = ""; if(fullFrom && fullFrom.isConnected) fullFrom.focus({preventScroll:true}); }
+function closeFull(then){ if(!FULL){ if(then) then(); return; } const back = fullHist; fullHist = false; shutFull(); if(!back){ if(then) then(); return; } if(then) addEventListener("popstate", () => setTimeout(then, 60), {once:true}); try{ history.back(); }catch(e){} }
+addEventListener("popstate", () => { fullHist = false; shutFull(); });   // the phone's Back button closes the sheet, not the app
+addEventListener("resize", () => { if(FULL) drawFull(); });
+addEventListener("keydown", e => { if(e.key === "Escape") closeFull(); });
+document.addEventListener("click", e => { const o = e.target.closest("[data-full]"), k = e.target.closest("[data-fk]"); if(o) openFull(o.dataset.full, o); else if(k){ FULL = k.dataset.fk; drawFull(); } else if(e.target.id === "fullX") closeFull(); });
 document.addEventListener("click", e => { const b = e.target.closest("#bkSeg button"); if(!b) return; LS.set("bk", b.dataset.bk);
-  document.querySelectorAll("#bkSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll("#brks .brk").forEach(x => x.classList.toggle("off", x.dataset.bk !== b.dataset.bk)); });
+  document.querySelectorAll("#bkSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll("#brks .brk").forEach(x => x.classList.toggle("off", x.dataset.bk !== b.dataset.bk));
+  const x = document.querySelector(`#brks .brk[data-bk="${b.dataset.bk}"] .sc-x`); if(x && R && R.seed) placeRound(x, b.dataset.bk, R.seed); });
 // A flag jumps to its explanation without changing the address (the address picks the tab)
 document.addEventListener("click", e => { const a = e.target.closest("[data-rule]"); if(!a) return; e.preventDefault(); const t = $("rule-" + a.dataset.rule); if(!t) return;
-  document.querySelectorAll(".ds.hit").forEach(x => x.classList.remove("hit")); t.classList.add("hit"); t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"}); });
+  document.querySelectorAll(".ds.hit").forEach(x => x.classList.remove("hit")); t.classList.add("hit"); closeFull(() => t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"center"})); });
 
 /* ---------------- waivers on the same three weeks. v1.2.4: F.1.i, F.2.b and B.3.h all lock on the Tuesday after Week 17 ---------------- */
 function renderWaivers(S){
@@ -1470,7 +1595,7 @@ function renderWaivers(S){
     <div class="wt${nowOn ? " on" : ""}"><div class="hd">${[15, 16, 17].map((w, i) => `<div>Week ${w}${sun ? `<small>Sun, ${esc(MD(sun[i]))}</small>` : ""}</div>`).join("")}</div>
     <div class="rows"><div class="rw"><i style="width:100%"><span>${shut ? "Were open" : "Open"}</span><b>${sun ? "locks " + esc(wd(lock)) : "locks the Tuesday after Week 17"}</b></i></div>${nowOn ? `<div class="nw" style="left:${x(Math.min(20.4, Math.max(1.1, now)))}"><b>Now</b></div>` : ""}</div></div>
     <p>${shut ? "<b>Free agency and waivers are locked</b> until the rookie draft is finished (F.2.b)." : left.length ? `<b>Waiver runs left:</b> ${left.map(k => `<span class="nb">${esc(wd(k))}</span>`).join(" · ")}, all at noon ET (B.3.d).` : sun ? "<b>No waiver runs left.</b> Free agency stays open until the lock." : "Waivers run Thursday and Friday at noon ET (B.3.d)."}</p>
-    ${!shut && S.sl && S.sl.locked ? `<p><b>Sleeper has free agent moves locked right now.</b> The book keeps them open, so turn the lock off in Sleeper (A.1.g).</p>` : ""}`;
+    ${!shut && S.sl && S.sl.locked ? `<p><b>Sleeper has free agent moves locked right now.</b> The book keeps them open, so turn the lock off in Sleeper.</p>` : ""}`;
 }
 
 /* ---------------- the list behind the flags ---------------- */
@@ -1478,26 +1603,50 @@ function renderRules(S){
   const sl = S.sl || {ghost:{}}, K = S.cons || {}, N = n => `(${n}) ${esc(sName(S, n))}`, li = a => esc(a.join("; "));
   if(!S.bracket || !S.seeds || S.seeds.length < 12){ $("dis").innerHTML = ""; $("disLead").textContent = ""; return; }
   const card = (n, ask, title, tag, cls, rows, todo) => `<div class="ds" id="rule-${n}"><div class="t"><span class="fl${ask ? " ask" : ""}">${n}</span><b>${title}</b><span class="tag ${cls}">${tag}</span></div><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl><div class="do">${todo}</div></div>`;
-  // Where the 1.09 game stands against Sleeper's one-week version
+  // Did Sleeper's one-week 5th-place game name a different winner than the two-week total?
   const race = g => {
-    if(!g || !g.ta) return ""; const i = (sl.fiveWk || 16) - 16, [x, y] = g.wk[i] || [], one = x == null || y == null || !(i ? g.fin : g.half) ? 0 : x > y ? g.a : y > x ? g.b : Math.min(g.a, g.b);
-    if(g.win) return one && one !== g.win ? ` <b>It changed the result:</b> Sleeper's one-week game went to ${N(one)}, but ${N(g.win)} won the two-week total and picks 1.09.` : ` ${N(g.win)} won both ways and picks 1.09.`;
-    if(one) return ` ${N(one)} is ahead by ${Math.abs(x - y).toFixed(2)} after Week 16. Sleeper calls that a win; the book's game runs through Week 17.`;
+    if(!g || !g.ta || g.hold) return ""; const i = (sl.fiveWk || 16) - 16, [x, y] = g.wk[i] || [], one = !x || !y || !(i ? g.fin : g.half) ? 0 : x > y ? g.a : y > x ? g.b : 0;
+    if(g.win && !g.tie) return one && one !== g.win ? ` <b>It changed the result:</b> Sleeper gave its one-week game to ${N(one)}, but ${N(g.win)} won the two-week total and picks 1.09.` : ` ${N(g.win)} won it and picks 1.09.`;
+    if(one) return ` Sleeper shows ${N(one)} as the winner after Week 16. That isn't the result: Week 17 still counts.`;
     return "";
   };
   const p9 = S.bracket.champ[6], tb = S.bracket.cons[5], out = [];
-  out.push(card(1, false, "Rookie pick 1.09 game", "Use the two-week total", "no", [["Book", "Two weeks, 16 and 17. The Week 15 losers play and the winner picks 9th (D.2.g). B.2.d says the same; its \"5 vs 6\" means 5th and 6th place, not the 5 and 6 seeds."], ["Sleeper", sl.fiveWk ? `One week: its 5th-place game is Week ${sl.fiveWk} only.` : "One week: a 5th-place game."]], `Add up both weeks here and ignore Sleeper's winner.${race(p9)}`));
-  out.push(card(2, false, "Toilet Bowl", "Use the two-week total", "no", [["Book", "Two weeks, 16 and 17, total points between the two Week 15 consolation losers (D.3.b.i)."], ["Sleeper", "One-week place games."]], `Add up both weeks here.${tb && tb.win ? ` ${N(tb.lose)} lost it and plans the rookie draft.` : ""}`));
+  out.push(card(1, false, "Rookie pick 1.09 game", "This app decides", "", [["Book", "The two Week 15 losers play over Weeks 16 and 17, and the winner picks 9th (D.2.g, B.2.d)."], ["Sleeper", sl.fiveWk ? `Can't run a two-week game. Its 5th-place game is Week ${sl.fiveWk} only.` : "Can't run a two-week game. Its 5th-place game is one week."]], `The two-week total here decides picks 1.09 and 1.10 and the FAAB that goes with them.${race(p9)}`));
+  out.push(card(2, false, "Toilet Bowl", "This app decides", "", [["Book", "The two Week 15 consolation losers play over Weeks 16 and 17, total points (D.3.b.i)."], ["Sleeper", "Can't run it. It gives those teams one-week place games, often against other teams."]], `The two-week total here decides who plans the rookie draft.${tb && tb.win ? ` ${N(tb.lose)} ${tb.off ? "lost it." : "trails, pending Wednesday's corrections."}` : ""}`));
   const ex = Object.keys(sl.ghost);
-  out.push(card(3, false, "Seeds 13 and 14", ex.length || K.extra && K.extra.length ? "Extra games don't count" : "Gap in the book", ex.length || K.extra && K.extra.length ? "no" : "ask", [["Book", "Consolation is for \"the remaining 6 teams\", seeds 7-12, with byes for 7 and 8 (D.3.a). That was written for 12 teams; the league has 14 (A.1.e)."], ["Sleeper", K.known ? (K.extra.length ? `Has games the book doesn't: ${li(K.extra)}.` : "No extra games.") + (K.missing.length ? ` Missing: ${li(K.missing)}.` : "") : "No consolation bracket loaded yet."]], ex.length ? `${N(7)} and ${N(8)} keep their byes whatever those scores say.` : "Seeds 13 and 14 sit out unless the league votes a change for next season (A.2.f)."));
+  out.push(card(3, false, "Seeds 13 and 14", ex.length || K.extra && K.extra.length ? "Sleeper's games don't count" : "Gap in the book", ex.length || K.extra && K.extra.length ? "" : "ask", [["Book", "Consolation is for \"the remaining 6 teams\", seeds 7-12, with byes for 7 and 8 (D.3.a). That was written for 12 teams; the league has 14 (A.1.e)."], ["Sleeper", K.known ? (K.extra.length ? `Has games the book doesn't: ${li(K.extra)}.` : "No extra games.") + (K.missing.length ? ` Missing: ${li(K.missing)}.` : "") : "No consolation bracket loaded yet."]], ex.length ? `${N(7)} and ${N(8)} keep their byes whatever those scores say.` : "Seeds 13 and 14 sit out unless the league votes a change for next season (A.2.f)."));
   const kd = sl.cons16 === "diff", kr = BOOK.consRuled, kLow = BOOK.reseedCons === "sleeper";
-  if(!kr || kd) out.push(card(4, !kd, "Consolation reseeding", kd ? "Fix Sleeper" : "Needs a ruling", kd ? "no" : "ask", [["D.2.d", "Championship: the 1 seed plays the lowest seed left, the 2 seed the highest. A lower seed is a worse rank."], ["D.3.a.iv", "Consolation: the 7 seed plays the \"highest remaining\", the 8 seed the \"lowest\". That's the wording D.2.d had before v1.2.4, so it now reads backwards."]], (kLow ? "Drawn like D.2.d: the 7 seed plays the lowest seed left. " : "Drawn as D.3.a.iv reads: the 7 seed plays the highest seed left. ") + (kd ? "Sleeper's Week 16 pairings don't match." : "The commissioner needs to confirm it before Week 16 starts.")));
-  if(S.mismatch) out.push(card(5, false, "Week 15 championship pairings", "Fix Sleeper", "no", [["Book", `${N(4)} vs ${N(5)}, ${N(3)} vs ${N(6)}. Byes for ${N(1)} and ${N(2)} (D.2.b-c, H.3).`], ["Sleeper", `${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join("; "))}. Byes for ${esc(S.sleeper.byes.join(" and "))}.`]], "Sleeper breaks ties on points scored; the book goes head-to-head first."));
-  if(sl.champ16 === "diff") out.push(card(6, false, "Week 16 championship pairings", "Fix Sleeper", "no", [["Book", "The 1 seed plays the lowest seed left, the 2 seed the highest (D.2.d)."], ["Sleeper", "Has different Week 16 semifinals."]], `Should be ${N(S.bracket.champ[2].a)} vs ${N(S.bracket.champ[2].b)} and ${N(S.bracket.champ[3].a)} vs ${N(S.bracket.champ[3].b)}.`));
+  const [q1, q2, h1, h2] = S.bracket.cons, alt = q1.win && q2.win && h1.ta ? `As drawn: ${N(7)} vs ${N(h1.a === 7 ? h1.b : h1.a)} and ${N(8)} vs ${N(h2.a === 8 ? h2.b : h2.a)}. The other reading swaps those opponents. ` : "";
+  if(!kr || kd) out.push(card(4, !kr, "Consolation reseeding", kr ? "This app decides" : "Needs a ruling", kr ? "" : "ask", [["D.2.d", "Championship: the 1 seed plays the lowest seed left, the 2 seed the highest. A lower seed is a worse rank."], ["D.3.a.iv", "Consolation: the 7 seed plays the \"highest remaining\", the 8 seed the \"lowest\". That's the wording D.2.d had before v1.2.4, so it now reads backwards."]], (kLow ? "Drawn like D.2.d: the 7 seed plays the lowest seed left. " : "Drawn as D.3.a.iv reads: the 7 seed plays the highest seed left. ") + alt + (kd ? "Sleeper's Week 16 pairings are different. " : "") + (kr ? "" : S.week < 16 ? "The commissioner needs to confirm it before Week 16 starts." : "The commissioner still needs to confirm it.")));
+  if(S.mismatch) out.push(card(5, false, "Week 15 championship pairings", "This app decides", "", [["Book", `${N(4)} vs ${N(5)}, ${N(3)} vs ${N(6)}. Byes for ${N(1)} and ${N(2)} (D.2.b-c, H.3).`], ["Sleeper", `${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join("; "))}. Byes for ${esc(S.sleeper.byes.join(" and "))}.`]], "Sleeper breaks ties on points scored; the book goes head-to-head first."));
+  if(sl.champ16 === "diff") out.push(card(6, false, "Week 16 championship pairings", "This app decides", "", [["Book", "The 1 seed plays the lowest seed left, the 2 seed the highest (D.2.d)."], ["Sleeper", "Has different Week 16 semifinals."]], `The official games: ${N(S.bracket.champ[2].a)} vs ${N(S.bracket.champ[2].b)} and ${N(S.bracket.champ[3].a)} vs ${N(S.bracket.champ[3].b)}.`));
   const hit = document.querySelector(".ds.hit"), hid = hit && hit.id;
   $("dis").innerHTML = out.join(""); if(hid && $(hid)) $(hid).classList.add("hit");
-  $("disLead").innerHTML = "<b>Post these to the league board.</b> Sleeper's settings stand until corrected (A.1.g), so the book's version needs to be on record before each game starts.";
+  $("disLead").innerHTML = "<b>This app is the official record of the playoffs</b> (commissioner, Dec 21, 2026). Its bracket, seeds, picks and FAAB replace Sleeper's wherever they differ. Sleeper supplies each week's points and nothing else.";
 }
+// The official bracket as plain text for the league chat
+function officialText(S){
+  const P = S.bracket; if(!P || S.week < 15) return "";
+  const [c1, c2, s1, s2, ch, th, p9] = P.champ, [k1, k2, h1, h2, kb, tb] = P.cons, w = Math.min(17, S.week), n = x => sName(S, x), f = v => (v || 0).toFixed(2), T = (g, x) => x === g.a ? f(g.pa) : f(g.pb);
+  const line = (t, g, idle) => { if(!g.ta) return idle ? `${t}: ${idle}` : ""; const two = g.w === "16+17", part = i => two && g.wk[1][i] ? ` (${f(g.wk[0][i])} + ${f(g.wk[1][i])})` : "";
+    if(!begun(g)) return `${t}: ${g.ta} vs ${g.tb}`; if(g.hold) return `${t}: ${g.ta} vs ${g.tb}, on hold. ${g.hold}.`;
+    const x = `${t}: ${g.ta} ${f(g.pa)}${part(0)}, ${g.tb} ${f(g.pb)}${part(1)}`; return g.tie ? x + ". Tied." : g.win ? `${x}. ${n(g.win)} ${g.off ? "wins" : "ahead"}.` : x; };
+  const kn = BOOK.consRuled ? "" : " (pairings waiting on a ruling, D.3.a.iv)", RK = BOOK.reseedCons === "sleeper";
+  const by = {
+    15:() => [line("4 v 5", c1), line("3 v 6", c2), line(`Consolation ${k1.a} v ${k1.b}`, k1), line(`Consolation ${k2.a} v ${k2.b}`, k2), `Byes: ${[1, 2, 7, 8].map(n).join(", ")}`, S.seeds.length > 12 ? `Not playing: ${S.seeds.slice(12).map(x => x.name).join(", ")}` : ""],
+    16:() => [line("Semifinal", s1, `${n(1)} vs the lowest seed left`), line("Semifinal", s2, `${n(2)} vs the highest seed left`), line("1.09 game, week 1 of 2", p9, "the two Week 15 losers"), line("Consolation semifinal", h1, `${n(7)} vs the ${RK ? "lowest" : "highest"} seed left`) + kn, line("Consolation semifinal", h2, `${n(8)} vs the ${RK ? "highest" : "lowest"} seed left`) + kn, line("Toilet Bowl, week 1 of 2", tb, "the two Week 15 consolation losers")],
+    17:() => [line("Championship", ch, "semifinal winners"), line("3rd place", th, "semifinal losers"), line("1.09 game, two-week total", p9, "the two Week 15 losers"), line("Consolation Bowl", kb, "consolation semifinal winners"), line("Toilet Bowl, two-week total", tb, "the two Week 15 consolation losers")]};
+  const state = k => k < w ? "" : S.over || S.week > 17 ? (S.wkOff ? " (final)" : ` (unofficial until ${S.wed ? dayOf(S.wed) : "Wednesday"})`) : begun(k === 15 ? c1 : k === 16 ? s1 : ch) ? " (live)" : S.prevOff === false ? ` (matchups unofficial until ${S.prevWed ? dayOf(S.prevWed) : "Wednesday"})` : "";
+  const out = ["THE LAST CALL: OFFICIAL PLAYOFF BRACKET", "", `WEEK ${w}${state(w)}`, ...by[w]()];
+  if(w < 17) out.push("", `WEEK ${w + 1}${(w === 15 ? s1 : ch).ta && !S.wkOff ? " (if the scores hold)" : ""}`, ...by[w + 1]());
+  if(w === 17 && ch.win){ const g = (a, b) => a && a.win ? b(a) : ""; out.push("", `RESULTS${S.wkOff ? "" : " (unofficial)"}`, `Champion: ${n(ch.win)}`, `Runner-up: ${n(ch.lose)}`, g(th, x => `3rd: ${n(x.win)}. 4th: ${n(x.lose)}`), g(p9, x => `Rookie pick 1.09: ${n(x.win)}. Pick 1.10: ${n(x.lose)}`), g(kb, x => `Consolation Bowl: ${n(x.win)}, who runs the last-place renaming`), g(tb, x => `Toilet Bowl loser: ${n(x.lose)}, who plans the rookie draft`)); }
+  const gh = Object.entries((S.sl || {}).ghost || {}); 
+  out.push("", `Sleeper can't run two-week games, so the 1.09 game and Toilet Bowl totals here are the official ones (D.2.g, D.3.b).${gh.length && w === 15 ? ` Ignore Sleeper's ${gh.map(([a, b]) => n(+a) + " vs " + n(+b)).join(" and ")}: those games don't count (D.3.a).` : ""}`, "https://cpohlmango.github.io/kickoff-check/#seeding");
+  return out.filter((x, i) => x !== "" || out[i - 1] !== "").join("\n");
+}
+document.addEventListener("click", async e => { if(e.target.id !== "postB") return; const b = e.target, t = $("postT"); let ok = false;
+  try{ await navigator.clipboard.writeText(t.textContent); ok = true; }catch(x){ const g = getSelection(), q = document.createRange(); q.selectNodeContents(t); g.removeAllRanges(); g.addRange(q); try{ ok = document.execCommand("copy"); }catch(y){} }
+  b.textContent = ok ? "Copied" : "Selected: now copy it"; setTimeout(() => b.textContent = "Copy for the league chat", 2500); });
 // One line per team: the game it's in now or next
 function pathOf(S, seed){
   if(!S.bracket) return "";
@@ -1507,24 +1656,26 @@ function pathOf(S, seed){
   const what = g === P.champ[4] ? "Championship" : g === P.champ[5] ? "3rd-place game" : g === P.champ[6] ? "1.09 game" : g === P.cons[4] ? "Consolation Bowl" : g === P.cons[5] ? "Toilet Bowl" : g.w === "16" ? "Week 16 semifinal" : "Week 15";
   if((seed <= 2 || seed === 7 || seed === 8) && all.length === 1 && !begun(g)) return `Bye, then ${what} vs ${sName(S, o)}`;
   const sc = begun(g) && my != null && his != null ? ` ${my.toFixed(1)}\u00a0to\u00a0${his.toFixed(1)}` : "";
-  return g.win ? `${g.win === seed ? "Won" : "Lost"} ${what} vs ${sName(S, o)}${sc}` : sc ? `${what}: ${my > his ? "up" : my < his ? "down" : "tied"}${sc} vs ${sName(S, o)}` : `${what} vs ${sName(S, o)}`;
+  if(g.hold) return `${what} vs ${sName(S, o)}: on hold`;
+  return g.win && !g.off ? `${g.win === seed ? "Ahead" : "Behind"} in ${what} vs ${sName(S, o)}${sc}, unofficial` : g.win ? `${g.win === seed ? "Won" : "Lost"} ${what} vs ${sName(S, o)}${sc}` : sc ? `${what}: ${my > his ? "up" : my < his ? "down" : "tied"}${sc} vs ${sName(S, o)}` : `${what} vs ${sName(S, o)}`;
 }
+const ORD = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 function renderSeed(){
   const S = R && R.seed; if(!S){ $("sVerdict").textContent = "Needs a refresh"; return; }
-  const my = mine(), diffs = S.sleeper && !S.mismatch ? 0 : S.seeds.filter(x => x.seed <= 8 && x.sl !== x.seed).length, K = S.cons || {};
+  const my = mine();
   const v = $("sVerdict");
-  if(!S.mismatch && K.bad){ v.className = "sv bad"; v.textContent = "Sleeper's consolation is wrong"; }
-  else if(S.mismatch){ v.className = "sv bad"; v.textContent = "Sleeper's bracket is wrong"; }
-  else if(diffs){ v.className = "sv bad"; v.textContent = diffs + " seed" + (diffs > 1 ? "s" : "") + " differ from Sleeper"; }
-  else { v.className = "sv good"; v.textContent = "Sleeper matches the book"; }
-  $("sWhen").innerHTML = S.final ? `<b>Final seeds</b> · Week 14 scores become official the Wednesday after (D.1.c)` : S.live ? `<b>If the season ended now</b> · counting Week ${S.live} live scores` : `<b>Through Week ${S.weeks}</b> of 14`;
-  $("finT").innerHTML = `<thead><tr><th>Finish</th><th>Team</th><th class="num">FAAB</th></tr></thead><tbody>` + (S.byFinish || []).map(f => `<tr class="${f.rid ? "" : "tbd"}${f.rid && f.rid === my ? "mine" : ""}"><td><b>${esc(f.fin)}</b><small>Rookie pick ${f.pick}</small></td><td>${f.rid ? esc(f.name) : `<small>${esc(f.open)}</small>`}</td><td class="num big">${f.alloc}$$</td></tr>`).join("") + "</tbody>";
-  $("finSub").textContent = `What each finish adds for ${S.next}, by rookie draft position (C.e.iii). Up to 50$$ of unspent FAAB rolls over on top; team totals are on the Draft tab.${S.final ? "" : " Max Points For spots can still move until Week 14 is final."}`;
+  const wd = S.wed ? dayOf(S.wed) : "Wednesday";
+  v.className = "sv good"; v.textContent = S.final ? "Official bracket" : "If it ended now";
+  $("sWhen").innerHTML = !S.final ? (S.live ? `<b>If the season ended now</b> · counting Week ${S.live} live scores` : `<b>Through Week ${S.weeks}</b> of 14`) : S.week < 15 ? `<b>Final seeds</b> · Week 14 scores become official the Wednesday after (D.1.c)`
+    : S.week > 17 || (S.over && S.wkOff) ? `<b>Week ${Math.min(17, S.week)} is final.</b> Follow this, not Sleeper` : S.over ? `<b>Week ${S.week} is unofficial until ${esc(wd)}</b>, when stat corrections are in (D.1.c)` : S.prevOff === false ? `<b>Week ${S.week - 1} is unofficial until ${esc(S.prevWed ? dayOf(S.prevWed) : "Wednesday")}</b> (D.1.c), so matchups can still change` : `<b>Week ${S.week}.</b> Results are official ${esc(wd)} (D.1.c). Follow this, not Sleeper`;
+  $("finT").innerHTML = `<thead><tr><th>Finish</th><th>Team</th><th class="num">FAAB</th></tr></thead><tbody>` + (S.byFinish || []).map(f => `<tr class="${f.rid ? "" : "tbd"}${f.rid && f.rid === my ? "mine" : ""}"><td><b>${esc(f.fin)}</b><small>Rookie pick ${f.pick}</small></td><td>${f.rid ? esc(f.name) + (f.un ? "<small>Unofficial until Wednesday</small>" : "") : `<small>${esc(f.open)}</small>`}</td><td class="num big">${f.alloc}$$</td></tr>`).join("") + "</tbody>";
+  $("finSub").textContent = `Rookie picks for ${S.next} (B.2.d) and the FAAB each finish adds (C.e.iii), from the official results here.${S.pfLock ? " Max Points For is locked at the end of Week 14." : ""} Up to 50$$ of unspent FAAB rolls over on top; team totals are on the Draft tab.${S.final ? "" : " Max Points For spots can still move until Week 14 is final."}`;
   const openS = new Set([...document.querySelectorAll("details.sr[open]")].map(d => d.dataset.rid)), first = !document.querySelector("details.sr");
-  const row = x => `<details class="sr${x.rid === my ? " me" : ""}" data-rid="${x.rid}"${openS.has(String(x.rid)) || (first && x.rid === my) ? " open" : ""}><summary><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.rid === my ? " · yours" : ""}<small>${esc(pathOf(S, x.seed))}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.sl !== x.seed ? `<span class="sl">Sleeper: ${x.sl}</span>` : x.pf.toFixed(1) + " pts"}</span></summary><div class="stk"><span>${esc(x.why ? "Tiebreak: " + x.why : "No tie to break")}. ${x.pf.toFixed(2)} points scored.</span>${(x.stakes || []).map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div></details>`;
+  const row = x => `<details class="sr${x.rid === my ? " me" : ""}" data-rid="${x.rid}"${openS.has(String(x.rid)) || (first && x.rid === my) ? " open" : ""}><summary><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.rid === my ? " · yours" : ""}<small>${esc(pathOf(S, x.seed))}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts</span></summary><div class="stk"><span>${esc(x.why ? "Tiebreak: " + x.why : "No tie to break")}. ${x.pf.toFixed(2)} points scored.${x.sl !== x.seed ? ` Sleeper's standings page has this team ${ORD(x.sl)}, because it breaks ties on points scored.` : ""}</span>${(x.stakes || []).map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div></details>`;
   $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6, 12).map(row).join("") + (S.seeds.length > 12 ? `<div class="grp">No bracket games in the book (D.3.a)</div>` + S.seeds.slice(12).map(row).join("") : "");
   $("sTies").innerHTML = S.ties.length ? S.ties.map(t => `<div class="tie"><b>${esc(t.rec)} tie</b><ol>${t.lines.map(l => `<li>Seed ${l.seed}: <b>${esc(S.seeds[l.seed - 1].name)}</b>, ${esc(l.why)}</li>`).join("")}</ol></div>`).join("") : `<div class="tie">No ties to break.</div>`;
   renderBracket(S, my); renderWaivers(S); renderRules(S);
+  const ot = officialText(S); $("postS").hidden = !ot; if($("postT").textContent !== ot) $("postT").textContent = ot;
 }
 function tick(){
   if(!R) return;
@@ -1594,7 +1745,7 @@ setInterval(tick, 1000);
 
 // Pull down from the top to refresh (the installed app has no browser pull-to-refresh).
 { let y0 = null, d = 0; const ind = $("pull");
-  addEventListener("touchstart", e => { y0 = scrollY <= 0 ? e.touches[0].clientY : null; d = 0; }, {passive:true});
+  addEventListener("touchstart", e => { y0 = scrollY <= 0 && !FULL ? e.touches[0].clientY : null; d = 0; }, {passive:true});
   addEventListener("touchmove", e => { if(y0 == null) return; d = Math.max(0, e.touches[0].clientY - y0); ind.style.transform = `translate(-50%, ${Math.min(d, 110) - 80}px) rotate(${d * 3}deg)`; }, {passive:true});
   addEventListener("touchend", () => { if(y0 != null && d > 80) refresh("pull"); y0 = null; d = 0; ind.style.transform = ""; });
 }
