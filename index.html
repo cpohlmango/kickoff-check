@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd03a">
 <title>Kickoff Check</title>
-<meta name="kc-version" content="2026.12.21-8">
+<meta name="kc-version" content="2026.12.30-1">
 <meta name="claude:search" content="Kickoff Check, a phone-first fantasy football app for a Sleeper dynasty league. It counts down to the next NFL kickoff and lists every starting lineup that must be fixed before it locks: bye weeks, players ruled out, injured reserve, empty slots and lineups that break the league's rule book. Flat badge look: penalty-flag yellow, bar green and referee stripes, with a big refresh wheel and auto refresh.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico?v=5" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
@@ -126,6 +126,17 @@ button{cursor:pointer}
         <div class="lab">Tanking check · A.2.h</div>
         <div class="sv" id="tVerdict">Checking…</div>
         <div class="when" id="tWhen">Offensive starters 50%+ below the best bench option for their slot.</div>
+      </div>
+      <div class="wheel">
+        <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
+        <small class="autoT">Auto refresh</small>
+      </div>
+    </div>
+    <div class="grid hidden" data-tab="x">
+      <div>
+        <div class="lab">Taxi squads · B.1.e</div>
+        <div class="sv" id="xVerdict">Checking…</div>
+        <div class="when" id="xWhen">Every taxi move, who called it out, and the taxi rules.</div>
       </div>
       <div class="wheel">
         <button type="button" class="rf" aria-label="Refresh now"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></span></button>
@@ -626,6 +637,90 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 </div>
 </div>
 
+<style>
+/* Taxi tab: the move log, call-outs and B.1.e checks. White cards on the bar like every other tab. */
+.xc{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:8px solid var(--bar);--chalk:#14181a;--mute:#4b565a;--faint:#667075;--line:#dde2e0;--flag:#8a5a00;--red:#bf2f1c;--ok:#0f6b4a;--blue:#1d5aa6;--well:#eef2f0;color:var(--chalk)}
+.xc.flag{border-left-color:var(--coral)}.xc.warn{border-left-color:var(--yel)}.xc.none{border-left-color:#b3bdb9}
+.xc .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.xc .top .tm{font-size:16.5px;font-weight:800;line-height:1.2}.xc .top .tm small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.xc .pl{margin-top:6px;font-size:15.5px}.xc .pl b{font-weight:800}.xc .pl span{color:var(--mute);font-size:14px}
+.xc .mv{font-size:14.5px;font-weight:700;margin-top:2px}
+.xc .wn{font-size:13.5px;color:var(--mute);margin-top:4px}
+.xc .q{margin:8px 0 0;padding:6px 10px;border-left:4px solid var(--line);background:var(--well);border-radius:0 8px 8px 0;font-size:14px}
+.xc .q i{font-style:normal;color:var(--mute);display:block;font-size:12.5px;font-weight:650}
+.xc .rl{margin-top:8px;font-size:14px;display:flex;gap:6px;align-items:baseline}.xc .rl .code{flex:none;max-width:none}
+.xc .acts{margin-top:8px}.xc .acts button{border:0;border-radius:8px;background:var(--ink);color:var(--yel);font-weight:750;font-size:13.5px;min-height:38px;padding:6px 12px}
+.ct{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:2px 8px;white-space:nowrap;margin-bottom:2px}
+.ct.called{background:var(--bar);color:#fff}.ct.late{background:var(--yel);color:var(--ink)}.ct.commish{background:#1d5aa6;color:#fff}.ct.none{background:var(--coral);color:#fff}
+.ct.flag{background:var(--coral);color:#fff}.ct.warn{background:var(--yel);color:var(--ink)}.ct.ok{background:#dcefe5;color:#0f6b4a}
+details.xs{background:var(--card);border-radius:12px;padding:2px 14px;margin-bottom:8px;--chalk:#14181a;--mute:#4b565a;--faint:#667075;--line:#dde2e0;--flag:#8a5a00;--red:#bf2f1c;--ok:#0f6b4a;--blue:#1d5aa6;--well:#eef2f0;color:var(--chalk)}
+details.xs summary{min-height:50px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;cursor:pointer}
+details.xs summary small{font-weight:600;color:var(--mute);font-size:13px}
+details.xs summary .n{margin-left:auto;font-size:13px;font-weight:750;color:var(--mute);white-space:nowrap}
+details.xs ul{margin:0 0 10px;padding-left:18px;font-size:14.5px}details.xs li{margin:0 0 5px}
+details.xs li.bad{color:var(--red)}details.xs li.heads{color:#8a5a00}
+details.xs li small,details.xs .xn{display:block;font-size:13px;color:var(--mute)}
+details.xs .xn{margin:0 0 10px}
+.xm{background:var(--card);border-radius:12px;padding:10px 14px;margin-bottom:8px;--chalk:#14181a;--mute:#4b565a;--faint:#667075;--line:#dde2e0;--flag:#8a5a00;--red:#bf2f1c;--ok:#0f6b4a;--blue:#1d5aa6;--well:#eef2f0;color:var(--chalk);border-left:8px solid #b3bdb9}
+.xm.ruling{border-left-color:var(--bar)}.xm.loose{border-left-color:var(--yel)}
+.xm b{font-weight:800}.xm .w2{font-size:12.5px;color:var(--mute);margin-left:6px}.xm p{margin:4px 0 0;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.xform{display:grid;gap:10px;padding:4px 0 12px}.xform label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.xform select,.xform input,.xform textarea{background:#eef2f0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px;color:var(--chalk);font-family:var(--f)}
+.xform textarea{min-height:84px;resize:vertical}
+.xform button{border:0;border-radius:10px;background:var(--bar);color:#fff;font-weight:800;min-height:46px}
+.xvs{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;color:#14181a;font-size:14px}
+.xvs td,.xvs th{padding:8px 10px;border-top:1px solid #dde2e0;text-align:left;vertical-align:top}.xvs th{font-size:12.5px;color:#4b565a;border-top:0}
+</style>
+<div data-tab="x" class="hidden">
+<div class="cols">
+<div>
+<section>
+  <h2 id="xBreakH">Rule breaks and heads-ups</h2>
+  <p class="sub">Each one cites the rule. Copy one to post the ruling on the league message board (A.1.g).</p>
+  <div id="xBreaks"></div>
+</section>
+<section>
+  <h2 id="xLogH">Taxi move log</h2>
+  <p class="sub" id="xLogSub">Newest first, Eastern time. Called out = the team's manager posted the move in league chat and named the player.</p>
+  <div class="seg" id="xFilt" role="group" aria-label="Show"></div>
+  <div id="xLog"></div>
+</section>
+</div>
+<div>
+<section>
+  <h2>Taxi squads now</h2>
+  <p class="sub">5 spots (B.1.a.iv). First three NFL seasons only: 0, 1 or 2 years of experience on Sleeper (B.1.e.iv). Off a team's taxi means he can't go back on it (B.1.e.v); in-season the spot stays empty until taxi reopens (commissioner, 12/27/2026).</p>
+  <div id="xSquads"></div>
+</section>
+<section>
+  <h2>Chat and rulings</h2>
+  <p class="sub" id="xChatSub"></p>
+  <div id="xRulings"></div>
+  <details class="more" id="xTalkBox"><summary id="xTalkH">Other taxi talk</summary><div id="xTalk" style="padding-bottom:8px"></div></details>
+  <details class="more" id="xAddBox"><summary>Add a chat message</summary>
+    <form class="xform" id="xForm" autocomplete="off">
+      <span class="sub" style="margin:0">For a taxi call-out posted after the last chat read. Copy it from Sleeper, pick who posted it and when. Saved on this device and checked like the rest.</span>
+      <label>Posted by <select id="xWho"></select></label>
+      <label>Posted at <input type="datetime-local" id="xAt" required></label>
+      <label>Message <textarea id="xText" required placeholder="e.g. activating Pat Bryant"></textarea></label>
+      <button type="submit">Save message</button><span class="sub" id="xMsg" style="margin:0"></span>
+    </form>
+    <div id="xHand"></div>
+  </details>
+</section>
+<section>
+  <h2>Sleeper's taxi settings vs the book</h2>
+  <p class="sub">The book supersedes Sleeper. Where Sleeper is looser, it allows moves the book doesn't, and only a check like this catches them.</p>
+  <table class="xvs" id="xVs"></table>
+</section>
+<section>
+  <h2>How it works</h2>
+  <div class="guide" id="xHow"></div>
+</section>
+</div>
+</div>
+</div>
+
 <div data-tab="t" class="hidden">
 <div class="cols">
 <div>
@@ -689,19 +784,20 @@ footer label{display:grid;gap:4px;font-weight:650}
 .inst details[open] summary::after{transform:rotate(225deg);margin-top:5px}
 </style>
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;background:var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.tabs button{background:none;border:0;border-radius:10px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;color:#d3d9d6;font-size:13px;font-weight:750}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{background:none;border:0;border-radius:10px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;color:#d3d9d6;font-size:12.5px;font-weight:750;padding:0 2px}
 .tabs button svg{width:24px;height:24px}
 .tabs button[aria-selected=true]{background:var(--yel);color:var(--ink)}
 .tabs button:focus-visible{outline-color:#fff}
 body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:560px;transform:translateX(-50%);border-radius:16px;padding:6px}body{padding-bottom:100px}}
+@media(min-width:1000px){.tabs{left:50%;right:auto;bottom:16px;width:680px;transform:translateX(-50%);border-radius:16px;padding:6px}body{padding-bottom:100px}}
 </style>
 <nav class="tabs" role="tablist" aria-label="App sections">
   <button type="button" role="tab" data-go="k" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Kickoff</button>
   <button type="button" role="tab" data-go="s" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></svg>Seeding</button>
   <button type="button" role="tab" data-go="d" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Draft</button>
   <button type="button" role="tab" data-go="t" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-3"/><path d="M3 9.5h18" stroke-dasharray="2 2.5"/></svg>Tanking</button>
+  <button type="button" role="tab" data-go="x" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4"/><path d="M3 13h18M9.5 3.5h5l.5 3h-6z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>Taxi</button>
 </nav>
 <footer class="w">
   <section class="inst hidden" id="inst">
@@ -711,9 +807,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <details><summary>Other phones, tablets and computers</summary><div id="instO"></div></details>
   </section>
   <p><b>Kickoff Check is an unofficial optimized reference tool.</b> The commissioner makes every ruling.</p>
-  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN. Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
+  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN, taxi call-outs from league chat (read by Claude). Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.21-8 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.30-1 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -778,6 +874,358 @@ const kv = (() => {
   const go = (m, f) => open().then(d => new Promise(res => { try{ const t = d.transaction("kv", m), q = f(t.objectStore("kv")); t.oncomplete = () => res(q && q.result); t.onerror = () => res(null); }catch(e){ res(null); } })).catch(() => null);
   return {get:k => go("readonly", s => s.get(k)), set:(k, v) => go("readwrite", s => s.put(v, k))};
 })();
+
+/*LCTAXI*/
+/* The Last Call - Commissioners Toolbox 4.0: taxi move log and taxi rules (B.1.e).
+   Sleeper's public data has each team's taxi squad as it is now, but no record of taxi moves and no league chat.
+   So the log is pieced together from roster snapshots taken at known times:
+     - Sleeper's own chat cards (a trade-block post or the playoff-bracket card carries the poster's or every
+       team's roster, taxi list included, at the moment it was posted), read from the league chat by Claude;
+     - every time this app loads rosters from Sleeper (any tab), and the taxi lock saved by Roster Watch or the
+       Rule Book tab;
+     - the squads as they are now.
+   Two snapshots of a team that differ give a move and the window it happened in. League chat then shows
+   whether the manager called the move out, and the rule book (B.1.e) and the commissioner's rulings decide
+   whether a rule was broken. Pure functions: no network, no DOM. */
+(function(root){
+  "use strict";
+
+  var DAY = 864e5;
+  var CFG = {
+    maxYx: 2,           // B.1.e.iv: first three NFL seasons = 0, 1 or 2 years of experience on Sleeper
+    slots: 5,           // B.1.a.iv
+    commish: "557384300916969472",
+    firstSeason: "2026",
+    // B.1.e.i: taxi locks before Week 1. The commissioner locked the 2026 squads with his 9/9/2026 8:15 PM ET post
+    // (he first posted the lock on 9/8, then posted it again on 9/9). His 12/27/2026 reading: taxi reopens for
+    // additions the Tuesday after the Super Bowl and locks again before Week 1. Later locks are saved in the app.
+    locks: {"2026": 1788999347441},
+    lockRefs: {"2026": "1403568628753760256"},
+    superBowl: {"2026": "2027-02-14", "2027": "2028-02-13", "2028": "2029-02-11"}
+  };
+  // Tuesday after season S's Super Bowl, 12:00 AM Eastern: taxi reopens and the next season begins (B.3.n)
+  function opensAt(S, sb){
+    var d = (sb && sb[S]) || CFG.superBowl[S];
+    if(!d){ var y = +S + 1, f = new Date(Date.UTC(y, 1, 1)); var first = (7 - f.getUTCDay()) % 7; d = y + "-02-" + String(1 + first + 7).padStart(2, "0"); }
+    var p = d.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2] + 2, 5, 0, 0);
+  }
+  var OFF = /\b(activat(?:e|ed|es|ing)|promot(?:e|ed|es|ing)|call(?:ed|ing|s)? up|elevat(?:e|ed|es|ing)|pull(?:ed|ing|s)?\b[^.?!]{0,30}?\b(?:off|from)\b|(?:off|out of|from) (?:of )?(?:the |my |his |your )?(?:taxi|tx|ts)\b|(?:taxi|tx|ts) to (?:the |my |his )?(?:bench|active|roster|ir|lineup|starting))/i;
+  var ON = /\b(?:mov(?:e|ed|es|ing)|put(?:s|ting)?|plac(?:e|ed|es|ing)|add(?:ed|s|ing)?|stash(?:ed|es|ing)?|demot(?:e|ed|es|ing)|sen(?:d|t|ding))\b[^.?!]{0,40}?\b(?:to|on|onto|in|into|back to|back on) (?:the |my |his |your )?(?:taxi|tx|ts)\b|\btaxi(?:ed|ing)\b/i;
+  var INTENT = /\b(gonna|going to|will|might|probably|should|thinking|plan(?:ning)? to|want(?:s)? to|wanna|may|could)\b/i;
+  var TAXI_WORD = /\b(taxi|tx|ts)\b/i;
+  var SUFFIX = / (?:jr\.?|sr\.?|ii|iii|iv|v)$/i;
+
+  function poss(n){ n = String(n || "this team"); return /s$/i.test(n) ? n + "’" : n + "’s"; }
+  function uniq(a){ var s = {}, o = []; a.forEach(function(x){ if(!s[x]){ s[x] = 1; o.push(x); } }); return o; }
+  function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim(); }
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  // Which season a moment belongs to for taxi: from the day taxi reopens (Tuesday after the previous Super Bowl) to the next.
+  function seasonOf(t, sb){ var S = +CFG.firstSeason; while(t >= opensAt(String(S), sb) && S < 2100) S++; return String(S); }
+  // locked: after that season's lock. open: before it (the offseason window, or the 2026 startup before the first lock).
+  // unknown: no lock time on file for that season yet.
+  function phaseAt(t, locks, sb){
+    var S = seasonOf(t, sb), lock = (locks && locks[S]) || CFG.locks[S], opens = opensAt(S, sb), prevOpens = S === CFG.firstSeason ? null : opensAt(String(+S - 1), sb);
+    if(lock && t >= lock) return {phase:"locked", season:S, lockAt:lock, opensAt:opens};
+    return {phase:lock ? "open" : (prevOpens != null ? "open-nolock" : "open"), season:S, lockAt:lock || null, opensAt:opens, offseason:prevOpens != null};
+  }
+
+  /* who had a player at time t: the startup-draft team, then every completed add/drop/trade up to t */
+  function ownerFn(players, tx){
+    var byP = {};
+    (tx || []).slice().sort(function(a, b){ return a.at - b.at; }).forEach(function(t){
+      Object.keys(t.adds || {}).forEach(function(p){ (byP[p] = byP[p] || []).push({at:t.at, rid:+t.adds[p], type:t.type, id:t.id, leg:t.leg}); });
+      Object.keys(t.drops || {}).forEach(function(p){ if(!(t.adds && t.adds[p] != null)) (byP[p] = byP[p] || []).push({at:t.at, rid:0, from:+t.drops[p], type:t.type, id:t.id, leg:t.leg}); });
+    });
+    return {
+      at:function(pid, t){ var p = players[pid], r = p && p.draft ? +p.draft : 0; (byP[pid] || []).forEach(function(e){ if(e.at <= t) r = e.rid; }); return r; },
+      events:function(pid){ return byP[pid] || []; }
+    };
+  }
+
+  function nameRes(p){
+    var full = norm(p.name), parts = full.replace(SUFFIX, "").split(" "), last = parts.slice(1).join(" ") || parts[0], first = parts[0];
+    return {full:full, last:last, first:first, init:first.charAt(0) + ". " + last,
+      reFull:new RegExp("\\b" + esc(full) + "\\b"), reBase:new RegExp("\\b" + esc(parts.join(" ")) + "\\b"),
+      reLast:last.length >= 3 ? new RegExp("\\b" + esc(last) + "\\b") : null,
+      reInit:new RegExp("\\b" + esc(first.charAt(0)) + "\\.? ?" + esc(last) + "\\b"),
+      reFirst:first.length >= 4 ? new RegExp("\\b" + esc(first) + "\\b") : null};
+  }
+
+  function build(I){
+    var now = I.now || Date.now();
+    var players = I.players || {};           // pid -> {name, pos, team, yx, draft}
+    var teams = I.teams || {};               // rid -> {owner, co:[...], mgr, coMgr:[], team}
+    var users = I.users || {};               // user_id -> display name
+    var locks = I.locks || {};               // season -> lock time saved in the app
+    var sb = I.superBowl || null;
+    var own = ownerFn(players, I.tx);
+    var P = function(pid){ return players[pid] || {name:"Player " + pid, pos:"?", team:"", yx:null}; };
+    var mgrOf = {}; Object.keys(teams).forEach(function(rid){ var t = teams[rid]; [t.owner].concat(t.co || []).forEach(function(u){ if(u) (mgrOf[u] = mgrOf[u] || []).push(+rid); }); });
+    var byName = {}; Object.keys(users).forEach(function(u){ byName[norm(users[u])] = u; });
+
+    /* ---------- 1. snapshots, per team, in time order ---------- */
+    var tl = {};
+    (I.snaps || []).forEach(function(s){
+      if(!s || s.rid == null || !s.t) return;
+      var rid = +s.rid, row = {rid:rid, at:+s.at, src:s.src, ref:s.ref || null, t:uniq(s.t.map(String)).sort(), ir:uniq((s.ir || []).map(String)).sort()};
+      (tl[rid] = tl[rid] || []).push(row);
+    });
+    Object.keys(tl).forEach(function(rid){
+      var seen = {}, a = tl[rid].sort(function(x, y){ return x.at - y.at || (x.src === "a" ? 1 : 0) - (y.src === "a" ? 1 : 0); }).filter(function(s){ var k = s.at + "|" + s.t.join(","); if(seen[k]) return false; seen[k] = 1; return true; });
+      tl[rid] = a;
+    });
+    var everOn = {};   // rid -> set of players ever seen on its taxi
+    Object.keys(tl).forEach(function(rid){ everOn[rid] = {}; tl[rid].forEach(function(s){ s.t.forEach(function(p){ everOn[rid][p] = 1; }); }); });
+
+    /* ---------- 2. moves from snapshot differences ---------- */
+    var moves = [];
+    Object.keys(tl).forEach(function(rid){
+      var a = tl[rid];
+      for(var i = 1; i < a.length; i++){
+        var x = a[i - 1], y = a[i], X = {}, Y = {};
+        x.t.forEach(function(p){ X[p] = 1; }); y.t.forEach(function(p){ Y[p] = 1; });
+        x.t.filter(function(p){ return !Y[p]; }).forEach(function(p){
+          var known = (players[p] && players[p].draft) || own.events(p).length, o = own.at(p, y.at);
+          var dest = y.ir.indexOf(p) >= 0 ? "ir" : known && o !== +rid ? "left" : "active";
+          moves.push({rid:+rid, pid:p, dir:"off", from:x.at, to:y.at, fromSrc:x, toSrc:y, dest:dest, how:"snapshot", msgs:[]});
+        });
+        y.t.filter(function(p){ return !X[p]; }).forEach(function(p){
+          var wasOn = own.at(p, x.at) === +rid;
+          moves.push({rid:+rid, pid:p, dir:"on", from:x.at, to:y.at, fromSrc:x, toSrc:y, origin:wasOn ? (x.ir.indexOf(p) >= 0 ? "ir" : "active") : "new", how:"snapshot", msgs:[]});
+        });
+      }
+    });
+
+    /* ---------- 3. chat: who, which player, which way ---------- */
+    var chat = (I.chat || []).map(function(c){ return {id:c.id, at:+c.at, uid:c.uid, name:c.name, text:String(c.text || ""), reply:c.reply || null, hand:!!c.hand}; }).sort(function(a, b){ return a.at - b.at; });
+    var resCache = {};
+    function res(pid){ return resCache[pid] || (resCache[pid] = nameRes(P(pid))); }
+    function candidates(rid, t){
+      var c = {};
+      Object.keys(everOn[rid] || {}).forEach(function(p){ c[p] = 1; });
+      Object.keys(players).forEach(function(p){ if(own.at(p, t) === +rid) c[p] = 1; });
+      return Object.keys(c);
+    }
+    function findPlayers(text, rid, t){
+      var s = norm(text).replace(/<@[^>]+>|@\w+/g, " "), cands = candidates(rid, t), hits = {};
+      cands.forEach(function(p){ var r = res(p); if(r.reFull.test(s) || r.reBase.test(s)) hits[p] = 3; else if(r.reInit.test(s)) hits[p] = 2; });
+      cands.forEach(function(p){ if(hits[p]) return; var r = res(p); if(r.reLast && r.reLast.test(s)){ var same = cands.filter(function(q){ return res(q).last === r.last; }); if(same.length === 1) hits[p] = 1; } });
+      if(!Object.keys(hits).length && (TAXI_WORD.test(s) || /activat|promot/i.test(s))) cands.forEach(function(p){ if(hits[p]) return; var r = res(p); if(r.reFirst && r.reFirst.test(s)){ var same = cands.filter(function(q){ return res(q).first === r.first; }); if(same.length === 1) hits[p] = 0.5; } });
+      return Object.keys(hits).map(function(p){ return {pid:p, q:hits[p]}; });
+    }
+    function teamsFor(c){
+      var mine = mgrOf[c.uid] || [];
+      if(c.uid !== CFG.commish) return mine;
+      var m = [], re = /@([A-Za-z0-9_.]+)/g, k;
+      while((k = re.exec(c.text))){ var u = byName[norm(k[1])]; if(u && u !== CFG.commish) (mgrOf[u] || []).forEach(function(r){ m.push(r); }); }
+      return m.length ? uniq(m) : mine;
+    }
+    var chatHits = [], used = {};
+    function kindOf(text){
+      var sents = String(text).split(/(?:[.!?]+\s+|\n+)/).map(function(x, i, a){ return x; });
+      var raw = String(text), out = {off:false, on:false, kind:"mention"}, best = 0;
+      // keep the sentence's own ending punctuation to tell questions apart
+      var parts = raw.match(/[^.!?\n]+[.!?]*/g) || [raw];
+      parts.forEach(function(x){
+        var o = OFF.test(x), n = !o && ON.test(x); if(!o && !n) return;
+        var k = /\?/.test(x) ? 1 : INTENT.test(x) ? 2 : 3;   // question < intent < action
+        if(k > best){ best = k; out.off = o; out.on = n; out.kind = k === 3 ? "action" : k === 2 ? "intent" : "question"; }
+      });
+      return out;
+    }
+    chat.forEach(function(c){
+      var k = kindOf(c.text);
+      var rids = teamsFor(c), role = c.uid === CFG.commish && !(mgrOf[c.uid] || []).some(function(r){ return rids.indexOf(r) >= 0; }) ? "commish" : (rids.length ? "manager" : "other");
+      rids.forEach(function(rid){
+        findPlayers(c.text, rid, c.at).forEach(function(f){
+          chatHits.push({msg:c, rid:rid, pid:f.pid, named:f.q >= 3 ? "full" : f.q >= 2 ? "initial" : f.q >= 1 ? "last" : "first", dir:k.off ? "off" : k.on ? "on" : null, kind:k.kind, role:role});
+        });
+      });
+    });
+
+    /* ---------- 4. tie chat to moves; moves that only chat shows ---------- */
+    function key(m){ return m.rid + "|" + m.pid + "|" + m.dir; }
+    var lastSnap = {}; Object.keys(tl).forEach(function(rid){ lastSnap[rid] = tl[rid][tl[rid].length - 1]; });
+    chatHits.forEach(function(h){
+      var near = moves.filter(function(m){ return m.rid === h.rid && m.pid === h.pid && (!h.dir || m.dir === h.dir) && h.msg.at >= m.from - 3 * DAY && h.msg.at <= m.to + 21 * DAY; });
+      if(near.length){ near.forEach(function(m){ m.msgs.push(h); }); used[h.msg.id + h.pid] = 1; }
+    });
+    chatHits.filter(function(h){ return !used[h.msg.id + h.pid] && h.kind === "action" && h.dir; }).forEach(function(h){
+      // a move chat reports that no pair of snapshots brackets: place it between the snapshots around the message
+      var a = tl[h.rid] || [], before = null, after = null;
+      a.forEach(function(s){ if(s.at <= h.msg.at) before = s; else if(!after) after = s; });
+      var dup = moves.filter(function(m){ return key(m) === key(h) && m.how === "chat" && Math.abs(m.from - h.msg.at) < 30 * DAY; })[0];
+      if(dup){ dup.msgs.push(h); return; }
+      var m = {rid:h.rid, pid:h.pid, dir:h.dir, from:before ? before.at : null, to:after ? after.at : null, at:h.msg.at, fromSrc:before, toSrc:after, how:"chat", msgs:[h]};
+      if(h.dir === "off"){
+        var onAfter = after && after.t.indexOf(h.pid) >= 0;
+        m.dest = after && after.ir.indexOf(h.pid) >= 0 ? "ir" : "active";
+        if(onAfter) m.conflict = "Chat says he came off, but the " + (after.src === "a" ? "current squad" : "next snapshot") + " still has him on taxi.";
+      } else {
+        m.origin = "active";
+        if(after && after.t.indexOf(h.pid) < 0) m.conflict = "Chat says he went on taxi, but the next snapshot doesn't have him there.";
+      }
+      moves.push(m);
+    });
+    // chat-only moves that a snapshot move already explains (same team, player, way) fold into it
+    moves = moves.filter(function(m){
+      if(m.how !== "chat") return true;
+      var twin = moves.filter(function(n){ return n.how === "snapshot" && key(n) === key(m) && m.at >= n.from - 3 * DAY && m.at <= n.to + 21 * DAY; })[0];
+      if(twin){ m.msgs.forEach(function(h){ if(twin.msgs.indexOf(h) < 0) twin.msgs.push(h); }); return false; }
+      return true;
+    });
+
+    /* ---------- 5. call-outs and rules for every move ---------- */
+    var offBefore = {};   // rid|pid -> earliest time he came off that team's taxi
+    moves.forEach(function(m){ if(m.dir === "off"){ var k = m.rid + "|" + m.pid, t = m.at || m.from || m.to; if(offBefore[k] == null || t < offBefore[k]) offBefore[k] = t; } });
+    moves.forEach(function(m){
+      var t = m.teams = teams[m.rid] || {};
+      m.msgs.sort(function(a, b){ return a.msg.at - b.msg.at; });
+      var mgr = m.msgs.filter(function(h){ return h.role === "manager" && h.kind === "action"; });
+      var com = m.msgs.filter(function(h){ return h.role === "commish"; });
+      var first = mgr[0], askedAt = com.length ? com[0].msg.at : null;
+      if(first){
+        var late = m.how === "snapshot" && m.to && first.msg.at > m.to + DAY;
+        var after = askedAt != null && askedAt < first.msg.at;
+        m.call = {status:late || after ? "late" : "called", at:first.msg.at, by:first.msg.name, text:first.msg.text, named:first.named, afterAsk:after ? askedAt : null, afterSnap:late ? m.to : null};
+      } else if(com.length){
+        m.call = {status:"commish", at:com[0].msg.at, by:com[0].msg.name, text:com[0].msg.text, named:com[0].named};
+      } else {
+        var said = m.msgs.filter(function(h){ return h.role === "manager"; })[0];
+        m.call = {status:"none", said:said ? {at:said.msg.at, by:said.msg.name, text:said.msg.text, kind:said.kind} : null};
+      }
+      // best time: the manager's own post if it falls in the window, else the window
+      // when the commissioner asked first, the move was already made by then: "on or before" the ask
+      if(m.how === "snapshot" && askedAt != null && askedAt >= m.from && askedAt <= m.to && (!first || askedAt < first.msg.at)) m.by = askedAt;
+      if(!m.at && !m.by){ var inWin = mgr.filter(function(h){ return (!m.from || h.msg.at >= m.from) && (!m.to || h.msg.at <= m.to); })[0]; m.at = inWin ? inWin.msg.at : null; }
+
+      var rules = m.rules = [], p = P(m.pid), lo = m.at || m.from || m.to, hi = m.at || m.by || m.to || m.from;
+      var A = phaseAt(lo || now, locks, sb), B = phaseAt(hi || now, locks, sb);
+      if(m.dir === "on"){
+        if(A.phase === "locked" && B.phase === "locked" && A.season === B.season) rules.push({code:"B.1.e.i", sev:"flag", text:"Added to taxi while it was locked. The " + A.season + " squads locked " + (A.season === CFG.firstSeason ? "with the commissioner's post of " : "on ") + fmtD(A.lockAt) + ", and taxi doesn't reopen to additions until " + fmtD(A.opensAt) + "."});
+        else if(A.phase !== B.phase || A.season !== B.season) rules.push({code:"B.1.e.i", sev:"warn", text:"Added sometime between " + fmtD(lo) + " and " + fmtD(hi) + ", which spans a taxi lock or reopening. Check which side it fell on."});
+        else if(B.phase === "open-nolock") rules.push({code:"B.1.e.i", sev:"warn", text:"No " + B.season + " taxi lock is on file yet, so the app can't tell whether this came before the lock. Save the lock on the Taxi tab when the squads lock before Week 1."});
+        var k = m.rid + "|" + m.pid;
+        if(offBefore[k] != null && offBefore[k] < (hi || now)) rules.push({code:"B.1.e.v", sev:"flag", text:p.name + " came off this taxi squad on " + fmtD(offBefore[k]) + " and is back on it. Once promoted, a player can't be demoted back to that team's taxi."});
+        own.events(m.pid).forEach(function(e){
+          if(e.rid !== m.rid || e.at > (hi || now)) return;
+          if(e.type === "trade") rules.push({code:"B.1.e.vi", sev:"flag", text:p.name + " came to this team in a trade on " + fmtD(e.at) + ". A team that trades for a taxi-eligible player can't put him on its own taxi."});
+          else if((e.type === "waiver" || e.type === "free_agent") && phaseAt(e.at, locks, sb).phase === "locked") rules.push({code:"B.1.e.vii", sev:"flag", text:p.name + " was picked up " + (e.type === "waiver" ? "on waivers" : "in free agency") + " on " + fmtD(e.at) + ". Players picked up in-season can't go on taxi."});
+        });
+        if(p.yx != null && +p.yx > CFG.maxYx) rules.push({code:"B.1.e.iv", sev:"flag", text:p.name + " shows " + p.yx + " years of experience on Sleeper. Taxi allows 2 at most (first three NFL seasons)."});
+        if(!rules.some(function(r){ return r.sev !== "ok"; })) rules.push({code:"B.1.e.i", sev:"ok", text:"Added while taxi was open for the " + B.season + " season" + (B.lockAt ? " (before the " + fmtD(B.lockAt) + " lock)" : "") + "."});
+      } else {
+        if(m.dest === "ir") rules.push({code:"B.1.e.v", sev:"ok", text:"Taxi to IR counts as a promotion. " + p.name + " can't go back on " + poss(t.team) + " taxi."});
+        else if(m.dest === "left") rules.push({code:"B.1.e.vi", sev:"ok", text:p.name + " left the team (dropped or traded). A team that trades for him can't put him on its taxi."});
+        else rules.push({code:"B.1.e.v", sev:"ok", text:"Promoted to the active roster. " + p.name + " can't go back on " + poss(t.team) + " taxi" + (B.phase === "locked" && B.opensAt ? ", and the open spot stays empty until taxi reopens " + fmtD(B.opensAt) + " (commissioner's 12/27/2026 reading)" : "") + "."});
+        if(B.phase !== "locked" && B.offseason) rules.push({code:"B.1.e.iii", sev:"ok", text:"Taken off in the offseason, so he counts as promoted to the active roster and can't go back on that team's taxi."});
+        if(m.conflict) rules.push({code:"B.1.e.v", sev:"warn", text:m.conflict});
+      }
+      m.sev = rules.some(function(r){ return r.sev === "flag"; }) ? "flag" : rules.some(function(r){ return r.sev === "warn"; }) ? "warn" : "ok";
+      delete m.teams;
+    });
+    moves.sort(function(a, b){ return (b.at || b.by || b.to || b.from || 0) - (a.at || a.by || a.to || a.from || 0); });
+
+    /* ---------- 6. the squads now ---------- */
+    var squads = Object.keys(teams).map(function(rid){
+      var t = teams[rid], s = lastSnap[rid] || {t:[], ir:[], at:null}, issues = [];
+      var list = s.t.map(function(pid){
+        var p = P(pid), chk = [];
+        if(p.yx != null && +p.yx > CFG.maxYx) chk.push({code:"B.1.e.iv", sev:"flag", text:p.name + " shows " + p.yx + " years of experience on Sleeper: past the first three NFL seasons, so not taxi eligible."});
+        else if(p.yx != null && +p.yx === CFG.maxYx) chk.push({code:"B.1.e.iv", sev:"warn", text:p.name + " enters his 4th NFL season next year, so he has to come off taxi before next season's Week 1 (commissioner's 12/27/2026 reading)."});
+        var k = rid + "|" + pid;
+        if(offBefore[k] != null && offBefore[k] < (s.at || now)) chk.push({code:"B.1.e.v", sev:"flag", text:p.name + " came off this taxi on " + fmtD(offBefore[k]) + " and is back on it."});
+        own.events(pid).forEach(function(e){
+          if(e.rid !== +rid || e.at > (s.at || now)) return;
+          if(e.type === "trade") chk.push({code:"B.1.e.vi", sev:"flag", text:p.name + " came in a trade (" + fmtD(e.at) + ") and is on taxi."});
+          else if((e.type === "waiver" || e.type === "free_agent") && phaseAt(e.at, locks, sb).phase === "locked") chk.push({code:"B.1.e.vii", sev:"flag", text:p.name + " was picked up in-season (" + fmtD(e.at) + ") and is on taxi."});
+        });
+        return {pid:pid, name:p.name, pos:p.pos, team:p.team, yx:p.yx, checks:chk, sev:chk.some(function(c){ return c.sev === "flag"; }) ? "flag" : chk.length ? "warn" : "ok"};
+      });
+      if(s.t.length > CFG.slots) issues.push({code:"B.1.a.iv", sev:"flag", text:s.t.length + " players on taxi; the limit is " + CFG.slots + "."});
+      var gone = moves.filter(function(m){ return m.rid === +rid && m.dir === "off" && m.dest !== "left"; }).map(function(m){ return {pid:m.pid, name:P(m.pid).name, at:m.at || m.to}; });
+      var snaps = tl[rid] || [], early = snaps.filter(function(x){ return x.src !== "a"; })[0];
+      return {rid:+rid, team:t.team || ("Team " + rid), mgr:t.mgr || "", coMgr:t.coMgr || [], asOf:s.at, list:list, open:Math.max(0, CFG.slots - s.t.length), issues:issues,
+        cantReturn:gone, firstSeen:early ? early.at : null, snapCount:snaps.length,
+        sev:issues.concat.apply(issues, list.map(function(x){ return x.checks; })).some(function(c){ return c.sev === "flag"; }) ? "flag" : list.some(function(x){ return x.sev === "warn"; }) ? "warn" : "ok"};
+    }).sort(function(a, b){ return a.rid - b.rid; });
+
+    /* ---------- 7. chat that isn't a single move: rulings, open notes, questions ---------- */
+    var tied = {}; moves.forEach(function(m){ m.msgs.forEach(function(h){ tied[h.msg.id] = 1; }); });
+    var notes = chat.filter(function(c){ return !tied[c.id]; }).map(function(c){
+      var ruling = c.uid === CFG.commish && /(@all|ruling|interpret|reviewed, documented)/i.test(c.text) && TAXI_WORD.test(c.text.slice(0, 120));
+      var loose = c.uid === CFG.commish && !ruling && TAXI_WORD.test(c.text) && /slip|pulled|moved|activat|promot/i.test(c.text);
+      return {id:c.id, at:c.at, name:c.name, text:c.text, reply:c.reply, hand:c.hand, kind:ruling ? "ruling" : loose ? "loose" : "talk"};
+    });
+
+    /* ---------- 8. Sleeper's taxi settings against the book ---------- */
+    var st = I.settings || {}, vs = [];
+    if(st.taxi_slots != null) vs.push({code:"B.1.a.iv", what:"Taxi spots", book:"5", sleeper:String(st.taxi_slots), ok:+st.taxi_slots === CFG.slots});
+    if(st.taxi_allow_vets != null) vs.push({code:"B.1.e.iv", what:"Veterans allowed on taxi", book:"No (first three NFL seasons only)", sleeper:st.taxi_allow_vets ? "Yes" : "No", ok:!st.taxi_allow_vets, why:"With this on, Sleeper lets a manager put a player past his 3rd season on taxi, so the app has to catch it."});
+    if(st.taxi_deadline != null) vs.push({code:"B.1.e.i", what:"Taxi deadline", book:"Locks before Week 1", sleeper:st.taxi_deadline ? "Open until Week " + st.taxi_deadline : "None", ok:!st.taxi_deadline, why:"Sleeper keeps taxi open to additions after the book's lock, so an addition Sleeper allows can still break B.1.e.i."});
+    if(st.taxi_years != null) vs.push({code:"B.1.e.iv", what:"Taxi years", book:"First 3 NFL seasons", sleeper:"First " + st.taxi_years, ok:+st.taxi_years === 3});
+
+    var flags = moves.filter(function(m){ return m.sev === "flag"; }).length + squads.reduce(function(n, s){ return n + s.issues.filter(function(i){ return i.sev === "flag"; }).length + s.list.filter(function(x){ return x.sev === "flag"; }).length; }, 0);
+    return {
+      at:now, moves:moves, squads:squads, notes:notes, vs:vs, cfg:CFG,
+      counts:{moves:moves.length, called:moves.filter(function(m){ return m.call.status === "called"; }).length, late:moves.filter(function(m){ return m.call.status === "late"; }).length,
+        commish:moves.filter(function(m){ return m.call.status === "commish"; }).length, none:moves.filter(function(m){ return m.call.status === "none"; }).length, flags:flags,
+        snaps:Object.keys(tl).reduce(function(n, r){ return n + tl[r].length; }, 0)},
+      timeline:tl
+    };
+  }
+
+  function fmtD(t){
+    if(t == null) return "?";
+    try{ return new Date(t).toLocaleString("en-US", {timeZone:"America/New_York", month:"numeric", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"}) + " ET"; }
+    catch(e){ return new Date(t).toISOString(); }
+  }
+
+  /* evidence file -> engine input; live Sleeper data and the app's saved snapshots on top */
+  function input(ev, live, saved){
+    ev = ev || {}; live = live || {}; saved = saved || {};
+    var players = {};
+    Object.keys(ev.players || {}).forEach(function(id){ var p = ev.players[id]; players[id] = {name:p[0], pos:p[1], team:p[2], yx:p[3], draft:p[4] || 0}; });
+    if(live.players) Object.keys(live.players).forEach(function(id){
+      var p = live.players[id]; if(!p) return;
+      var o = players[id] || (players[id] = {draft:0});
+      o.name = p.full_name || ((p.first_name || "") + " " + (p.last_name || "")).trim() || o.name; o.pos = p.position || o.pos; o.team = p.team || ""; if(p.years_exp != null) o.yx = p.years_exp;
+    });
+    if(live.draftPicks) live.draftPicks.forEach(function(k){ if(players[k.player_id] && !players[k.player_id].draft) players[k.player_id].draft = k.roster_id; });
+    var teams = {}, users = Object.assign({}, ev.users || {});
+    Object.keys(ev.teams || {}).forEach(function(r){ teams[r] = Object.assign({}, ev.teams[r]); });
+    if(live.users) live.users.forEach(function(u){ users[u.user_id] = u.display_name; });
+    if(live.rosters) live.rosters.forEach(function(r){
+      var u = (live.users || []).filter(function(x){ return x.user_id === r.owner_id; })[0];
+      var t = teams[r.roster_id] || (teams[r.roster_id] = {});
+      t.owner = r.owner_id; t.co = r.co_owners || []; t.coMgr = (r.co_owners || []).map(function(c){ return users[c] || c; });
+      if(u){ t.mgr = u.display_name; t.team = (u.metadata && u.metadata.team_name) || u.display_name; }
+    });
+    var snaps = (ev.snaps || []).map(function(s){ return {rid:s[0], at:s[1], src:s[2], ref:s[3], t:s[4], ir:s[5]}; });
+    (saved.snaps || []).forEach(function(s){ snaps.push({rid:s[0], at:s[1], src:s[2] || "app", ref:s[3] || null, t:s[4], ir:s[5] || []}); });
+    // the evidence file's "now" rows stand in for the current squads until live rosters come in; then they're one more snapshot
+    if(live.rosters){ snaps.forEach(function(s){ if(s.src === "a") s.src = "c"; }); live.rosters.forEach(function(r){ snaps.push({rid:r.roster_id, at:live.at || Date.now(), src:"a", ref:null, t:r.taxi || [], ir:r.reserve || []}); }); }
+    var tx = (ev.tx || []).map(function(t){ return {id:t[0], type:t[1], at:t[2], leg:t[3], adds:t[4], drops:t[5]}; });
+    if(live.transactions){
+      var ids = {}; tx.forEach(function(t){ ids[t.id] = 1; });
+      live.transactions.forEach(function(t){ if(t.status === "complete" && !ids[t.transaction_id]) tx.push({id:t.transaction_id, type:t.type, at:t.status_updated || t.created, leg:t.leg, adds:t.adds, drops:t.drops}); });
+    }
+    var chat = (ev.chat || []).map(function(c){ return {id:c[0], at:c[1], uid:c[2], name:c[3], text:c[4], reply:c[5]}; });
+    (saved.chat || []).forEach(function(c){ chat.push({id:c.id, at:c.at, uid:c.uid, name:c.name, text:c.text, reply:null, hand:true}); });
+    return {players:players, teams:teams, users:users, snaps:snaps, tx:tx, chat:chat, settings:live.settings || ev.settings || {}, locks:saved.locks || {}, superBowl:live.superBowl || null, now:live.at || Date.now()};
+  }
+
+  /* one row per team from a Sleeper /rosters answer, for the app's own snapshot log */
+  function snapRows(rosters, at){ return (rosters || []).map(function(r){ return [r.roster_id, at, "app", null, (r.taxi || []).slice().sort(), (r.reserve || []).slice().sort()]; }); }
+  function changed(prevRows, rows){
+    var last = {}; (prevRows || []).forEach(function(r){ if(!last[r[0]] || r[1] >= last[r[0]][1]) last[r[0]] = r; });
+    return rows.some(function(r){ var p = last[r[0]]; return !p || p[4].join(",") !== r[4].join(",") || (p[5] || []).join(",") !== (r[5] || []).join(","); });
+  }
+
+  root.LCTaxi = {build:build, input:input, snapRows:snapRows, changed:changed, fmt:fmtD, CFG:CFG, phaseAt:phaseAt, opensAt:opensAt, seasonOf:seasonOf, OFF:OFF, ON:ON};
+})(typeof window !== "undefined" ? window : globalThis);
+/*/LCTAXI*/
 
 /* ---------------- reaching Sleeper and ESPN ---------------- */
 let MODE = "starting", desk = null, db = null, isWin = false;
@@ -950,6 +1398,57 @@ function activeFrom(rows, keep){
     if(s.gms_active > 0 || s.gp > 0 || s.off_snp > 0 || s.def_snp > 0 || s.st_snp > 0){ if(!keep || keep.has(x.player_id)) act[x.player_id] = 1; if(x.team) teams[x.team] = 1; } });
   return {act, teams, d};
 }
+/* ---------------- taxi squads (B.1.e) ----------------
+   Sleeper keeps no record of taxi moves and apps can't read league chat. Every refresh compares the rosters with the last ones
+   seen and saves any taxi or IR change on this device (one row per team: taxi, IR, first and last time seen), so frequent
+   refreshes before kickoffs pin moves down closely. League chat and the older snapshots (Sleeper's own chat cards) come from
+   taxi-evidence.json, which Claude reads from the league chat. The rules and the call-out check are LCTaxi, shared with the Toolbox. */
+const TXA = {}; let TXALL = [];
+function taxiLog(TL, rosters, at){
+  let changed = false; TL.snaps = TL.snaps || [];
+  rosters.forEach(r => {
+    const t = (r.taxi || []).slice().sort(), ir = (r.reserve || []).slice().sort();
+    let last = null; TL.snaps.forEach(x => { if(x[0] === r.roster_id && (!last || x[1] >= last[1])) last = x; });
+    if(last && last[4].join(",") === t.join(",") && (last[5] || []).join(",") === ir.join(",")){ if(!last[6] || at > last[6]){ last[6] = at; changed = true; } }
+    else { TL.snaps.push([r.roster_id, at, "app", null, t, ir, at]); changed = true; }
+  });
+  if(TL.snaps.length > 1400) TL.snaps = TL.snaps.slice(-1400);
+  return changed;
+}
+async function taxiEvidence(now){
+  let c = await kv.get("taxiev");
+  if(!c || now - c.at > 3 * 36e5){
+    try{ const r = await fetch("taxi-evidence.json?h=" + Math.floor(now / 36e5), {cache:"no-cache"}); if(r.ok){ const v = await r.json(); if(v && v.snaps){ c = {at:now, v}; kv.set("taxiev", c); } } }catch(e){}
+  }
+  return c ? c.v : {snaps:[], chat:[], players:{}, teams:{}, users:{}};
+}
+async function taxiPull(L, now, lg, users, rosters, PV){
+  const TK = "taxilog:" + L, TL = Object.assign({v:1, snaps:[], chat:[], locks:{}}, (await kv.get(TK)) || {});
+  if(taxiLog(TL, rosters, now)) await kv.set(TK, TL);
+  const EV = await taxiEvidence(now);
+  const players = {}; Object.keys(PV || {}).forEach(id => { const p = PV[id]; players[id] = {full_name:p.n, position:p.p, team:p.t, years_exp:p.y}; });
+  const saved = {snaps:[], chat:TL.chat || [], locks:TL.locks || {}};
+  TL.snaps.forEach(x => { saved.snaps.push([x[0], x[1], "app", null, x[4], x[5] || []]); if(x[6] && x[6] > x[1]) saved.snaps.push([x[0], x[6], "app", null, x[4], x[5] || []]); });
+  const I = LCTaxi.input(EV, {at:now, users, rosters, settings:lg.settings || {}, transactions:TXALL, players}, saved);
+  return taxiSlim(LCTaxi.build(I), I, EV, TL);
+}
+// What the tab shows, small enough to keep with the last check and to relay from the PC.
+function taxiSlim(rep, I, EV, TL){
+  const pl = pid => { const p = I.players[pid] || {}; return {n:p.name || "Player " + pid, p:p.pos || "", t:p.team || "", y:p.yx == null ? null : p.yx}; };
+  const tm = rid => { const t = I.teams[rid] || {}; return {team:t.team || "Team " + rid, mgr:[t.mgr].concat(t.coMgr || []).filter(Boolean).join(" & ")}; };
+  const cut = (x, n) => x ? String(x).slice(0, n) : x;
+  const mgrs = []; Object.keys(I.teams).sort((a, b) => a - b).forEach(r => { const t = I.teams[r]; [t.owner].concat(t.co || []).filter(Boolean).forEach(u => mgrs.push({u, n:I.users[u] || u, team:t.team || ""})); });
+  return {at:rep.at, read:EV.read || 0, chatCount:EV.chatCount || 0, chatFrom:EV.chatFrom || 0, nChat:(EV.chat || []).length, counts:rep.counts, vs:rep.vs, mgrs,
+    locks:Object.assign({}, LCTaxi.CFG.locks, (TL && TL.locks) || {}), hand:((TL && TL.chat) || []).map(c => ({id:c.id, at:c.at, name:c.name, text:cut(c.text, 400)})),
+    moves:rep.moves.map(m => Object.assign({rid:m.rid, pid:m.pid, dir:m.dir, dest:m.dest || null, origin:m.origin || null, how:m.how, from:m.from, to:m.to, at:m.at || null, by:m.by || null, sev:m.sev, rules:m.rules,
+      call:{status:m.call.status, at:m.call.at || null, by:m.call.by || null, text:cut(m.call.text, 320), named:m.call.named || null, afterAsk:m.call.afterAsk || null, afterSnap:m.call.afterSnap || null,
+        said:m.call.said ? {at:m.call.said.at, by:m.call.said.by, kind:m.call.said.kind, text:cut(m.call.said.text, 220)} : null}}, pl(m.pid), tm(m.rid))),
+    squads:rep.squads.map(q => ({rid:q.rid, team:q.team, mgr:[q.mgr].concat(q.coMgr || []).filter(Boolean).join(" & "), asOf:q.asOf, open:q.open, sev:q.sev, firstSeen:q.firstSeen, issues:q.issues, cantReturn:q.cantReturn.map(x => x.name),
+      list:q.list.map(x => ({pid:x.pid, n:x.name, p:x.pos, t:x.team, y:x.yx, sev:x.sev, checks:x.checks}))})),
+    notes:rep.notes.filter(n => n.kind !== "talk").map(n => ({at:n.at, name:n.name, kind:n.kind, text:cut(n.text, 1200)})),
+    talk:rep.notes.filter(n => n.kind === "talk" && !n.hand).map(n => ({at:n.at, name:n.name, text:cut(n.text, 500), reply:cut(n.reply, 120)}))};
+}
+
 async function pull(){
   const L = league(), now = Date.now();
   const state = await json(SL + "/state/nfl");
@@ -1034,6 +1533,7 @@ async function pull(){
     (M[w] || []).forEach(m => { if(+m.points > 0) return; const st = m.starters || [], a = (m.starters_points || []).reduce((t, x) => t + (+x || 0), 0), b = sv && sv.p ? st.reduce((t, p) => t + (sv.p[p] || 0), 0) : 0, t = Math.round((a || b) * 100) / 100; if(t > 0){ f[m.roster_id] = t; hit = true; } });
     if(hit) kv.set(k, f); FB[w] = f;
   }
+  try{ R.taxi = await taxiPull(L, now, lg, users, rosters, P.v); }catch(e){ R.taxi = null; }
   R.seed = seeding({now, week, season, state, lg, users, rosters, M, FB, espn, wb, lb, tp, L});
   R.draft = draftBoard({season, S:R.seed, tp, trades, rosters, users, P:P.v, budget:+(lg.settings || {}).waiver_budget || 200});
   R.code = CODE;
@@ -1047,17 +1547,21 @@ async function pickTrades(L, lg, week, now){
   const leagues = [[L, true]]; let prev = lg.previous_league_id;
   for(let n = 0; prev && prev !== "0" && n < 2; n++){ leagues.push([prev, false]); try{ const c = await kv.get("lg:" + prev); const pl = c && now - c.at < 6048e5 ? c.v : await json(SL + "/league/" + prev); kv.set("lg:" + prev, {at:now, v:pl}); prev = pl && pl.previous_league_id; }catch(e){ prev = null; } }
   const week1 = async (id, w, ttl) => {
-    const key = "tx:" + id + ":" + w, c = await kv.get(key); if(c && now - c.at < ttl) return c.v;
+    const key = "tx:" + id + ":" + w, c = await kv.get(key); if(c && c.a && now - c.at < ttl){ TXA[id + ":" + w] = c.a; return c.v; }
     try{
-      const v = ((await json(SL + "/league/" + id + "/transactions/" + w)) || []).filter(x => x && x.type === "trade" && x.status === "complete" && (x.draft_picks || []).length).map(x => ({
+      const raw = (await json(SL + "/league/" + id + "/transactions/" + w)) || [];
+      const a = raw.filter(x => x && x.status === "complete" && (x.adds || x.drops)).map(x => ({transaction_id:x.transaction_id, type:x.type, status:"complete", status_updated:+x.status_updated || +x.created || 0, leg:+x.leg || w, adds:x.adds || null, drops:x.drops || null}));
+      TXA[id + ":" + w] = a;
+      const v = raw.filter(x => x && x.type === "trade" && x.status === "complete" && (x.draft_picks || []).length).map(x => ({
         id:x.transaction_id, at:+x.status_updated || +x.created || 0, wk:+x.leg || w, rids:(x.roster_ids || []).map(Number), adds:x.adds || {}, drops:x.drops || {},
         picks:(x.draft_picks || []).map(d => ({s:+d.season, r:+d.round, o:+d.roster_id, from:+d.previous_owner_id, to:+d.owner_id})),
         faab:(x.waiver_budget || []).map(b => ({from:+b.sender, to:+b.receiver, amt:+b.amount}))}));
-      kv.set(key, {at:now, v}); return v;
-    }catch(e){ return c ? c.v : []; }
+      kv.set(key, {at:now, v, a}); return v;
+    }catch(e){ if(c && c.a) TXA[id + ":" + w] = c.a; return c ? c.v : []; }
   };
   const all = [];
   for(const [id, cur] of leagues){ const got = await Promise.all(Array.from({length:19}, (_, w) => week1(id, w, !cur || w < week - 1 ? 864e5 : 9e5))); got.forEach(a => all.push(...a)); }
+  TXALL = []; for(let w = 0; w < 19; w++) (TXA[L + ":" + w] || []).forEach(t => TXALL.push(t));
   const seen = new Set(); return all.filter(t => !seen.has(t.id) && seen.add(t.id)).sort((a, b) => a.at - b.at);
 }
 
@@ -1473,7 +1977,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.21-8";
+const CODE = "2026.12.30-1";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -1512,6 +2016,7 @@ function render(){
   renderSeed();
   renderDraft();
   renderTank();
+  renderTaxi();
   TB.update();
   const sel = $("mySel"); sel.innerHTML = R.teams.slice().sort((a, b) => a.name.localeCompare(b.name)).map(T => `<option value="${T.rid}"${T.rid === my ? " selected" : ""}>${esc(T.name)}</option>`).join("");
   tick();
@@ -1526,6 +2031,97 @@ function SEVL(i){
 
 document.querySelectorAll("[data-alloc]").forEach(e => { e.textContent = BOOK.faabAlloc[+e.dataset.alloc - 1]; });
 
+
+/* ---------------- taxi tab ---------------- */
+const xT = t => t == null ? "?" : new Date(t).toLocaleString("en-US", {timeZone:"America/New_York", month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"});
+const xD = t => t == null ? "?" : new Date(t).toLocaleDateString("en-US", {timeZone:"America/New_York", month:"short", day:"numeric"});
+const XCALL = {called:"Called out", late:"Called out late", commish:"Raised by the commissioner", none:"Not called out"};
+const XSEV = {flag:"Rule break", warn:"Heads-up", ok:"Passing"};
+const XNAMED = {full:"named in full", last:"by last name", initial:"by initial and last name", first:"by first name only"};
+let XCARDS = [];
+function xMove(m){ return m.dir === "off" ? (m.dest === "ir" ? "Off taxi → IR" : m.dest === "left" ? "Off taxi → left the team" : "Off taxi → active roster") : (m.origin === "ir" ? "On taxi ← from IR" : m.origin === "new" ? "On taxi ← new to the team" : "On taxi ← from the active roster"); }
+function xWhenTxt(m){ return m.at ? xT(m.at) + " ET" : m.by ? "On or before " + xT(m.by) + " ET" : "Between " + xT(m.from) + " and " + xT(m.to) + " ET"; }
+function xMoveCard(m){
+  const c = m.call, my = m.rid === mine();
+  let how = m.at ? (m.how === "snapshot" ? `Sleeper showed it between ${xD(m.from)} and ${xD(m.to)}` : `From the chat post${m.to ? `; Sleeper shows him off taxi on ${xD(m.to)}` : ""}`) : m.by ? `Sleeper showed it between ${xD(m.from)} and ${xD(m.to)}; the commissioner asked on ${xD(m.by)}` : "Sleeper doesn't time-stamp taxi moves; these are the snapshots on either side";
+  let call = `<span class="ct ${c.status}">${XCALL[c.status]}</span>`;
+  if(c.status === "none") call += c.said ? `<div class="q"><i>${esc(c.said.by)} · ${esc(xT(c.said.at))}</i>“${esc(c.said.text)}” <span style="color:var(--mute)">(${c.said.kind === "intent" ? "said he planned to, not that he did" : c.said.kind === "question" ? "a question" : "mentioned him, no move named"})</span></div>` : `<div class="wn">No post by ${esc(m.mgr || "the manager")} naming ${esc(m.n)} in the chat on record.</div>`;
+  else call += `<div class="q"><i>${esc(c.by)} · ${esc(xT(c.at))}</i>“${esc(c.text)}”</div><div class="wn">${c.status === "late" ? (c.afterAsk ? `Posted ${Math.round((c.at - c.afterAsk) / 864e5)} days after the commissioner asked (${esc(xD(c.afterAsk))}). ` : `Posted after Sleeper already showed the move. `) : c.status === "commish" ? `The commissioner posted it; nothing from ${esc(m.mgr || "the manager")}. ` : ""}${c.named ? "Player " + XNAMED[c.named] + "." : ""}</div>`;
+  return `<div class="xc ${m.sev === "ok" ? (c.status === "none" ? "none" : "") : m.sev}${my ? " mine" : ""}"><div class="top"><span class="tm">${esc(m.team)}<small>${esc(m.mgr)}</small></span><span class="ct ${m.sev}">${XSEV[m.sev]}</span></div>
+    <div class="pl"><b>${esc(m.n)}</b> <span>${esc(m.p || "?")}${m.t ? " · " + esc(m.t) : ""} · ${m.y == null ? "?" : m.y} yr exp</span></div>
+    <div class="mv">${xMove(m)}</div><div class="wn"><b style="color:var(--chalk)">${esc(xWhenTxt(m))}</b><br>${esc(how)}</div>
+    <div style="margin-top:8px">${call}</div>
+    ${m.rules.map(r => `<div class="rl"><span class="code">${esc(r.code)}</span><span>${esc(r.text)}</span></div>`).join("")}</div>`;
+}
+function renderTaxi(){
+  const X = R && R.taxi;
+  if(!X){ $("xVerdict").className = "sv"; $("xVerdict").textContent = "Taxi loads with the next refresh"; $("xLog").innerHTML = `<div class="empty">Refresh to load the taxi squads.</div>`; return; }
+  const C = X.counts, v = $("xVerdict");
+  v.className = "sv " + (C.flags ? "bad" : "good"); v.textContent = C.flags ? `${C.flags} taxi rule break${C.flags > 1 ? "s" : ""}` : "Taxi squads are legal";
+  $("xWhen").innerHTML = `<b>${C.moves} move${C.moves === 1 ? "" : "s"} on record</b> · ${C.called} called out · ${C.late} late · ${C.commish} by the commissioner · ${C.none} not called out`;
+  // rule breaks and heads-ups, then the moves nobody called out
+  const cards = [];
+  X.moves.forEach(m => m.rules.filter(r => r.sev !== "ok").forEach(r => cards.push({sev:r.sev, rid:m.rid, pid:m.pid, team:m.team, mgr:m.mgr, code:r.code, text:r.text, ctx:xMove(m) + ", " + xWhenTxt(m)})));
+  X.squads.forEach(q => { q.issues.forEach(i => cards.push({sev:i.sev, rid:q.rid, team:q.team, mgr:q.mgr, code:i.code, text:i.text, ctx:"Taxi squad now"})); q.list.forEach(x => x.checks.forEach(k => cards.push({sev:k.sev, rid:q.rid, pid:x.pid, team:q.team, mgr:q.mgr, code:k.code, text:k.text, ctx:"On taxi now"}))); });
+  X.moves.filter(m => m.call.status === "none").forEach(m => cards.push({sev:"info", rid:m.rid, pid:m.pid, team:m.team, mgr:m.mgr, code:"Call-out", text:`${m.n}: ${xMove(m).toLowerCase()}, with no league chat post by ${m.mgr || "the manager"} naming him. The book doesn't require one for this move (only B.1.e.vii asks for a post, for a traded player); this is for the league's record.`, ctx:xWhenTxt(m)}));
+  const seen = {}; XCARDS = cards.filter(c => { const k = c.rid + "|" + (c.pid || "") + "|" + c.code + "|" + c.sev; if(c.pid && seen[k]) return false; seen[k] = 1; return true; }).sort((a, b) => ({flag:0, warn:1, info:2})[a.sev] - ({flag:0, warn:1, info:2})[b.sev] || (b.rid === mine()) - (a.rid === mine()) || a.rid - b.rid);
+  $("xBreakH").innerHTML = `Rule breaks and heads-ups <em>${XCARDS.filter(c => c.sev !== "info").length || ""}</em>`;
+  $("xBreaks").innerHTML = XCARDS.length ? XCARDS.map((c, i) => `<div class="xc ${c.sev === "info" ? "none" : c.sev}${c.rid === mine() ? " mine" : ""}"><div class="top"><span class="tm">${esc(c.team)}<small>${esc(c.mgr)}</small></span><span class="ct ${c.sev === "info" ? "none" : c.sev}">${c.sev === "info" ? "Not called out" : XSEV[c.sev]}</span></div>
+    <div class="rl">${c.code === "Call-out" ? "" : `<span class="code">${esc(c.code)}</span>`}<span>${esc(c.text)}</span></div><div class="wn">${esc(c.ctx)}</div><div class="acts"><button type="button" data-xcopy="${i}">Copy for the league board</button></div></div>`).join("") : `<div class="empty">No taxi rule breaks.</div>`;
+  // the log
+  const f = LS.get("xf", "all"), opts = [["all", "All moves"], ["none", "Not called out"], ["flag", "Rule breaks"], ["mine", "My team"]];
+  $("xFilt").innerHTML = opts.map(o => `<button type="button" data-xf="${o[0]}" aria-pressed="${f === o[0]}">${o[1]}</button>`).join("");
+  const rows = X.moves.filter(m => f === "all" || (f === "none" ? m.call.status === "none" : f === "flag" ? m.sev !== "ok" : m.rid === mine()));
+  $("xLogH").innerHTML = `Taxi move log <em>${X.moves.length || ""}</em>`;
+  $("xLog").innerHTML = rows.length ? rows.map(xMoveCard).join("") : `<div class="empty">No moves match.</div>`;
+  // squads: yours first, then any with a problem
+  const open = new Set([...document.querySelectorAll("details.xs[open]")].map(d => d.dataset.rid));
+  const sq = X.squads.slice().sort((a, b) => (b.rid === mine()) - (a.rid === mine()) || ({flag:0, warn:1, ok:2})[a.sev] - ({flag:0, warn:1, ok:2})[b.sev] || a.team.localeCompare(b.team));
+  $("xSquads").innerHTML = sq.map(q => `<details class="xs" data-rid="${q.rid}"${open.has(String(q.rid)) || (!document.querySelector("details.xs") && (q.sev === "flag" || q.rid === mine())) ? " open" : ""}><summary><i class="dot ${q.sev === "flag" ? "lock" : q.sev === "warn" ? "fix" : ""}"></i>${esc(q.team)}${q.rid === mine() ? " · yours" : ""} <small>${esc(q.mgr)}</small><span class="n">${q.list.length}/5</span></summary>
+    <ul>${q.list.map(x => `<li class="${x.sev === "flag" ? "bad" : x.sev === "warn" ? "heads" : ""}"><b>${esc(x.n)}</b> ${esc(x.p || "?")}${x.t ? " · " + esc(x.t) : ""} · ${x.y == null ? "?" : x.y} yr${x.checks.map(k => `<small>${esc(k.code)}: ${esc(k.text)}</small>`).join("")}</li>`).join("") || "<li>Empty</li>"}</ul>
+    ${q.issues.map(i => `<div class="xn" style="color:var(--red)">${esc(i.code)}: ${esc(i.text)}</div>`).join("")}
+    ${q.open ? `<div class="xn">${q.open} open spot${q.open > 1 ? "s" : ""}. In-season they stay empty until taxi reopens.</div>` : ""}
+    ${q.cantReturn.length ? `<div class="xn"><b style="color:var(--chalk)">Can't go back on this taxi:</b> ${esc(q.cantReturn.join(", "))}</div>` : ""}
+    <div class="xn">As of ${esc(xT(q.asOf))} ET. ${q.firstSeen && q.firstSeen < Date.UTC(2026, 10, 1) ? "Squad on record since " + esc(xD(q.firstSeen)) + "." : "No snapshot before " + esc(xD(q.firstSeen || q.asOf)) + ", so earlier moves only show if they came up in chat."}</div></details>`).join("");
+  // chat
+  const xm = (n, cls) => `<div class="xm ${cls || ""}"><b>${esc(n.name)}</b><span class="w2">${esc(xT(n.at))}</span>${n.reply ? `<p style="color:var(--mute);font-size:13px">Replying to: “${esc(n.reply)}”</p>` : ""}<p>${esc(n.text)}</p></div>`;
+  $("xChatSub").textContent = `League chat read by Claude ${xT(X.read)} ET: ${X.chatCount.toLocaleString()} messages since ${xD(X.chatFrom)}, ${X.nChat} about taxi or naming a taxi player. Commissioner's taxi rulings first, then taxi notes that don't name a team or player.`;
+  $("xRulings").innerHTML = X.notes.filter(n => n.kind === "ruling").map(n => xm(n, "ruling")).join("") + X.notes.filter(n => n.kind === "loose").map(n => xm(n, "loose")).join("");
+  $("xTalkH").textContent = `Other taxi talk (${X.talk.length})`; $("xTalk").innerHTML = X.talk.slice().reverse().map(n => xm(n)).join("");
+  const relay = MODE === "relay";
+  $("xForm").classList.toggle("hidden", relay);
+  $("xWho").innerHTML = X.mgrs.map(m => `<option value="${esc(m.u)}">${esc(m.n)} (${esc(m.team)})</option>`).join("");
+  $("xHand").innerHTML = (relay ? `<p class="sub">This phone shows your PC's check. Add messages in Kickoff Check on the PC.</p>` : "") + X.hand.slice().sort((a, b) => b.at - a.at).map(n => `<div class="xm"><b>${esc(n.name)}</b><span class="w2">${esc(xT(n.at))} · added here</span><p>${esc(n.text)}</p>${relay ? "" : `<button type="button" data-xdel="${esc(n.id)}" style="margin-top:6px;border:0;border-radius:8px;background:var(--well);min-height:36px;padding:4px 10px;font-weight:700">Remove</button>`}</div>`).join("");
+  $("xVs").innerHTML = `<tr><th>Setting</th><th>Book</th><th>Sleeper</th></tr>` + X.vs.map(r => `<tr><td><b>${esc(r.what)}</b><br><span style="color:#4b565a;font-size:12.5px">${esc(r.code)}</span></td><td>${esc(r.book)}</td><td>${r.ok ? `<span class="ct ok">${esc(r.sleeper)}</span>` : `<span class="ct warn">${esc(r.sleeper)}</span>${r.why ? `<br><span style="color:#4b565a;font-size:12.5px">${esc(r.why)}</span>` : ""}`}</td></tr>`).join("");
+  const lk = Object.keys(X.locks).sort().map(k => `${k}: ${xT(X.locks[k])} ET${k === "2026" ? " (commissioner's 9/9/2026 post)" : " (saved on this device)"}`).join(" · ");
+  $("xHow").innerHTML = [
+    ["Where the moves come from", "Sleeper shows each taxi squad as it is now but keeps no record of taxi moves, and apps can't read league chat. So moves come from snapshots of each squad at known times: Sleeper's own chat cards (trade-block posts and the playoff-bracket card carry the roster at that moment), every refresh of this app on this device, and the squads now. Two snapshots that differ = a move between them. Refreshing often before kickoffs narrows the window."],
+    ["Call-outs", "Called out = the team's manager posted the move in league chat and named the player (full name, last name, or initial and last name; a first name only when it can't be anyone else on his taxi). Questions and “gonna” posts don't count. Late = after the commissioner asked, or after Sleeper already showed it."],
+    ["What the book requires", "No post is required for taking a player off taxi. B.1.e.vii is the only taxi rule that asks for a message-board post (a traded player, with the commissioner's approval), and the commissioner ruled no taxi additions at all mid-season (9/8/2026)."],
+    ["Rules applied", "B.1.e.i additions only before the lock · B.1.e.iv 0-2 years on Sleeper · B.1.e.v no going back on, taxi → IR counts as off · B.1.e.vi no traded-for players · B.1.e.vii no in-season waiver or free-agent adds · B.1.a.iv 5 spots · B.1.e.iii offseason removal = promoted. Commissioner, 12/27/2026: taxi reopens the Tuesday after the Super Bowl and locks before Week 1; an open spot stays empty in-season; the 2024 class comes off before the 2027 Week 1."],
+    ["Taxi locks", lk + ". Taxi reopens " + xT(LCTaxi.opensAt("2026")) + " ET."],
+    ["New chat", "Ask Claude in the league's project to refresh the taxi chat (it updates taxi-evidence.json for GitHub), or add a message here with “Add a chat message”."]
+  ].map(r => `<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-xf]"); if(f){ LS.set("xf", f.dataset.xf); renderTaxi(); return; }
+  const c = e.target.closest("[data-xcopy]");
+  if(c){ const k = XCARDS[+c.dataset.xcopy]; if(!k) return; const txt = `Taxi check${k.code === "Call-out" ? "" : " (" + k.code + ", Rule Book v1.2.4)"}: ${k.team}${k.mgr ? " (" + k.mgr + ")" : ""}. ${k.text} ${k.ctx}.`;
+    const done = () => { const o = c.textContent; c.textContent = "Copied"; setTimeout(() => c.textContent = o, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {}); return; }
+  const d = e.target.closest("[data-xdel]");
+  if(d){ if(d.dataset.sure !== "1"){ d.dataset.sure = "1"; d.textContent = "Tap again to remove"; setTimeout(() => { d.dataset.sure = ""; d.textContent = "Remove"; }, 4000); return; }
+    (async () => { const TK = "taxilog:" + league(), TL = (await kv.get(TK)) || {}; TL.chat = (TL.chat || []).filter(m => m.id !== d.dataset.xdel); await kv.set(TK, TL); refresh("taxi"); })(); }
+});
+$("xAddBox").addEventListener("toggle", () => { if(!$("xAddBox").open) return; const d = new Date(), p = n => String(n).padStart(2, "0"); if(!$("xAt").value) $("xAt").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; });
+$("xForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const uid = $("xWho").value, at = new Date($("xAt").value).getTime(), text = $("xText").value.trim(), X = R && R.taxi;
+  if(!uid || !at || !text){ $("xMsg").textContent = "Fill in all three."; return; }
+  const who = X && X.mgrs.find(m => m.u === uid), TK = "taxilog:" + league(), TL = Object.assign({v:1, snaps:[], chat:[], locks:{}}, (await kv.get(TK)) || {});
+  TL.chat = (TL.chat || []).concat([{id:"hand-" + Date.now(), at, uid, name:who ? who.n : uid, text}]); await kv.set(TK, TL);
+  $("xText").value = ""; $("xMsg").textContent = "Saved. Checking…"; refresh("taxi");
+});
 
 /* ---------------- draft tab ---------------- */
 const fmtDay = t => { try{ return new Date(t).toLocaleDateString("en-US", {timeZone:"America/New_York", month:"short", day:"numeric", year:"numeric"}); }catch(e){ return ""; } };
@@ -2133,8 +2729,8 @@ async function refresh(why){
 }
 $("refresh").addEventListener("click", () => refresh("tap"));
 document.querySelectorAll(".rf").forEach(b => b.addEventListener("click", () => refresh("tap")));
-const TITLES = {k:"Kickoff Check", s:"Playoff Seeding", d:"Rookie Draft", t:"Tanking Check"};
-const HASH = {k:"#kickoff", s:"#seeding", d:"#draft", t:"#tanking"};
+const TITLES = {k:"Kickoff Check", s:"Playoff Seeding", d:"Rookie Draft", t:"Tanking Check", x:"Taxi Squads"};
+const HASH = {k:"#kickoff", s:"#seeding", d:"#draft", t:"#tanking", x:"#taxi"};
 function tab(t){
   if(!TITLES[t]) t = "k";
   $("appTitle").textContent = TITLES[t];
@@ -2262,7 +2858,7 @@ function drawIcon(){ return "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAA
 
 renderSave();
 // Keyboard on a computer: R refreshes, 1-4 switch tabs
-addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); const K = {"1":"k", "2":"s", "3":"d", "4":"t"}; if(K[e.key]) tab(K[e.key]); });
+addEventListener("keydown", e => { if(e.ctrlKey || e.metaKey || e.altKey || /input|select|textarea/i.test((e.target.tagName || ""))) return; if(e.key === "r" || e.key === "R") refresh("key"); const K = {"1":"k", "2":"s", "3":"d", "4":"t", "5":"x"}; if(K[e.key]) tab(K[e.key]); });
 
 /* ---------------- start ---------------- */
 (async function start(){
