@@ -301,7 +301,14 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .bt .wk small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
 .bt .wk.now{background:var(--yel);color:var(--ink)}.bt .wk.now small{color:#4a3f12}
 .brk .bt.wide{margin-top:12px}.bt.wide.eq{--g:24px;grid-template-columns:1.08fr 1fr 1fr 1fr 1.08fr}
+.brk .bt.wide.k8,.full .bt.wide.k8{--g:24px;grid-template-columns:1.16fr 1.2fr .8fr 1.2fr 1.16fr}
 .wide .L1{grid-area:2/1}.wide .S1{grid-area:2/2}.wide .M1{grid-area:2/3}.wide .S2{grid-area:2/4}.wide .R1{grid-area:2/5}
+/* The Toilet Bowl has two rounds: semifinals, then the Toilet Bowl and a no-stakes game */
+.bt.r2{grid-template-columns:repeat(2,var(--cw))}
+.bt.r2 .S1{grid-area:1/1}.bt.r2 .S2{grid-area:2/1}.bt.r2 .M1{grid-area:1/2/3/3}
+.bt.wide.r2,.full .bt.wide.r2{grid-template-columns:1fr 1.12fr 1fr}
+.wide.r2 .S1{grid-area:2/1}.wide.r2 .M1{grid-area:2/2}.wide.r2 .S2{grid-area:2/3}
+.rt.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* A matchup */
 .bx{position:relative;background:var(--card);border-radius:7px;overflow:hidden}
 .bx.live{box-shadow:0 0 0 3px var(--coral)}
@@ -321,6 +328,9 @@ details.more .row{padding:8px 0;border-top:1px solid var(--line);font-size:14.5p
 .bx .fb.nt{color:#8a5a00;font-weight:700}
 .bx.ttl{background:var(--yel);--mute:#4a3f12;--faint:#5c4e14;--line:#d9a91a;--ok:#0a4a33;--well:#f2bd1f}
 .bx.ttl .st.un,.bx.ttl .fb.nt{color:var(--ink)}.bx.ttl .tm.mine .sd{background:var(--ink);color:var(--yel)}
+.bx.loo{background:#ffd9cf;--mute:#6b2a1c;--faint:#8e5648;--line:#efb2a2;--ok:#0a4a33;--well:#ffbfae}
+.bx.loo .st.un,.bx.loo .fb.nt{color:var(--ink)}.bx.loo .tm.mine .sd{background:var(--ink);color:var(--yel)}
+.cw.loo,.cw.loo b{color:#ff9d8d}
 .bx.by{background:var(--bar);color:#fff;--mute:#d5e9df;--line:#3f8f6f;--well:#0b5a3e}
 .bx.by .tm:first-child{border-top:0}
 .bx.by .sd{color:#fff}.bx.by .tm.mine .sd{color:var(--ink)}.bx.by .sc{font-weight:650;font-size:15px;color:var(--mute)}
@@ -452,7 +462,7 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 <section class="brkS">
   <h2>Playoff bracket</h2>
   <p class="sub" id="bkSub">An unofficial optimized reference tool, drawn from the rule book. It covers what Sleeper's bracket can't, like two-week games (D.2.g). On a phone, swipe between weeks, or tap Full bracket to see it all at once. Tap a numbered flag for details.</p>
-  <div class="seg bkseg" id="bkSeg" role="group" aria-label="Bracket"><button type="button" data-bk="c" aria-pressed="true">Championship</button><button type="button" data-bk="k" aria-pressed="false">Consolation</button></div>
+  <div class="seg bkseg" id="bkSeg" role="group" aria-label="Bracket"><button type="button" data-bk="c" aria-pressed="true">Championship</button><button type="button" data-bk="k" aria-pressed="false">Consolation</button><button type="button" data-bk="t" aria-pressed="false">Toilet Bowl</button></div>
   <div class="brks" id="brks"></div>
   <div class="brk wv" id="wvBox"></div>
 </section>
@@ -482,7 +492,7 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
 <div>
 <section>
   <h2>What every finish means</h2>
-  <p class="sub">Straight from Rule Book v1.2.4. Real money is written $25, FAAB is written 25$$ (C.e). Draft order and traded picks are on the Draft tab.</p>
+  <p class="sub">Straight from Rule Book v1.2.5. Real money is written $25, FAAB is written 25$$ (C.e). Draft order and traded picks are on the Draft tab.</p>
   <div class="guide">
     <div><b>Champion</b><span>$800 plus a bottle (about $50) from every other team (E.1.d). <i data-alloc="14"></i>$$ FAAB</span></div>
     <div><b>Runner-up</b><span>$400 (E.1.e). <i data-alloc="13"></i>$$ FAAB</span></div>
@@ -490,10 +500,10 @@ a.fl{position:relative}a.fl::after{content:"";position:absolute;inset:-10px}
     <div><b>4th place</b><span>Rookie pick 11. <i data-alloc="11"></i>$$ FAAB</span></div>
     <div><b>Week 15 losers (seeds 3-6)</b><span>Two-week 1.09 game in Weeks 16-17 for rookie picks 9 and 10 (D.2.g). Winner <i data-alloc="9"></i>$$ FAAB, loser <i data-alloc="10"></i>$$</span></div>
     <div><b>Seeds 7-14</b><span><i data-alloc="1"></i>$$ FAAB for the lowest regular-season Max Points For, 5$$ less for each step up, <i data-alloc="8"></i>$$ for the 8th lowest (B.2.d, C.e.iii). Consolation results don't change it</span></div>
-    <div><b>Seeds 7-8</b><span>Consolation byes in Week 15, so they can't land in the Toilet Bowl (D.3.a)</span></div>
+    <div><b>Seeds 7-14</b><span>Week 15 consolation games: 7 vs 14, 8 vs 13, 9 vs 12, 10 vs 11. Winners play on in the consolation bracket; losers drop to the Toilet Bowl bracket (D.3.a.ii, D.3.b.i)</span></div>
     <div><b>Consolation Bowl winner</b><span>Runs the league vote to rename the last-place team and announces it at the annual meeting (D.3.c.iii)</span></div>
-    <div><b>Seeds 9-12</b><span>Week 15 consolation games; the two losers play a two-week Toilet Bowl. The Toilet Bowl loser plans the in-person rookie draft (D.3.b)</span></div>
-    <div><b>Seeds 13-14</b><span>No bracket games in the book (D.3.a)</span></div>
+    <div><b>Toilet Bowl</b><span>The four Week 15 consolation losers play Week 16 semifinals. The two semifinal losers play the Toilet Bowl in Week 17, and its loser plans the in-person rookie draft (D.3.b)</span></div>
+    <div><b>No-stakes games</b><span>Week 17 games for the consolation semifinal losers and the Toilet Bowl semifinal winners. Nothing rides on them; wagers encouraged (D.3.a.v, D.3.b.iii)</span></div>
     <div class="sh"><b>Last place (record)</b><span>Team renamed by league consensus, kept until its next playoff trip; the Last Call Cup on visible display at draft calls, podcasts and in-person events; Last Call Duty at the next gathering: buy the final round or drive (D.3.c)</span></div>
     <div class="sh"><b>Fewest total points</b><span>Wear the league's Waiver Wire Reject novelty item to next year's draft and give a 2-3 minute self-roast (D.3.d). Tracked separately from last place</span></div>
   </div>
@@ -807,9 +817,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
     <details><summary>Other phones, tablets and computers</summary><div id="instO"></div></details>
   </section>
   <p><b>Kickoff Check is an unofficial optimized reference tool.</b> The commissioner makes every ruling.</p>
-  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN, taxi call-outs from league chat (read by Claude). Checks Rule Book v1.2.4: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
+  <p id="src">Rosters and injuries from Sleeper, kickoff times from ESPN, taxi call-outs from league chat (read by Claude). Checks Rule Book v1.2.5: A.2.b.a-f every week, A.2.h (tanking, offense only) in Weeks 15-17 after the Week 14 trade deadline. A starter hurt in his game is never a tanking violation.</p>
   <p id="modeLine"></p>
-  <p id="verLine">App version 2026.12.30-1 · Rule Book v1.2.4 (Dec 21, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
+  <p id="verLine">App version 2026.12.31-1 · Rule Book v1.2.5 (Dec 31, 2026). FAAB by finish: 180$$ for pick 1, 5$$ less per slot, 115$$ for the champion.</p>
   <div class="set">
     <button type="button" class="go hidden" id="act"></button>
     <label>Your team<select id="mySel"></select></label>
@@ -820,7 +830,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 
 <script>
 {
-/* ---------------- rule book v1.2.4 (only what lineups need) ---------------- */
+/* ---------------- rule book v1.2.5 (only what lineups need) ---------------- */
 const BOOK = {
   scoring:{pass_yd:.04,pass_td:4,pass_2pt:2,pass_int:-2,pass_int_td:-2,rush_yd:.1,rush_td:6,rush_fd:.5,rush_2pt:2,rec:.5,bonus_rec_te:.5,rec_yd:.1,rec_td:6,rec_fd:.5,rec_2pt:2,fum:-1,fum_lost:-2,st_td:8,st_ff:2.5,st_fum_rec:3,st_tkl_solo:1,kr_yd:.04,pr_yd:.04,idp_def_td:6,idp_sack:4,idp_qb_hit:1.5,idp_tkl_solo:1,idp_tkl_ast:.5,idp_tkl_loss:.5,idp_pass_def:3,idp_int:5,idp_int_ret_yd:.04,idp_ff:2.5,idp_fum_rec:3,idp_fum_ret_yd:.04,idp_blk_kick:5,idp_safe:5},
   elig:{QB:["QB"],RB:["RB"],WR:["WR"],TE:["TE"],K:["K"],FLEX:["RB","WR","TE"],WRRB_FLEX:["RB","WR"],REC_FLEX:["WR","TE"],SUPER_FLEX:["QB","RB","WR","TE"],DL:["DL","DE","DT"],LB:["LB","ILB","OLB","MLB"],DB:["DB","CB","S","SS","FS"],IDP_FLEX:["DL","DE","DT","LB","ILB","OLB","MLB","DB","CB","S","SS","FS"]},
@@ -828,12 +838,10 @@ const BOOK = {
   deadlineWeek:14, lastWeek:17, tankPct:.5, lineupPct:.15,
   // C.e.iii season-end FAAB by rookie draft slot (pick 1 ... pick 14 = champion). Updated in the book Dec 14, 2026.
   faabAlloc:[180,175,170,165,160,155,150,145,140,135,130,125,120,115],
-  // Week 16 reseeding, settled in v1.2.4: "1st vs. lowest remaining seed | 2nd vs. highest remaining seed" (D.2.d). Lower = worse rank, so 1 plays the bigger number left.
+  // Week 16 reseeding (D.2.d, v1.2.5): "Seed 1 plays the remaining team with the BIGGER seed number. Seed 2 plays the remaining team with the SMALLER seed number."
   // "sleeper" = that pairing. "book" would give the top seed the best-ranked team left.
   reseed:"sleeper",
-  // Consolation side, settled in the Dec 21, 2026 book: "7th vs. lowest remaining seed/ranking | 8th vs. highest remaining seed/ranking" (D.3.a.iv), the same as D.2.d.
-  // D.2.d's example: 4th place is a lower remaining seed than 3rd place.
-  reseedCons:"sleeper",
+  // Consolation and Toilet Bowl, v1.2.5 (Dec 31, 2026): in Week 16 the smallest seed number left plays the biggest, and the middle two play each other (D.3.a.iii, D.3.b.ii).
   // This app's bracket, seeds and results replace Sleeper's wherever they differ (commissioner, Dec 21, 2026; A.1.g). Sleeper only supplies each week's points.
   // Max Points For at the end of the 14-week regular season, by roster id: rookie picks 1-8 (B.2.d). Locked so playoff weeks can't move the order.
   maxPF:{"1394899688020267008:2026":{3:2301.0, 11:2611.9, 2:2753.4, 9:2812.1, 8:2817.4, 12:2817.8, 7:2908.0, 6:2909.1}},
@@ -1861,12 +1869,12 @@ function seeding(D){
   ties.forEach(t => t.lines.forEach(l => l.seed = seedOf[l.rid]));
   const seeds = order.map((rid, i) => { const x = S[rid]; return {seed:i + 1, rid, name:x.name, rec:`${x.w}-${x.l}${x.t ? "-" + x.t : ""}`, pf:x.pf, pa:x.pa, ap:Math.round(x.ap * 1000) / 10, sl:sleeperOrder.indexOf(rid) + 1, why:(ties.flatMap(t => t.lines).find(l => l.rid === rid) || {}).why || ""}; });
   // Sleeper's own Week 15 bracket, if it has one
-  const wb = D.wb || [], sPairs = wb.filter(m => m.r === 1 && m.t1 && m.t2).map(m => [m.t1, m.t2]), sByes = wb.filter(m => m.r === 2 && m.t1 && !m.t1_from).map(m => m.t1);
+  const wb = D.wb || [], sPairs = wb.filter(m => m.r === 1 && m.t1 && m.t2).map(m => [m.t1, m.t2]), sByes = wb.filter(m => m.r === 2 && m.t1 && !m.t1_from && !m.p).map(m => m.t1);
   const key = ps => ps.map(p => p.slice().sort((a, b) => a - b).join("-")).sort().join("|");
   const bookPairs = [[order[3], order[4]], [order[2], order[5]]], bookByes = [order[0], order[1]];
   const mismatch = sPairs.length > 0 && (key(sPairs) !== key(bookPairs) || sByes.slice().sort().join() !== bookByes.slice().sort().join());
-  // Same check for the consolation side: the book has byes for 7-8, 9v12 and 10v11, and no games for 13-14 (D.3.a)
-  const kPairs = (D.lb || []).filter(m => m.r === 1 && m.t1 && m.t2).map(m => [m.t1, m.t2]), kBook = order.length >= 12 ? [[order[8], order[11]], [order[9], order[10]]] : [];
+  // Same check for the consolation side: 7 v 14, 8 v 13, 9 v 12 and 10 v 11 (D.3.a.ii, v1.2.5)
+  const kPairs = (D.lb || []).filter(m => m.r === 1 && m.t1 && m.t2).map(m => [m.t1, m.t2]), kBook = order.length >= 14 ? [[order[6], order[13]], [order[7], order[12]], [order[8], order[11]], [order[9], order[10]]] : [];
   const inK = (ps, p) => ps.some(q => key([q]) === key([p])), kExtra = kPairs.filter(p => !inK(kBook, p)), kMissing = kPairs.length ? kBook.filter(p => !inK(kPairs, p)) : [];
   const sdn = rid => `(${order.indexOf(rid) + 1}) ${nm(rid)}`, pairN = p => p.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(sdn).join(" vs ");
   const cons = {known:kPairs.length > 0, bad:kExtra.length + kMissing.length > 0, extra:kExtra.map(pairN), missing:kMissing.map(pairN), ok:kBook.filter(p => inK(kPairs, p)).map(pairN)};
@@ -1887,19 +1895,26 @@ function seeding(D){
     const miss = [0, 1].flatMap(k => (k ? g.fin : g.half) ? [0, 1].filter(i => bad(wk[k][i])).map(i => `Week ${16 + k} score for ${i ? g.tb : g.ta}`) : []);
     if(miss.length) g.hold = "No " + miss.join(" or "); else if(g.fin) crown(g, x, y, 17); return g; };
   const ph = (w, label) => ({w:String(w), label});
-  const RS = BOOK.reseed === "sleeper" ? 1 : 0, RW = RS ? ["lowest", "highest"] : ["highest", "lowest"], RSK = BOOK.reseedCons === "sleeper" ? 1 : 0, RWK = RSK ? ["lowest", "highest"] : ["highest", "lowest"];   // who the top seed draws in Week 16
+  const RS = BOOK.reseed === "sleeper" ? 1 : 0, RW = RS ? ["lowest", "highest"] : ["highest", "lowest"];   // who the top seed draws in Week 16
   let bracket = null;
-  if(order.length >= 12){
+  if(order.length >= 14){
     const c1 = g1(15, 4, 5, "4 vs 5"), c2 = g1(15, 3, 6, "3 vs 6"), rem = c1.win && c2.win ? [c1.win, c2.win].sort((a, b) => a - b) : null;
     const L1 = `1 vs ${RW[0]} seed left (D.2.d)`, L2 = `2 vs ${RW[1]} seed left (D.2.d)`, s1 = rem ? g1(16, 1, rem[RS], L1) : ph(16, L1), s2 = rem ? g1(16, 2, rem[1 - RS], L2) : ph(16, L2);
     const ch = s1.win && s2.win ? g1(17, Math.min(s1.win, s2.win), Math.max(s1.win, s2.win), "Championship") : ph(17, "Championship");
     const th = s1.lose && s2.lose ? g1(17, Math.min(s1.lose, s2.lose), Math.max(s1.lose, s2.lose), "3rd place") : ph(17, "3rd place");
     const p9 = c1.lose && c2.lose ? g2(Math.min(c1.lose, c2.lose), Math.max(c1.lose, c2.lose), "1.09 game, two weeks (D.2.g)") : ph("16+17", "1.09 game: Week 15 losers, two weeks (D.2.g)");
-    const k1 = g1(15, 9, 12, "12 vs 9"), k2 = g1(15, 10, 11, "11 vs 10"), krem = k1.win && k2.win ? [k1.win, k2.win].sort((a, b) => a - b) : null;
-    const K1 = `7 vs ${RWK[0]} seed left (D.3.a.iv)`, K2 = `8 vs ${RWK[1]} seed left (D.3.a.iv)`, ks1 = krem ? g1(16, 7, krem[RSK], K1) : ph(16, K1), ks2 = krem ? g1(16, 8, krem[1 - RSK], K2) : ph(16, K2);
-    const kb = ks1.win && ks2.win ? g1(17, Math.min(ks1.win, ks2.win), Math.max(ks1.win, ks2.win), "Consolation Bowl") : ph(17, "Consolation Bowl");
-    const tb = k1.lose && k2.lose ? g2(Math.min(k1.lose, k2.lose), Math.max(k1.lose, k2.lose), "Toilet Bowl, two weeks (D.3.b)") : ph("16+17", "Toilet Bowl: Week 15 consolation losers, two weeks");
-    bracket = {champ:[c1, c2, s1, s2, ch, th, p9], cons:[k1, k2, ks1, ks2, kb, tb]};
+    // Consolation, v1.2.5 (D.3.a): 7 v 14, 8 v 13, 9 v 12 and 10 v 11 in Week 15. Week 16 is reseeded: the smallest seed number left plays the biggest, the middle two play each other.
+    const kq = [[7, 14], [8, 13], [9, 12], [10, 11]].map(([a, b]) => g1(15, a, b, `Consolation ${a} vs ${b}`)), [k1, k2, k3, k4] = kq;
+    const up = kq.every(g => g.win) ? kq.map(g => g.win).sort((a, b) => a - b) : null, dn = kq.every(g => g.lose) ? kq.map(g => g.lose).sort((a, b) => a - b) : null;
+    const pair2 = (g, h, k) => [g[k], h[k]].sort((a, b) => a - b);   // the winners (k "win") or losers (k "lose") of two games, smaller seed number first
+    const ks1 = up ? g1(16, up[0], up[3], "Consolation semifinal") : ph(16, "Consolation semifinal"), ks2 = up ? g1(16, up[1], up[2], "Consolation semifinal") : ph(16, "Consolation semifinal");
+    const kb = ks1.win && ks2.win ? g1(17, ...pair2(ks1, ks2, "win"), "Consolation Bowl") : ph(17, "Consolation Bowl");
+    const kn = ks1.lose && ks2.lose ? g1(17, ...pair2(ks1, ks2, "lose"), "Consolation no-stakes game") : ph(17, "Consolation no-stakes game");
+    // Toilet Bowl, v1.2.5 (D.3.b): the four Week 15 losers, reseeded the same way in Week 16. The two Week 16 losers play the Toilet Bowl in Week 17; the two winners play a no-stakes game.
+    const t1 = dn ? g1(16, dn[0], dn[3], "Toilet Bowl semifinal") : ph(16, "Toilet Bowl semifinal"), t2 = dn ? g1(16, dn[1], dn[2], "Toilet Bowl semifinal") : ph(16, "Toilet Bowl semifinal");
+    const tb = t1.lose && t2.lose ? g1(17, ...pair2(t1, t2, "lose"), "Toilet Bowl") : ph(17, "Toilet Bowl");
+    const tn = t1.win && t2.win ? g1(17, ...pair2(t1, t2, "win"), "Toilet Bowl no-stakes game") : ph(17, "Toilet Bowl no-stakes game");
+    bracket = {champ:[c1, c2, s1, s2, ch, th, p9], cons:[k1, k2, k3, k4, ks1, ks2, kb, kn], toilet:[t1, t2, tb, tn]};
   }
   // What each finish is worth: payouts (E.1), draft slots (B.2.d), FAAB allotments (C.e.iii), brackets and penalties (D.2, D.3)
   const isFinal = !live && counted.length >= REG;
@@ -1940,18 +1955,34 @@ function seeding(D){
     if(p.length === 2) return "FAAB: " + (p[0] === 13 ? `${pay(14)} as champion, ${pay(13)} as runner-up` : p[0] === 11 ? `${pay(12)} for 3rd place, ${pay(11)} for 4th` : `${pay(9)} for winning the 1.09 game, ${pay(10)} for losing it`);
     return `FAAB: ${pay(Math.max(...p))} to ${pay(Math.min(...p))}, set by the playoffs (champion ${pay(14)}${p.includes(9) ? ", 1.09 winner " + pay(9) : ", 4th place " + pay(11)})`;
   };
-  const opp = {3:6, 6:3, 4:5, 5:4, 9:12, 12:9, 10:11, 11:10};
+  const opp = {3:6, 6:3, 4:5, 5:4, 7:14, 14:7, 8:13, 13:8, 9:12, 12:9, 10:11, 11:10};
+  // Seeds 7-14 (D.3, v1.2.5): the latest result decides what's still at stake
+  const consStake = (seed, vs) => {
+    const K = bracket.cons, T = bracket.toilet, has = g => g && g.ta && (g.a === seed || g.b === seed), at = (gs) => gs.find(has);
+    const RENAME = "Win the Consolation Bowl and you run the last-place renaming.", DRAFT = "The Toilet Bowl loser plans the in-person rookie draft.";
+    const f7 = at([K[6], K[7], T[2], T[3]]), s16 = at([K[4], K[5]]), t16 = at([T[0], T[1]]), w15 = at(K.slice(0, 4));
+    const off = g => g.off, held = g => off(g) ? "" : " (not final until Wednesday)";
+    if(f7 && f7.win){
+      const won = f7.win === seed;
+      if(f7 === K[6]) return won ? ["safe", `Won the Consolation Bowl${held(f7)}: runs the last-place renaming (D.3.c.iii).`] : ["safe", `Lost the Consolation Bowl${held(f7)}.`];
+      if(f7 === T[2]) return won ? ["safe", `Won the Toilet Bowl${held(f7)}, so it doesn't plan the draft.`] : ["risk", `Lost the Toilet Bowl${held(f7)}: plans the in-person rookie draft (D.3.b.iv).`];
+      return ["safe", `${won ? "Won" : "Lost"} its no-stakes game${held(f7)}. Nothing rides on it.`];
+    }
+    if(s16 && s16.win) return s16.win === seed ? ["safe", (off(s16) ? "Won the consolation semifinal, so it plays" : "Ahead in the consolation semifinal, not final until Wednesday. If that holds, it plays") + ` the Consolation Bowl in Week 17. ${RENAME}`]
+      : ["safe", (off(s16) ? "Lost the consolation semifinal, so" : "Behind in the consolation semifinal, not final until Wednesday. If that holds,") + " Week 17 is a no-stakes game (D.3.a.v). No Toilet Bowl."];
+    if(t16 && t16.win) return t16.win === seed ? ["safe", (off(t16) ? "Won the Toilet Bowl semifinal, so it's out of the Toilet Bowl." : "Ahead in the Toilet Bowl semifinal, not final until Wednesday. If that holds, it's out of the Toilet Bowl.") + " Week 17 is a no-stakes game (D.3.b.iii)."]
+      : ["risk", (off(t16) ? "Lost the Toilet Bowl semifinal, so it plays" : "Behind in the Toilet Bowl semifinal, not final until Wednesday. If that holds, it plays") + " the Toilet Bowl in Week 17. Lose that and you plan the in-person rookie draft."];
+    if(w15 && w15.win) return w15.win === seed ? ["safe", (off(w15) ? "Won in Week 15, so no Toilet Bowl." : "Ahead in Week 15, not final until Wednesday. If that holds, no Toilet Bowl.") + ` ${RENAME}`]
+      : ["risk", (off(w15) ? "Lost in Week 15, so it plays" : "Behind in Week 15, not final until Wednesday. If that holds, it plays") + ` a Toilet Bowl semifinal in Week 16, then the Toilet Bowl in Week 17 if it loses again. ${DRAFT}`];
+    return ["risk", `Consolation Week 15 vs ${vs}. Win and you're in the consolation semifinals. Lose and you drop to the Toilet Bowl bracket. ${DRAFT}`];
+  };
   seeds.forEach(x => {
     const out = [], seed = x.seed, rid = x.rid, vs = opp[seed] ? `(${opp[seed]}) ${nm(order[opp[seed] - 1])}` : "";
     if(seed <= 2) out.push(["title", "Bye to the Week 16 semifinal. Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
     else if(seed <= 6 && C[0] && (C[0].win === seed || C[1].win === seed)) out.push(["title", (C[0].off ? "Won in Week 15." : "Ahead in Week 15, not final until Wednesday.") + " Champion: $800 plus a bottle from every other team. Runner-up $400. 3rd place $200."]);
     else if(seed <= 6 && C[0] && (C[0].lose === seed || C[1].lose === seed)) out.push(["title", (C[0].off ? "Lost in Week 15, so it plays" : "Behind in Week 15, not final until Wednesday. If that holds, it plays") + " the two-week 1.09 game: winner gets rookie pick 1.09, loser 1.10."]);
     else if(seed <= 6) out.push(["title", `Week 15 vs ${vs}. Win: semifinal and a shot at $800. Lose: the two-week 1.09 game (rookie picks 9 and 10).`]);
-    else if(seed <= 8) out.push(["safe", "Consolation bye in Week 15, so no Toilet Bowl. Win the Consolation Bowl and you run the last-place renaming."]);
-    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.win === seed)) out.push(["safe", (bracket.cons[0].off ? "Won in Week 15, so no Toilet Bowl." : "Ahead in Week 15, not final until Wednesday. If that holds, no Toilet Bowl.") + " Win the Consolation Bowl and you run the last-place renaming."]);
-    else if(seed <= 12 && bracket && bracket.cons.slice(0, 2).some(g => g.lose === seed)) out.push(["risk", (bracket.cons[0].off ? "Lost in Week 15, so it plays the two-week Toilet Bowl." : "Behind in Week 15, not final until Wednesday. If that holds, it plays the two-week Toilet Bowl.") + " Lose that and you plan the in-person rookie draft."]);
-    else if(seed <= 12) out.push(["risk", `Consolation Week 15 vs ${vs}. Lose and you're in the two-week Toilet Bowl; lose that and you plan the in-person rookie draft.`]);
-    else out.push(["risk", "The book gives seeds 13 and 14 no bracket games."]);
+    else if(bracket) out.push(consStake(seed, vs));
     const fl = faabLine(seed, rid); if(fl) out.push(["faab", fl]);
     if(seed === order.length) out.push(["shame", "Last place: the league renames your team (kept until you make the playoffs), the Last Call Cup stays on display at every league event, and you have Last Call Duty: final round or designated driver."]);
     if(rid === lowRid) out.push(["shame", "Fewest points: wear the Waiver Wire Reject novelty item to the draft and give a 2-3 minute self-roast."]);
@@ -1964,9 +1995,11 @@ function seeding(D){
   // Sleeper's side of each disagreement. Rounds count from the playoff start week; a place game ("p") sits in one round, so it lasts one week.
   const PS = num(st.playoff_week_start) || 15, five = wb.find(m => +m.p === 5), sdSet = p => p.map(r => order.indexOf(r) + 1).sort((x, y) => x - y).join("-");
   const r2 = (src, tops) => (src || []).filter(m => m.r === 2 && m.t1 && m.t2 && [m.t1, m.t2].some(r => tops.includes(order.indexOf(r) + 1))).map(m => sdSet([m.t1, m.t2])).sort();
-  const bk16 = (a, b) => a && a.ta && b && b.ta ? [a, b].map(g => [g.a, g.b].sort((x, y) => x - y).join("-")).sort() : null;
+  const bk16 = (...gs) => gs.every(g => g && g.ta) ? gs.map(g => [g.a, g.b].sort((x, y) => x - y).join("-")).sort() : null;
+  const r3 = src => (src || []).filter(m => m.r === 3 && m.t1 && m.t2).map(m => sdSet([m.t1, m.t2])).sort(), C8 = [7, 8, 9, 10, 11, 12, 13, 14];
   const cmp16 = (b, sl) => !b || !sl.length ? null : b.join() === sl.join() ? "same" : "diff";
-  const sl = {fiveWk:five ? PS + num(five.r) - 1 : null, champ16:bracket && done(15) ? cmp16(bk16(bracket.champ[2], bracket.champ[3]), r2(wb, [1, 2])) : null, cons16:bracket && done(15) ? cmp16(bk16(bracket.cons[2], bracket.cons[3]), r2(D.lb, [7, 8])) : null,
+  const sl = {fiveWk:five ? PS + num(five.r) - 1 : null, champ16:bracket && done(15) ? cmp16(bk16(bracket.champ[2], bracket.champ[3]), r2(wb, [1, 2])) : null, cons16:bracket && done(15) ? cmp16(bk16(bracket.cons[4], bracket.cons[5], bracket.toilet[0], bracket.toilet[1]), r2(D.lb, C8)) : null,
+    cons17:bracket && done(16) ? cmp16(bk16(bracket.cons[6], bracket.cons[7], bracket.toilet[2], bracket.toilet[3]), r3(D.lb)) : null,
     ghost:{}, locked:st.disable_adds == null ? null : !!num(st.disable_adds)};
   kExtra.forEach(p => { const [a, b] = p.map(r => order.indexOf(r) + 1).sort((x, y) => x - y); sl.ghost[a] = b; });
   return {sl, sun, wkOff:D.week >= 15 ? off(Math.min(17, D.week)) : null, wed:D.week >= 15 && sun ? wed(Math.min(17, D.week)) : null, prevOff:D.week === 16 || D.week === 17 ? off(D.week - 1) : true, prevWed:(D.week === 16 || D.week === 17) && sun ? wed(D.week - 1) : null, pfLock:!!lockPF, week:D.week, cons, byFinish, reseed:BOOK.reseed, final:!live && counted.length >= REG, live:live ? D.week : 0, weeks:counted.length, over:weekOver, seeds, ties, mismatch, draft, traded, next, lowest:nm(lowRid), last:nm(order[order.length - 1]),
@@ -1977,7 +2010,7 @@ function nextKick(R, now){ const w = (R.windows || []).find(x => x.st === "pre" 
 
 /* ---------------- drawing ---------------- */
 // Results saved by an older version of the app are dropped, so old rules (like the old FAAB table) never show.
-const CODE = "2026.12.30-1";
+const CODE = "2026.12.31-1";
 let R = LS.get("last", null); if(R && R.code !== CODE){ R = null; LS.set("last", null); }
 let busy = false, timer = 0, nextAt = 0, lastOk = R ? R.at : 0;
 function fmtLeft(ms){ if(ms <= 0) return "Now"; const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; if(d) return `${d}d ${h}h`; return h ? `${h}:${String(m).padStart(2, "0")}:${String(x).padStart(2, "0")}` : `${m}:${String(x).padStart(2, "0")}`; }
@@ -2106,7 +2139,7 @@ function renderTaxi(){
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-xf]"); if(f){ LS.set("xf", f.dataset.xf); renderTaxi(); return; }
   const c = e.target.closest("[data-xcopy]");
-  if(c){ const k = XCARDS[+c.dataset.xcopy]; if(!k) return; const txt = `Taxi check${k.code === "Call-out" ? "" : " (" + k.code + ", Rule Book v1.2.4)"}: ${k.team}${k.mgr ? " (" + k.mgr + ")" : ""}. ${k.text} ${k.ctx}.`;
+  if(c){ const k = XCARDS[+c.dataset.xcopy]; if(!k) return; const txt = `Taxi check${k.code === "Call-out" ? "" : " (" + k.code + ", Rule Book v1.2.5)"}: ${k.team}${k.mgr ? " (" + k.mgr + ")" : ""}. ${k.text} ${k.ctx}.`;
     const done = () => { const o = c.textContent; c.textContent = "Copied"; setTimeout(() => c.textContent = o, 1500); };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {}); return; }
   const d = e.target.closest("[data-xdel]");
@@ -2169,11 +2202,9 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-dr]"
 function gameOf(rid, w){
   const S = R && R.seed; if(!S || !S.bracket || !S.seeds) return "";
   const me = S.seeds.find(x => x.rid === rid); if(!me) return "";
-  const seed = me.seed, g = S.bracket.champ.concat(S.bracket.cons).find(g => g.a && (g.a === seed || g.b === seed) && (g.w === String(w) || (g.w === "16+17" && (w === 16 || w === 17))));
+  const seed = me.seed, g = S.bracket.champ.concat(S.bracket.cons, S.bracket.toilet || []).find(g => g.a && (g.a === seed || g.b === seed) && (g.w === String(w) || (g.w === "16+17" && (w === 16 || w === 17))));
   if(g) return "Week " + w + ": " + g.label.replace(/ \(D\.[^)]*\)/, "");
   if(w === 15 && seed <= 2) return "Week 15: playoff bye";
-  if(w === 15 && (seed === 7 || seed === 8)) return "Week 15: consolation bye";
-  if(seed >= 13) return "No bracket game";
   return "";
 }
 function renderTank(){
@@ -2230,12 +2261,13 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-tw]"
 
 
 /* ---------------- visual bracket (D.2 championship, D.3 consolation) ---------------- */
-// Flag numbers used on the bracket and in the list under it: 1 the 1.09 game, 2 Toilet Bowl, 3 Sleeper's extra games, 4 Week 16 consolation pairings, 5 Week 15 pairings, 6 Week 16 championship pairings (4, 5 and 6 only when Sleeper's differ)
+// Flag numbers used on the bracket and in the list under it: 1 the 1.09 game, 2 Week 17 consolation and Toilet Bowl games, 3 Week 15 consolation pairings, 4 Week 16 consolation and Toilet Bowl pairings,
+// 5 Week 15 pairings, 6 Week 16 championship pairings (2-6 only when Sleeper's differ)
 const flag = (n, ask) => `<a class="fl${ask ? " ask" : ""}" href="#rule-${n}" data-rule="${n}" aria-label="Rule conflict ${n}">${n}</a>`;
 const MD = k => new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", month:"short", day:"numeric"}).format(new Date(k));
 const sName = (S, n) => (S.seeds[n - 1] || {}).name || "Seed " + n;
 const begun = g => !!g && (g.fin || (g.pa || 0) + (g.pb || 0) > 0);   // Sleeper shows 0.00 until the week's first kickoff
-const LEFT = (rs, top) => (rs ? top : !top) ? "Lowest seed left" : "Highest seed left";   // D.2.d: lower = worse rank
+const LEFT = (rs, top) => (rs ? top : !top) ? "Bigger seed number left" : "Smaller seed number left";   // D.2.d, v1.2.5: seed 1 plays the bigger seed number left
 
 const dayOf = k => new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", month:"short", day:"numeric"}).format(new Date(k));
 // Where a two-week game stands right now
@@ -2250,12 +2282,13 @@ function twoLine(S, G){
   if(+d === 0) return "Level on points" + (w17 ? "." : " so far. Week 17 still counts.");
   return w17 ? `${nmS(top)} leads the running total by ${d}.` : G.half ? `${nmS(top)} takes a ${d}-point lead into Week 17. Sleeper's game is over; this one isn't.` : `${nmS(top)} leads by ${d}. Week 17 still counts.`;
 }
-const WIDE = matchMedia("(min-width:1000px)"), SCR = {c:null, k:null};   // SCR: where each bracket is scrolled to, kept across refreshes
+const WIDE = matchMedia("(min-width:1000px)"), SCR = {c:null, k:null, t:null};   // SCR: where each bracket is scrolled to, kept across refreshes
 const EXP = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg>`;
+const ROLL = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 6h17a6.5 14 0 0 1 0 28H12z" fill="currentColor"/><path d="M17 33.6h12v5.4H17z" fill="#ffe3dd"/><ellipse cx="12" cy="20" rx="6.5" ry="14" fill="#ffe3dd"/><ellipse cx="12" cy="20" rx="2.2" ry="4.8" fill="currentColor"/></svg>`;
 const CUP = `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6h16v10a8 8 0 0 1-16 0z" fill="currentColor"/><path d="M12 9H5v2a7 7 0 0 0 7 7M28 9h7v2a7 7 0 0 1-7 7M20 24v6M13 34h14l-2-4H15z"/></svg>`;
-// One bracket. kind: "c" championship, "k" consolation. wide: two sides meeting in the middle; otherwise three rounds left to right.
+// One bracket. kind: "c" championship, "k" consolation, "t" Toilet Bowl. wide: two sides meeting in the middle; otherwise the rounds left to right.
 function bracketHtml(S, my, kind, wide){
-  const sl = S.sl || {ghost:{}}, isMe = n => !!n && (S.seeds[n - 1] || {}).rid === my, nmOf = n => sName(S, n), AL = BOOK.faabAlloc, K = kind === "k";
+  const sl = S.sl || {ghost:{}}, isMe = n => !!n && (S.seeds[n - 1] || {}).rid === my, nmOf = n => sName(S, n), AL = BOOK.faabAlloc;
   const line = (n, ph, end, res) => n ? `<div class="tm ${res || ""}${isMe(n) ? " mine" : ""}"><span class="sd">${n}</span><span class="nm">${esc(nmOf(n))}</span><span class="sc">${end == null ? "" : typeof end === "number" ? end.toFixed(2) : esc(end)}</span></div>` : `<div class="tm ph"><span class="sd"></span><span class="nm">${esc(ph)}</span><span></span></div>`;
   const stat = g => g && g.hold ? `<span class="st un">On hold</span>` : g && g.fin ? (g.off ? `<span class="st fin">Final</span>` : `<span class="st un">Not final</span>`) : begun(g) ? `<span class="st live">Live</span>` : "";
   // One-week game. a and b are seeds (or empty, with a placeholder); g holds the score when both teams are known.
@@ -2271,41 +2304,87 @@ function bracketHtml(S, my, kind, wide){
     const x = G ? G.a : a, y = G ? G.b : b, gap = G && G.half && !G.fin && !((G.wk[1][0] || 0) + (G.wk[1][1] || 0));   // gap: between Week 16 and Week 17
     return `<div class="bx two${isMe(x) || isMe(y) ? " me" : ""}${G && !G.fin && !gap && begun(G) ? " live" : ""}"><div class="bh"><span>${esc(title)}</span>${gap && !G.hold ? `<span class="st">Halfway</span>` : stat(G)}</div><div class="g2"><span class="h">Team</span><span class="h">Wk 16</span><span class="h">Wk 17</span><span class="h t">Total</span>${row(x, pa, 0)}${row(y, pb, 1)}${n === 1 && sl.fiveWk === 16 ? `<span class="stop"></span>` : ""}</div><div class="sl">${flag(n)}<span>${esc(twoLine(S, G))}</span></div>${G && G.note && !G.hold ? `<div class="fb nt">${esc(G.note)}</div>` : ""}<div class="fb">${fb}</div></div>`;
   };
-  const RS = (K ? BOOK.reseedCons : BOOK.reseed) === "sleeper" ? 1 : 0, B = K ? S.bracket.cons : S.bracket.champ;
-  const g1 = B[0], g2 = B[1], s1 = B[2], s2 = B[3], fin = B[4], th = K ? null : B[5], tw = K ? B[5] : B[6], t1 = K ? 7 : 1, t2 = K ? 8 : 2;
-  const fl = K ? (sl.cons16 === "diff" ? flag(4) : "") : sl.champ16 === "diff" ? flag(6) : "";
+  // Shared: week headers on the wide sheet, line styles (y settled, d not final until Wednesday, p still to be played), who leads a live game, the week buttons on a phone
+  const hd = (k, c) => `<div class="wk${S.week === k ? " now" : ""}" style="grid-area:1/${c}">Week ${k}${S.sun ? `<small>${esc(MD(S.sun[k - 15]))}</small>` : ""}</div>`;
+  const ln = g => g.win ? (g.off ? "y" : "d") : "p", ahead = g => begun(g) && !g.hold && g.pa !== g.pb ? (g.pa > g.pb ? g.a : g.b) : null;
+  const rounds = rs => `<div class="rt${rs.length === 2 ? " r2" : ""}" role="group" aria-label="Round">${rs.map(([k, t], i) => `<button type="button" data-rd="${i}" aria-pressed="false">Week ${k}<small>${t}</small></button>`).join("")}</div>`;
+  const inSl = n => sl.cons16 === "diff" || sl.cons17 === "diff" ? "" : `. Sleeper: ${n}`;   // Sleeper's names for the Week 17 consolation games, while its games match the book's
+  const lost = g => g.lose || null, fromQ = (g, t) => line(lost(g), `Loser of ${g.a}\u00a0v\u00a0${g.b}`, g.lose && !g.off ? "Not final" : "", "");
+  if(kind === "k") return consTree();
+  if(kind === "t") return toiletTree();
+  // Consolation, v1.2.5 (D.3.a): eight teams, no byes. Week 15 7v14, 8v13, 9v12, 10v11; Week 16 reseeded; Week 17 the Consolation Bowl and a no-stakes game.
+  function consTree(){
+    const [k1, k2, k3, k4, s1, s2, fin, ns] = S.bracket.cons, Q = [k1, k2, k3, k4], KB = S.cons || {};
+    const f3 = KB.bad ? flag(3) : "", f4 = sl.cons16 === "diff" ? flag(4) : "", f2 = sl.cons17 === "diff" ? flag(2) : "";
+    // Each Week 15 game sits next to the semifinal its winner plays in, so the lines don't cross: smallest and biggest winners on one side, the middle two on the other.
+    // Until every Week 15 game has a leader, the chalk layout: 7v14 and 10v11 feed one semifinal, 8v13 and 9v12 the other.
+    const wv = Q.map(g => g.win || ahead(g)), known = wv.every(Boolean), o4 = known ? wv.slice().sort((x, y) => x - y) : null;
+    const side = known ? [Q.filter((g, i) => wv[i] === o4[0] || wv[i] === o4[3]), Q.filter((g, i) => wv[i] === o4[1] || wv[i] === o4[2])] : [[k1, k4], [k2, k3]];
+    side.forEach(p => p.sort((x, y) => (x.win || ahead(x) || x.a) - (y.win || ahead(y) || y.a)));
+    const [q1, q2] = side[0], [q3, q4] = side[1];
+    const q = (id, g) => box(id, `${g.a} v ${g.b}`, g, g.a, g.b, "", "", {flag:f3});
+    const semi = (id, g, pa, pb) => box(id, "Semifinal", g, g.ta ? g.a : null, g.ta ? g.b : null, pa, pb, {flag:f4});
+    const SW = wide ? "Winner" : "Semifinal winner", SL = wide ? "Loser" : "Semifinal loser";
+    const final = box("f", "Consolation Bowl", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", flag:f2, fb:`Winner runs the last-place renaming (D.3.c.iii)${inSl("Finals")}`});
+    const nsb = box("n", "No-stakes game", ns, ns.ta ? ns.a : s1.lose, ns.ta ? ns.b : s2.lose, SL, SL, {flag:f2, fb:`Nothing rides on it. Wagers encouraged (D.3.a.v)${inSl("9th place")}`});
+    const cup = `<div class="cw">${CUP}<span>Consolation winner${fin.win && !fin.off ? ", if it holds" : ""}<b>${fin.win ? esc(nmOf(fin.win)) : S.sun ? "Decided " + esc(MD(S.sun[2])) : "Decided in Week 17"}</b></span></div>`;
+    const drop = `<div class="bx by"><div class="bh"><span>Week 15 losers drop to the Toilet Bowl (D.3.b.i)</span></div>${Q.map(fromQ).join("")}</div>`;
+    const ql = s1.ta ? (Q.every(g => g.off) ? "y" : "d") : "p", w = `data-w="q1.s1.${ql} q2.s1.${ql} q3.s2.${ql} q4.s2.${ql} s1.f.${ln(s1)} s2.f.${ln(s2)}"`, dash = [ql, ln(s1), ln(s2)].includes("d");
+    const sides = `<div class="L1">${q("q1", q1)}${q("q2", q2)}</div><div class="S1">${semi("s1", s1, "Smallest seed number left", "Biggest seed number left")}</div><div class="M1">${wide ? "" : cup}${final}${wide ? "" : nsb}</div><div class="S2">${semi("s2", s2, "2nd-smallest seed number left", "2nd-biggest seed number left")}</div><div class="R1">${q("q3", q3)}${q("q4", q4)}</div>`;
+    const nowIs = !s1.ta && known ? ` As scores stand: ${o4[0]}\u00a0${esc(nmOf(o4[0]))} vs ${o4[3]}\u00a0${esc(nmOf(o4[3]))}, ${o4[1]}\u00a0${esc(nmOf(o4[1]))} vs ${o4[2]}\u00a0${esc(nmOf(o4[2]))}.` : "";
+    const note = `<p class="bnote">${s1.ta ? "" : `Week 16 is reseeded: the smallest seed number left plays the biggest, and the middle two play each other (D.3.a.iii).${nowIs} `}${dash ? "Dashed lines are not final until Wednesday." : ""}</p>`;
+    if(wide) return `<div class="bt wide k8" ${w}>${hd(15, 1)}${hd(16, 2)}${hd(17, 3)}${hd(16, 4)}${hd(15, 5)}${sides}</div><div class="lowr row"><div class="xs">${nsb}</div>${drop}</div>`;
+    return `${rounds([[15, "First round"], [16, "Semifinals"], [17, "Final"]])}<div class="sc-x" tabindex="0" role="region" aria-label="Consolation bracket, swipe between weeks"><div class="bt" ${w}>${sides}</div></div>${note}<div class="lowr">${drop}</div>`;
+  }
+  // Toilet Bowl, v1.2.5 (D.3.b): the four Week 15 consolation losers. Week 16 semifinals, reseeded; the two losers play the Toilet Bowl in Week 17, the two winners a no-stakes game.
+  function toiletTree(){
+    const [t1, t2, fin, ns] = S.bracket.toilet, Q = S.bracket.cons.slice(0, 4);
+    const f4 = sl.cons16 === "diff" ? flag(4) : "", f2 = sl.cons17 === "diff" ? flag(2) : "";
+    const semi = (id, g, pa, pb) => box(id, "Semifinal", g, g.ta ? g.a : null, g.ta ? g.b : null, pa, pb, {flag:f4});
+    const SW = wide ? "Winner" : "Semifinal winner", SL = wide ? "Loser" : "Semifinal loser";
+    const final = box("f", "Toilet Bowl", fin, fin.ta ? fin.a : t1.lose, fin.ta ? fin.b : t2.lose, SL, SL, {cls:"loo", flag:f2, fb:`Loser plans the in-person rookie draft (D.3.b.iv)${inSl("13th place")}`});
+    const nsb = box("n", "No-stakes game", ns, ns.ta ? ns.a : t1.win, ns.ta ? ns.b : t2.win, SW, SW, {flag:f2, fb:`Nothing rides on it. Wagers encouraged (D.3.b.iii)${inSl("11th place")}`});
+    const roll = `<div class="cw loo">${ROLL}<span>Plans the rookie draft${fin.win && !fin.off ? ", if it holds" : ""}<b>${fin.lose ? esc(nmOf(fin.lose)) : S.sun ? "Decided " + esc(MD(S.sun[2])) : "Decided in Week 17"}</b></span></div>`;
+    const who = `<div class="bx by"><div class="bh"><span>In it: the four Week 15 consolation losers (D.3.b.i)</span></div>${Q.map(fromQ).join("")}</div>`;
+    const w = `data-w="s1.f.${ln(t1)} s2.f.${ln(t2)}"`, dash = [ln(t1), ln(t2)].includes("d");
+    const sides = `<div class="S1">${semi("s1", t1, "Smallest seed number to lose Week 15", "Biggest seed number to lose Week 15")}</div><div class="M1">${wide ? "" : roll}${final}${wide ? "" : nsb}</div><div class="S2">${semi("s2", t2, "2nd-smallest to lose Week 15", "2nd-biggest to lose Week 15")}</div>`;
+    const note = `<p class="bnote">${t1.ta ? "" : "Reseeded: the smallest seed number plays the biggest, and the other two play each other (D.3.b.ii). "}The two semifinal losers play the Toilet Bowl; the winners play a no-stakes game (D.3.b.iii).${dash ? " Dashed lines are not final until Wednesday." : ""}</p>`;
+    if(wide) return `<div class="bt wide r2" ${w}>${hd(16, 1)}${hd(17, 2)}${hd(16, 3)}${sides}</div><div class="lowr row"><div class="xs">${nsb}</div>${who}</div>`;
+    return `${rounds([[16, "Semifinals"], [17, "Toilet Bowl"]])}<div class="sc-x" tabindex="0" role="region" aria-label="Toilet Bowl bracket, swipe between weeks"><div class="bt r2" ${w}>${sides}</div></div>${note}<div class="lowr">${who}</div>`;
+  }
+  // Championship (D.2)
+  const RS = BOOK.reseed === "sleeper" ? 1 : 0, B = S.bracket.champ;
+  const g1 = B[0], g2 = B[1], s1 = B[2], s2 = B[3], fin = B[4], th = B[5], tw = B[6], t1 = 1, t2 = 2;
+  const fl = sl.champ16 === "diff" ? flag(6) : "";
   // The Week 15 game whose winner meets the top seed is drawn next to it, so the lines don't cross once both games are over
   const rem = g1.win && g2.win ? [g1.win, g2.win].sort((x, y) => x - y) : null, first = RS ? g2 : g1, top = rem ? (g1.win === rem[RS] ? g1 : g2) : first, low = top === g1 ? g2 : g1;
   const q = (id, g) => box(id, `${g.a} v ${g.b}`, g, g.a, g.b);
   const semi = (id, g, seed, k) => box(id, "Semifinal", g, seed, g.ta ? (g.a === seed ? g.b : g.a) : null, "", LEFT(RS, !k), {flag:k ? "" : fl});
   const SW = wide ? "Winner" : "Semifinal winner";
-  const final = K ? box("f", "Consolation Bowl", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", fb:"Winner runs the last-place renaming"})
-    : box("f", "Championship", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", fb:`Champion\u00a0${AL[13]}$$ · Runner\u2011up\u00a0${AL[12]}$$`});
-  const third = K ? "" : box("t", "3rd place", th, th.ta ? th.a : s1.lose, th.ta ? th.b : s2.lose, "Semifinal loser", "Semifinal loser", {fb:`3rd ${AL[11]}$$ · 4th ${AL[10]}$$`});
-  const cup = `<div class="cw">${CUP}<span>${K ? "Consolation winner" : "Champion"}${fin.win && !fin.off ? ", if it holds" : ""}<b>${fin.win ? esc(nmOf(fin.win)) : S.sun ? "Decided " + esc(MD(S.sun[2])) : "Decided in Week 17"}</b></span></div>`;
-  const twoCard = K ? two("Toilet Bowl", tw, g1.lose, g2.lose, `Loser of ${g1.a}\u00a0v\u00a0${g1.b}`, `Loser of ${g2.a}\u00a0v\u00a0${g2.b}`, 2, "Loser plans the in-person rookie draft (D.3.b.ii).")
-    : two("Rookie pick 1.09 game", tw, g1.lose, g2.lose, `Loser of ${g1.a}\u00a0v\u00a0${g1.b}`, `Loser of ${g2.a}\u00a0v\u00a0${g2.b}`, 1, `Winner picks 1.09 and gets ${AL[8]}$$. Loser picks 1.10 and gets ${AL[9]}$$.`);
-  const none = K && S.seeds.length > 12 ? `<div class="bx by">${S.seeds.slice(12).map(x => line(x.seed, "", "No game")).join("")}${Object.keys(sl.ghost).length ? "" : `<div class="gh">${flag(3)}<span>The book has no games for 13 and 14</span></div>`}</div>` : "";
-  const odd = !K && S.mismatch ? `<div class="bx by"><div class="gh" style="border:0">${flag(5)}<span>Sleeper pairs Week 15 differently</span></div></div>` : "";
+  const final = box("f", "Championship", fin, fin.ta ? fin.a : s1.win, fin.ta ? fin.b : s2.win, SW, SW, {cls:"ttl", fb:`Champion\u00a0${AL[13]}$$ · Runner\u2011up\u00a0${AL[12]}$$`});
+  const third = box("t", "3rd place", th, th.ta ? th.a : s1.lose, th.ta ? th.b : s2.lose, "Semifinal loser", "Semifinal loser", {fb:`3rd ${AL[11]}$$ · 4th ${AL[10]}$$`});
+  const cup = `<div class="cw">${CUP}<span>Champion${fin.win && !fin.off ? ", if it holds" : ""}<b>${fin.win ? esc(nmOf(fin.win)) : S.sun ? "Decided " + esc(MD(S.sun[2])) : "Decided in Week 17"}</b></span></div>`;
+  const twoCard = two("Rookie pick 1.09 game", tw, g1.lose, g2.lose, `Loser of ${g1.a}\u00a0v\u00a0${g1.b}`, `Loser of ${g2.a}\u00a0v\u00a0${g2.b}`, 1, `Winner picks 1.09 and gets ${AL[8]}$$. Loser picks 1.10 and gets ${AL[9]}$$.`);
+  const odd = S.mismatch ? `<div class="bx by"><div class="gh" style="border:0">${flag(5)}<span>Sleeper pairs Week 15 differently</span></div></div>` : "";
   // Line styles: y = settled, d = not final until Wednesday, p = still to be played
-  const ln = g => g.win ? (g.off ? "y" : "d") : "p", ql = rem ? (g1.off && g2.off ? "y" : "d") : "p";
+  const ql = rem ? (g1.off && g2.off ? "y" : "d") : "p";
   const w = `data-w="b1.s1.y b2.s2.y q1.s1.${ql} q2.s2.${ql} s1.f.${ln(s1)} s2.f.${ln(s2)}"`, dash = [ql, ln(s1), ln(s2)].includes("d");
-  const hd = (k, c) => `<div class="wk${S.week === k ? " now" : ""}" style="grid-area:1/${c}">Week ${k}${S.sun ? `<small>${esc(MD(S.sun[k - 15]))}</small>` : ""}</div>`;
   const sides = `<div class="L1">${bye("b1", t1)}${q("q1", top)}</div><div class="S1">${semi("s1", s1, t1, 0)}</div><div class="M1">${wide ? "" : cup}${final}${wide ? "" : third}</div><div class="S2">${semi("s2", s2, t2, 1)}</div><div class="R1">${wide ? bye("b2", t2) + q("q2", low) : q("q2", low) + bye("b2", t2)}</div>`;
-  const ahead = g => begun(g) && !g.hold && g.pa !== g.pb ? (g.pa > g.pb ? g.a : g.b) : null, l1 = ahead(g1), l2 = ahead(g2), lo = [l1, l2].sort((x, y) => x - y);
+  const l1 = ahead(g1), l2 = ahead(g2), lo = [l1, l2].sort((x, y) => x - y);
   const nowIs = !rem && l1 && l2 ? ` As scores stand: ${esc(nmOf(t1))} vs ${lo[RS]}\u00a0${esc(nmOf(lo[RS]))}, ${esc(nmOf(t2))} vs ${lo[1 - RS]}\u00a0${esc(nmOf(lo[1 - RS]))}.` : "";
-  const note = `<p class="bnote">${rem ? "" : `Seed ${t1} plays the lowest seed left, meaning the worst rank (${K ? "D.3.a.iv" : "D.2.d"}).${nowIs} `}${dash ? "Dashed lines are not final until Wednesday." : ""}</p>`;
-  if(wide) return `<div class="bt wide${begun(s1) || begun(s2) ? " eq" : ""}" ${w}>${hd(15, 1)}${hd(16, 2)}${hd(17, 3)}${hd(16, 4)}${hd(15, 5)}${sides}</div><div class="lowr row"><div class="xs">${K ? none : third + odd}</div>${twoCard}</div>`;
-  return `<div class="rt" role="group" aria-label="Round">${[[15, "First round"], [16, "Semifinals"], [17, K ? "Final" : "Championship"]].map(([k, t], i) => `<button type="button" data-rd="${i}" aria-pressed="false">Week ${k}<small>${t}</small></button>`).join("")}</div>
-    <div class="sc-x" tabindex="0" role="region" aria-label="${K ? "Consolation" : "Championship"} bracket, swipe between weeks"><div class="bt" ${w}>${sides}</div></div>${note}<div class="lowr">${odd}${twoCard}${none}</div>`;
+  const note = `<p class="bnote">${rem ? "" : `Seed ${t1} plays the remaining team with the bigger seed number (D.2.d).${nowIs} `}${dash ? "Dashed lines are not final until Wednesday." : ""}</p>`;
+  if(wide) return `<div class="bt wide${begun(s1) || begun(s2) ? " eq" : ""}" ${w}>${hd(15, 1)}${hd(16, 2)}${hd(17, 3)}${hd(16, 4)}${hd(15, 5)}${sides}</div><div class="lowr row"><div class="xs">${third + odd}</div>${twoCard}</div>`;
+  return `${rounds([[15, "First round"], [16, "Semifinals"], [17, "Championship"]])}
+    <div class="sc-x" tabindex="0" role="region" aria-label="Championship bracket, swipe between weeks"><div class="bt" ${w}>${sides}</div></div>${note}<div class="lowr">${odd}${twoCard}</div>`;
 }
 function renderBracket(S, my){
-  const el = $("brks"); if(!S.bracket || !S.seeds || S.seeds.length < 12){ el.innerHTML = `<div class="empty">The bracket appears once the seeds are set.</div>`; return; }
-  const ms = (S.seeds.find(x => x.rid === my) || {}).seed;
-  let bk = LS.get("bk", null); if(bk !== "c" && bk !== "k") bk = ms && ms >= 7 ? "k" : "c";
+  const el = $("brks"); if(!S.bracket || !S.seeds || S.seeds.length < 14){ el.innerHTML = `<div class="empty">The bracket appears once the seeds are set.</div>`; return; }
+  const ms = (S.seeds.find(x => x.rid === my) || {}).seed, inT = ms && S.bracket.cons.slice(0, 4).some(g => g.lose === ms);
+  let bk = LS.get("bk", null); if(!["c", "k", "t"].includes(bk)) bk = !ms || ms < 7 ? "c" : inT ? "t" : "k";
   document.querySelectorAll("#bkSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.bk === bk));
   const one = (k, t, sub) => `<div class="brk${bk === k ? "" : " off"}" data-bk="${k}"><div class="bkh"><h3>${t}</h3><button type="button" class="fullB" data-full="${k}">${EXP}Full bracket</button></div><p class="bsub">${sub}</p>${bracketHtml(S, my, k, WIDE.matches)}</div>`;
-  el.innerHTML = one("c", "Championship", "Seeds 1-6. $800, $400 and $200 for the top three (E.1)") + one("k", "Consolation", "Seeds 7-14. These games don't move draft picks (B.2.d)");
+  el.innerHTML = one("c", "Championship", "Seeds 1-6. $800, $400 and $200 for the top three (E.1)") + one("k", "Consolation", "Seeds 7-14. Week 15 winners play on; losers drop to the Toilet Bowl. These games don't move draft picks (B.2.d)")
+    + one("t", "Toilet Bowl", "The four Week 15 consolation losers. The Toilet Bowl loser plans the in-person rookie draft (D.3.b)");
   wireObs.disconnect();
   el.querySelectorAll(".bt").forEach(t => { wireObs.observe(t); wires(t); });
   el.querySelectorAll(".sc-x").forEach(x => { const k = x.closest(".brk").dataset.bk; x.addEventListener("scroll", () => { if(!x.clientWidth) return; SCR[k] = x.scrollLeft; markRound(x); }, {passive:true}); placeRound(x, k, S); });
@@ -2313,9 +2392,10 @@ function renderBracket(S, my){
 }
 WIDE.addEventListener("change", () => { if(R && R.seed) renderBracket(R.seed, mine()); });
 // Swiping between rounds
-const stops = x => { const m = x.scrollWidth - x.clientWidth, c = x.querySelector(".S1"); return [0, Math.max(0, Math.min(m, c.offsetLeft + x.querySelector(".bt").offsetLeft - x.offsetLeft + c.offsetWidth / 2 - x.clientWidth / 2)), m]; };
-function markRound(x){ const s = stops(x), i = s[2] < 5 ? Math.min(2, Math.max(0, R.seed.week - 15)) : s.reduce((b, v, j) => Math.abs(v - x.scrollLeft) < Math.abs(s[b] - x.scrollLeft) ? j : b, 0); x.closest(".brk").querySelectorAll("[data-rd]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.rd === i)); }
-function placeRound(x, k, S){ if(!x.clientWidth) return; const at = SCR[k] == null ? stops(x)[Math.min(2, Math.max(0, S.week - 15))] : SCR[k]; x.style.scrollSnapType = "none"; x.scrollLeft = at; x.style.scrollSnapType = ""; markRound(x); }
+const stops = x => { const m = x.scrollWidth - x.clientWidth, c = x.querySelector(".S1"); if(x.querySelector(".bt.r2")) return [0, m]; return [0, Math.max(0, Math.min(m, c.offsetLeft + x.querySelector(".bt").offsetLeft - x.offsetLeft + c.offsetWidth / 2 - x.clientWidth / 2)), m]; };
+const wk1 = x => x.querySelector(".bt.r2") ? 16 : 15;   // the first week a bracket plays
+function markRound(x){ const s = stops(x), n = s.length - 1, i = s[n] < 5 ? Math.min(n, Math.max(0, R.seed.week - wk1(x))) : s.reduce((b, v, j) => Math.abs(v - x.scrollLeft) < Math.abs(s[b] - x.scrollLeft) ? j : b, 0); x.closest(".brk").querySelectorAll("[data-rd]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.rd === i)); }
+function placeRound(x, k, S){ if(!x.clientWidth) return; const s = stops(x), at = SCR[k] == null ? s[Math.min(s.length - 1, Math.max(0, S.week - wk1(x)))] : SCR[k]; x.style.scrollSnapType = "none"; x.scrollLeft = at; x.style.scrollSnapType = ""; markRound(x); }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rd]"); if(!b) return; const x = b.closest(".brk").querySelector(".sc-x"); x.scrollTo({left:stops(x)[+b.dataset.rd], behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
 // Bracket lines, measured from the boxes so they fit any name length and screen width. Offsets, not screen positions, so they also work on the sideways sheet.
 const wireObs = new ResizeObserver(es => es.forEach(e => wires(e.target)));
@@ -2323,7 +2403,7 @@ function wires(t){
   if(!t.offsetWidth) return;
   const at = id => { let n = t.querySelector(`[data-n="${id}"]`); if(!n) return null; if(n.classList.contains("by")) n = n.firstElementChild; let l = 0, y = 0, e = n; while(e && e !== t){ l += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return {l, r:l + n.offsetWidth, m:y + n.offsetHeight / 2}; };
   // A long single word (Fumblebrewski) shrinks to fit its box instead of breaking
-  t.querySelectorAll(".nm").forEach(n => { n.style.fontSize = ""; n.style.overflowWrap = "normal"; const cs = getComputedStyle(n), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), k = (n.clientWidth - pad) / Math.max(1, n.scrollWidth - pad); if(n.scrollWidth > n.clientWidth && k < 1){ const fs = parseFloat(cs.fontSize) * k * .98; n.style.fontSize = Math.max(12, fs).toFixed(2) + "px"; if(fs < 12) n.style.overflowWrap = "anywhere"; } });
+  t.querySelectorAll(".nm").forEach(n => { n.style.fontSize = ""; n.style.overflowWrap = "normal"; n.style.hyphens = ""; const cs = getComputedStyle(n), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), k = (n.clientWidth - pad) / Math.max(1, n.scrollWidth - pad); if(n.scrollWidth > n.clientWidth && k < 1){ const fs = parseFloat(cs.fontSize) * k * .98; n.style.fontSize = Math.max(12, fs).toFixed(2) + "px"; if(fs < 12){ n.style.hyphens = "auto"; n.style.overflowWrap = "anywhere"; } } });
   const g = parseFloat(getComputedStyle(t).columnGap) || 30, st = {y:'stroke="#ffd03a" stroke-width="4"', d:'stroke="#ffd03a" stroke-width="3" stroke-dasharray="7 5"', p:'stroke="#7fb79d" stroke-width="3"'}, rank = {p:0, d:1, y:2};
   const out = (t.dataset.w || "").split(" ").map(x => x.split(".")).sort((a, b) => rank[a[2]] - rank[b[2]]).map(([a, b, k]) => { const A = at(a), Z = at(b); if(!A || !Z) return ""; if(Math.abs(A.m - Z.m) < 7) A.m = Z.m; const rev = A.l > Z.l, x0 = rev ? A.l : A.r, x1 = rev ? Z.r : Z.l, x = x0 + (rev ? -g : g) / 2; return `<path d="M${x0} ${A.m}H${x}V${Z.m}H${x1}" fill="none" ${st[k]} stroke-linejoin="miter"/>`; });
   let v = t.querySelector(":scope>svg"); if(!v){ v = document.createElementNS("http://www.w3.org/2000/svg", "svg"); v.setAttribute("aria-hidden", "true"); t.prepend(v); }
@@ -2332,7 +2412,7 @@ function wires(t){
 /* ---------------- the whole bracket on one screen ---------------- */
 let FULL = null, fullFrom = null, fullHist = false;
 const fullEl = (() => { const d = document.createElement("div"); d.className = "full"; d.id = "full"; d.hidden = true; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Full bracket");
-  d.innerHTML = `<div class="fbox"><div class="fpg"><div class="fh"><button type="button" data-fk="c">Championship</button><button type="button" data-fk="k">Consolation</button><button type="button" class="fx" id="fullX">Close</button></div><div class="fs"><div class="fz"></div></div></div></div>`; document.body.append(d); return d; })();
+  d.innerHTML = `<div class="fbox"><div class="fpg"><div class="fh"><button type="button" data-fk="c">Championship</button><button type="button" data-fk="k">Consolation</button><button type="button" data-fk="t">Toilet Bowl</button><button type="button" class="fx" id="fullX">Close</button></div><div class="fs"><div class="fz"></div></div></div></div>`; document.body.append(d); return d; })();
 function drawFull(){
   const S = R && R.seed; if(!S || !FULL) return;
   fullEl.querySelectorAll("[data-fk]").forEach(b => b.setAttribute("aria-pressed", b.dataset.fk === FULL));
@@ -2423,10 +2503,11 @@ const TB = (() => {
     if(!R) return [];
     const S = R.seed, wk = R.week, my = mine(), out = [], over = (R.windows || []).length > 0 && R.windows.every(w => w.st === "post");
     if(S && S.bracket && S.seeds && wk >= 15 && wk <= 17){
-      const C = S.bracket.champ, K = S.bracket.cons, rid = n => (S.seeds[n - 1] || {}).rid;
+      const C = S.bracket.champ, K = S.bracket.cons, T = S.bracket.toilet || [], rid = n => (S.seeds[n - 1] || {}).rid;
       const NM = new Map([[C[0], "First round"], [C[1], "First round"], [C[2], "Semifinal"], [C[3], "Semifinal"], [C[4], "Championship"], [C[5], "3rd place"], [C[6], "1.09 game, two weeks"],
-        [K[0], "Consolation"], [K[1], "Consolation"], [K[2], "Consolation semifinal"], [K[3], "Consolation semifinal"], [K[4], "Consolation Bowl"], [K[5], "Toilet Bowl, two weeks"]]);
-      C.concat(K).forEach(g => {
+        [K[0], "Consolation"], [K[1], "Consolation"], [K[2], "Consolation"], [K[3], "Consolation"], [K[4], "Consolation semifinal"], [K[5], "Consolation semifinal"], [K[6], "Consolation Bowl"], [K[7], "No-stakes game"],
+        [T[0], "Toilet Bowl semifinal"], [T[1], "Toilet Bowl semifinal"], [T[2], "Toilet Bowl"], [T[3], "No-stakes game"]]);
+      C.concat(K, T).forEach(g => {
         if(!g || !g.ta || !g.tb || !(g.w === String(wk) || (g.w === "16+17" && wk >= 16))) return;
         out.push({a:{n:g.ta, s:g.a, p:g.pa || 0, rid:rid(g.a)}, b:{n:g.tb, s:g.b, p:g.pb || 0, rid:rid(g.b)}, t:NM.get(g) || "Playoffs", st:g.fin ? "Final" : begun(g) ? "Live" : "Pregame"});
       });
@@ -2612,7 +2693,7 @@ const TB = (() => {
 /* ---------------- the list behind the flags ---------------- */
 function renderRules(S){
   const sl = S.sl || {ghost:{}}, K = S.cons || {}, N = n => `(${n}) ${esc(sName(S, n))}`, li = a => esc(a.join("; "));
-  if(!S.bracket || !S.seeds || S.seeds.length < 12){ $("dis").innerHTML = ""; $("disLead").textContent = ""; return; }
+  if(!S.bracket || !S.seeds || S.seeds.length < 14){ $("dis").innerHTML = ""; $("disLead").textContent = ""; return; }
   const card = (n, ask, title, tag, cls, rows, todo) => `<div class="ds" id="rule-${n}"><div class="t"><span class="fl${ask ? " ask" : ""}">${n}</span><b>${title}</b><span class="tag ${cls}">${tag}</span></div><dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl><div class="do">${todo}</div></div>`;
   // Did Sleeper's one-week 5th-place game name a different winner than the two-week total?
   const race = g => {
@@ -2621,15 +2702,14 @@ function renderRules(S){
     if(one) return ` Sleeper shows ${N(one)} as the winner after Week 16. That isn't the result: Week 17 still counts.`;
     return "";
   };
-  const p9 = S.bracket.champ[6], tb = S.bracket.cons[5], out = [];
+  const p9 = S.bracket.champ[6], [, , , , h1, h2, kb, kn] = S.bracket.cons, [t1, t2, tb, tn] = S.bracket.toilet, out = [], vs = g => `${N(g.a)} vs ${N(g.b)}`;
   out.push(card(1, false, "Rookie pick 1.09 game", "By the book", "", [["Book", "The two Week 15 losers play over Weeks 16 and 17, and the winner picks 9th (D.2.g, B.2.d)."], ["Sleeper", sl.fiveWk ? `Can't run a two-week game. Its 5th-place game is Week ${sl.fiveWk} only.` : "Can't run a two-week game. Its 5th-place game is one week."]], `The two-week total here decides picks 1.09 and 1.10 and the FAAB that goes with them.${race(p9)}`));
-  out.push(card(2, false, "Toilet Bowl", "By the book", "", [["Book", "The two Week 15 consolation losers play over Weeks 16 and 17, total points (D.3.b.i)."], ["Sleeper", "Can't run it. It gives those teams one-week place games, often against other teams."]], `The two-week total here decides who plans the rookie draft.${tb && tb.win ? ` ${N(tb.lose)} ${tb.off ? "lost it." : "trails, pending Wednesday's corrections."}` : ""}`));
-  const ex = Object.keys(sl.ghost);
-  out.push(card(3, false, "Seeds 13 and 14", ex.length || K.extra && K.extra.length ? "Sleeper's games don't count" : "Gap in the book", ex.length || K.extra && K.extra.length ? "" : "ask", [["Book", "Consolation is for \"the remaining 6 teams\", seeds 7-12, with byes for 7 and 8 (D.3.a). That was written for 12 teams; the league has 14 (A.1.e)."], ["Sleeper", K.known ? (K.extra.length ? `Has games the book doesn't: ${li(K.extra)}.` : "No extra games.") + (K.missing.length ? ` Missing: ${li(K.missing)}.` : "") : "No consolation bracket loaded yet."]], ex.length ? `${N(7)} and ${N(8)} keep their byes whatever those scores say.` : "Seeds 13 and 14 sit out unless the league votes a change for next season (A.2.f)."));
-  const kd = sl.cons16 === "diff", [, , h1, h2] = S.bracket.cons;
-  if(kd) out.push(card(4, false, "Week 16 consolation pairings", "By the book", "", [["Book", "The 7 seed plays the lowest seed left, the 8 seed the highest (D.3.a.iv). Lowest means the worst rank, as in D.2.d's example."], ["Sleeper", "Has different Week 16 consolation semifinals."]], `By the rule book: ${N(h1.a)} vs ${N(h1.b)} and ${N(h2.a)} vs ${N(h2.b)}.`));
+  // Consolation and Toilet Bowl, v1.2.5 (D.3): Sleeper runs the same 8-team bracket, but keeps its Week 16 games fixed where the book reseeds
+  if(K.known && K.bad) out.push(card(3, false, "Week 15 consolation pairings", "By the book", "", [["Book", "7 vs 14, 8 vs 13, 9 vs 12 and 10 vs 11 (D.3.a.ii)."], ["Sleeper", (K.extra.length ? `Has games the book doesn't: ${li(K.extra)}.` : "") + (K.missing.length ? ` Missing: ${li(K.missing)}.` : "")]], "The rule book's games count."));
+  if(sl.cons16 === "diff") out.push(card(4, false, "Week 16 consolation and Toilet Bowl pairings", "By the book", "", [["Book", "Reseeded: in each bracket the smallest seed number left plays the biggest, and the middle two play each other (D.3.a.iii, D.3.b.ii)."], ["Sleeper", "Keeps its fixed bracket, so its Week 16 games differ."]], `By the rule book: consolation ${vs(h1)} and ${vs(h2)}; Toilet Bowl ${vs(t1)} and ${vs(t2)}.`));
+  if(sl.cons17 === "diff") out.push(card(2, false, "Week 17 consolation and Toilet Bowl games", "By the book", "", [["Book", "Consolation Bowl for the consolation semifinal winners; Toilet Bowl for the Toilet Bowl semifinal losers; no-stakes games for the rest (D.3.a.v, D.3.b.iii)."], ["Sleeper", "Has different Week 17 games."]], `By the rule book: Consolation Bowl ${vs(kb)}, Toilet Bowl ${vs(tb)}. The Toilet Bowl loser plans the in-person rookie draft (D.3.b.iv).`));
   if(S.mismatch) out.push(card(5, false, "Week 15 championship pairings", "By the book", "", [["Book", `${N(4)} vs ${N(5)}, ${N(3)} vs ${N(6)}. Byes for ${N(1)} and ${N(2)} (D.2.b-c, H.3).`], ["Sleeper", `${esc(S.sleeper.pairs.map(p => p.join(" vs ")).join("; "))}. Byes for ${esc(S.sleeper.byes.join(" and "))}.`]], "Sleeper breaks ties on points scored; the book goes head-to-head first."));
-  if(sl.champ16 === "diff") out.push(card(6, false, "Week 16 championship pairings", "By the book", "", [["Book", "The 1 seed plays the lowest seed left, the 2 seed the highest (D.2.d)."], ["Sleeper", "Has different Week 16 semifinals."]], `By the rule book: ${N(S.bracket.champ[2].a)} vs ${N(S.bracket.champ[2].b)} and ${N(S.bracket.champ[3].a)} vs ${N(S.bracket.champ[3].b)}.`));
+  if(sl.champ16 === "diff") out.push(card(6, false, "Week 16 championship pairings", "By the book", "", [["Book", "Seed 1 plays the remaining team with the bigger seed number, seed 2 the smaller (D.2.d)."], ["Sleeper", "Has different Week 16 semifinals."]], `By the rule book: ${N(S.bracket.champ[2].a)} vs ${N(S.bracket.champ[2].b)} and ${N(S.bracket.champ[3].a)} vs ${N(S.bracket.champ[3].b)}.`));
   const hit = document.querySelector(".ds.hit"), hid = hit && hit.id;
   $("dis").innerHTML = out.join(""); if(hid && $(hid)) $(hid).classList.add("hit");
   $("disLead").innerHTML = "<b>This app is an unofficial optimized reference tool.</b> It works out the bracket, seeds, picks and FAAB from the rule book and shows where Sleeper differs. Sleeper supplies each week's points. The commissioner makes every ruling.";
@@ -2637,21 +2717,22 @@ function renderRules(S){
 // The bracket as plain text for the league chat
 function bracketText(S){
   const P = S.bracket; if(!P || S.week < 15) return "";
-  const [c1, c2, s1, s2, ch, th, p9] = P.champ, [k1, k2, h1, h2, kb, tb] = P.cons, w = Math.min(17, S.week), n = x => sName(S, x), f = v => (v || 0).toFixed(2), T = (g, x) => x === g.a ? f(g.pa) : f(g.pb);
+  const [c1, c2, s1, s2, ch, th, p9] = P.champ, [k1, k2, k3, k4, h1, h2, kb, kn] = P.cons, [t1, t2, tb, tn] = P.toilet, w = Math.min(17, S.week), n = x => sName(S, x), f = v => (v || 0).toFixed(2), T = (g, x) => x === g.a ? f(g.pa) : f(g.pb);
   const line = (t, g, idle) => { if(!g.ta) return idle ? `${t}: ${idle}` : ""; const two = g.w === "16+17", part = i => two && g.wk[1][i] ? ` (${f(g.wk[0][i])} + ${f(g.wk[1][i])})` : "";
     if(!begun(g)) return `${t}: ${g.ta} vs ${g.tb}`; if(g.hold) return `${t}: ${g.ta} vs ${g.tb}, on hold. ${g.hold}.`;
     const x = `${t}: ${g.ta} ${f(g.pa)}${part(0)}, ${g.tb} ${f(g.pb)}${part(1)}`; return g.tie ? x + ". Tied." : g.win ? `${x}. ${n(g.win)} ${g.off ? "wins" : "ahead"}.` : x; };
-  const RK = BOOK.reseedCons === "sleeper";
   const by = {
-    15:() => [line("4 v 5", c1), line("3 v 6", c2), line(`Consolation ${k1.a} v ${k1.b}`, k1), line(`Consolation ${k2.a} v ${k2.b}`, k2), `Byes: ${[1, 2, 7, 8].map(n).join(", ")}`, S.seeds.length > 12 ? `Not playing: ${S.seeds.slice(12).map(x => x.name).join(", ")}` : ""],
-    16:() => [line("Semifinal", s1, `${n(1)} vs the lowest seed left`), line("Semifinal", s2, `${n(2)} vs the highest seed left`), line("1.09 game, week 1 of 2", p9, "the two Week 15 losers"), line("Consolation semifinal", h1, `${n(7)} vs the ${RK ? "lowest" : "highest"} seed left`), line("Consolation semifinal", h2, `${n(8)} vs the ${RK ? "highest" : "lowest"} seed left`), line("Toilet Bowl, week 1 of 2", tb, "the two Week 15 consolation losers")],
-    17:() => [line("Championship", ch, "semifinal winners"), line("3rd place", th, "semifinal losers"), line("1.09 game, two-week total", p9, "the two Week 15 losers"), line("Consolation Bowl", kb, "consolation semifinal winners"), line("Toilet Bowl, two-week total", tb, "the two Week 15 consolation losers")]};
+    15:() => [line("4 v 5", c1), line("3 v 6", c2), `Byes: ${[1, 2].map(n).join(", ")}`, ...[k1, k2, k3, k4].map(g => line(`Consolation ${g.a} v ${g.b}`, g))],
+    16:() => [line("Semifinal", s1, `${n(1)} vs the bigger seed number left`), line("Semifinal", s2, `${n(2)} vs the smaller seed number left`), line("1.09 game, week 1 of 2", p9, "the two Week 15 losers"),
+      line("Consolation semifinal", h1, "the smallest seed number left vs the biggest"), line("Consolation semifinal", h2, "the middle two seeds left"), line("Toilet Bowl semifinal", t1, "the Week 15 consolation losers, smallest seed number vs biggest"), line("Toilet Bowl semifinal", t2, "the other two Week 15 consolation losers")],
+    17:() => [line("Championship", ch, "semifinal winners"), line("3rd place", th, "semifinal losers"), line("1.09 game, two-week total", p9, "the two Week 15 losers"), line("Consolation Bowl", kb, "consolation semifinal winners"), line("No-stakes game", kn, "consolation semifinal losers"),
+      line("Toilet Bowl", tb, "Toilet Bowl semifinal losers"), line("No-stakes game", tn, "Toilet Bowl semifinal winners")]};
   const state = k => k < w ? "" : S.over || S.week > 17 ? (S.wkOff ? " (final)" : ` (not final until ${S.wed ? dayOf(S.wed) : "Wednesday"})`) : begun(k === 15 ? c1 : k === 16 ? s1 : ch) ? " (live)" : S.prevOff === false ? ` (matchups not final until ${S.prevWed ? dayOf(S.prevWed) : "Wednesday"})` : "";
   const out = ["THE LAST CALL: PLAYOFF BRACKET", "From Kickoff Check, an unofficial optimized reference tool", "", `WEEK ${w}${state(w)}`, ...by[w]()];
   if(w < 17) out.push("", `WEEK ${w + 1}${(w === 15 ? s1 : ch).ta && !S.wkOff ? " (if the scores hold)" : ""}`, ...by[w + 1]());
-  if(w === 17 && ch.win){ const g = (a, b) => a && a.win ? b(a) : ""; out.push("", `RESULTS${S.wkOff ? "" : " (not final)"}`, `Champion: ${n(ch.win)}`, `Runner-up: ${n(ch.lose)}`, g(th, x => `3rd: ${n(x.win)}. 4th: ${n(x.lose)}`), g(p9, x => `Rookie pick 1.09: ${n(x.win)}. Pick 1.10: ${n(x.lose)}`), g(kb, x => `Consolation Bowl: ${n(x.win)}, who runs the last-place renaming`), g(tb, x => `Toilet Bowl loser: ${n(x.lose)}, who plans the rookie draft`)); }
+  if(w === 17 && ch.win){ const g = (a, b) => a && a.win ? b(a) : ""; out.push("", `RESULTS${S.wkOff ? "" : " (not final)"}`, `Champion: ${n(ch.win)}`, `Runner-up: ${n(ch.lose)}`, g(th, x => `3rd: ${n(x.win)}. 4th: ${n(x.lose)}`), g(p9, x => `Rookie pick 1.09: ${n(x.win)}. Pick 1.10: ${n(x.lose)}`), g(kb, x => `Consolation Bowl: ${n(x.win)}, who runs the last-place renaming`), g(tb, x => `Toilet Bowl loser: ${n(x.lose)}, who plans the in-person rookie draft`)); }
   const gh = Object.entries((S.sl || {}).ghost || {}); 
-  out.push("", `Sleeper can't run two-week games, so the 1.09 game and Toilet Bowl totals here are added up by the rule book (D.2.g, D.3.b).${gh.length && w === 15 ? ` Ignore Sleeper's ${gh.map(([a, b]) => n(+a) + " vs " + n(+b)).join(" and ")}: those games don't count (D.3.a).` : ""}`, "https://cpohlmango.github.io/kickoff-check/#seeding");
+  out.push("", `Sleeper can't run a two-week game, so the 1.09 game total here is added up by the rule book (D.2.g). The consolation bracket and Toilet Bowl follow Rule Book v1.2.5 (D.3).${gh.length && w === 15 ? ` Ignore Sleeper's ${gh.map(([a, b]) => n(+a) + " vs " + n(+b)).join(" and ")}: those games don't count (D.3.a.ii).` : ""}`, "https://cpohlmango.github.io/kickoff-check/#seeding");
   return out.filter((x, i) => x !== "" || out[i - 1] !== "").join("\n");
 }
 document.addEventListener("click", async e => { if(e.target.id !== "postB") return; const b = e.target, t = $("postT"); let ok = false;
@@ -2660,11 +2741,12 @@ document.addEventListener("click", async e => { if(e.target.id !== "postB") retu
 // One line per team: the game it's in now or next
 function pathOf(S, seed){
   if(!S.bracket) return "";
-  const all = S.bracket.champ.concat(S.bracket.cons).filter(g => g.a === seed || g.b === seed), g = all[all.length - 1], P = S.bracket;
-  if(!g) return seed > 12 ? "No bracket game" : seed <= 2 ? "Week 15 bye, then a semifinal" : seed === 7 || seed === 8 ? "Week 15 consolation bye, then a semifinal" : "";
+  const all = S.bracket.champ.concat(S.bracket.cons, S.bracket.toilet || []).filter(g => g.a === seed || g.b === seed), g = all[all.length - 1], P = S.bracket, T = P.toilet || [];
+  if(!g) return seed <= 2 ? "Week 15 bye, then a semifinal" : "";
   const o = g.a === seed ? g.b : g.a, my = g.a === seed ? g.pa : g.pb, his = g.a === seed ? g.pb : g.pa;
-  const what = g === P.champ[4] ? "Championship" : g === P.champ[5] ? "3rd-place game" : g === P.champ[6] ? "1.09 game" : g === P.cons[4] ? "Consolation Bowl" : g === P.cons[5] ? "Toilet Bowl" : g.w === "16" ? "Week 16 semifinal" : "Week 15";
-  if((seed <= 2 || seed === 7 || seed === 8) && all.length === 1 && !begun(g)) return `Bye, then ${what} vs ${sName(S, o)}`;
+  const what = g === P.champ[4] ? "Championship" : g === P.champ[5] ? "3rd-place game" : g === P.champ[6] ? "1.09 game" : g === P.cons[6] ? "Consolation Bowl" : g === T[2] ? "Toilet Bowl" : g === P.cons[7] || g === T[3] ? "No-stakes game"
+    : g === P.cons[4] || g === P.cons[5] ? "Consolation semifinal" : g === T[0] || g === T[1] ? "Toilet Bowl semifinal" : g.w === "16" ? "Week 16 semifinal" : "Week 15";
+  if(seed <= 2 && all.length === 1 && !begun(g)) return `Bye, then ${what} vs ${sName(S, o)}`;
   const sc = begun(g) && my != null && his != null ? ` ${my.toFixed(1)}\u00a0to\u00a0${his.toFixed(1)}` : "";
   if(g.hold) return `${what} vs ${sName(S, o)}: on hold`;
   return g.win && !g.off ? `${g.win === seed ? "Ahead" : "Behind"} in ${what} vs ${sName(S, o)}${sc}, not final` : g.win ? `${g.win === seed ? "Won" : "Lost"} ${what} vs ${sName(S, o)}${sc}` : sc ? `${what}: ${my > his ? "up" : my < his ? "down" : "tied"}${sc} vs ${sName(S, o)}` : `${what} vs ${sName(S, o)}`;
@@ -2682,7 +2764,7 @@ function renderSeed(){
   $("finSub").textContent = `Rookie picks for ${S.next} (B.2.d) and the FAAB each finish adds (C.e.iii), from the results here.${S.pfLock ? " Max Points For is locked at the end of Week 14." : ""} Up to 50$$ of unspent FAAB rolls over on top; team totals are on the Draft tab.${S.final ? "" : " Max Points For spots can still move until Week 14 is final."}`;
   const openS = new Set([...document.querySelectorAll("details.sr[open]")].map(d => d.dataset.rid)), first = !document.querySelector("details.sr");
   const row = x => `<details class="sr${x.rid === my ? " me" : ""}" data-rid="${x.rid}"${openS.has(String(x.rid)) || (first && x.rid === my) ? " open" : ""}><summary><span class="n">${x.seed}</span><span class="t">${esc(x.name)}${x.rid === my ? " · yours" : ""}<small>${esc(pathOf(S, x.seed))}</small></span><span class="r"><b>${esc(x.rec)}</b>${x.pf.toFixed(1)} pts</span></summary><div class="stk"><span>${esc(x.why ? "Tiebreak: " + x.why : "No tie to break")}. ${x.pf.toFixed(2)} points scored.${x.sl !== x.seed ? ` Sleeper's standings page has this team ${ORD(x.sl)}, because it breaks ties on points scored.` : ""}</span>${(x.stakes || []).map(s => `<span class="${s[0]}">${esc(s[1])}</span>`).join("")}</div></details>`;
-  $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6, 12).map(row).join("") + (S.seeds.length > 12 ? `<div class="grp">No bracket games in the book (D.3.a)</div>` + S.seeds.slice(12).map(row).join("") : "");
+  $("sField").innerHTML = S.seeds.slice(0, 6).map(row).join("") + `<div class="cut">Playoff line</div>` + S.seeds.slice(6).map(row).join("");
   $("sTies").innerHTML = S.ties.length ? S.ties.map(t => `<div class="tie"><b>${esc(t.rec)} tie</b><ol>${t.lines.map(l => `<li>Seed ${l.seed}: <b>${esc(S.seeds[l.seed - 1].name)}</b>, ${esc(l.why)}</li>`).join("")}</ol></div>`).join("") : `<div class="tie">No ties to break.</div>`;
   renderBracket(S, my); renderWaivers(S); renderRules(S);
   const ot = bracketText(S); $("postS").hidden = !ot; if($("postT").textContent !== ot) $("postT").textContent = ot;
